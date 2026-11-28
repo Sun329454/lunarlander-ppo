@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from common import episode, make_env
+from lunarlander.common import episode, make_env
 
 class EnvironmentChecks(unittest.TestCase):
     def test_seed_replay_and_fuel_accounting(self):

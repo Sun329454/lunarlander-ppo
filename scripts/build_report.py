@@ -1,4 +1,4 @@
-"""Generate the Chinese report from measured results, with an editable HTML source."""
+"""Generate the Chinese PDF report from measured experiment results."""
 from pathlib import Path
 import json
 import html
@@ -10,10 +10,11 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer,Table,TableStyle,Image,PageBreak,KeepTogether
-from common import ROOT
-from analyze import LABELS
+from lunarlander.paths import RUNS_DIR, RESULTS_DIR, FIGURES_DIR, DEMOS_DIR, DOCS_DIR
+from lunarlander.analyze import LABELS
 
 def main():
+    DOCS_DIR.mkdir(parents=True, exist_ok=True)
     pdfmetrics.registerFont(TTFont('Hei','C:/Windows/Fonts/simhei.ttf'))
     pdfmetrics.registerFont(TTFont('Arial','C:/Windows/Fonts/arial.ttf'))
     styles={
@@ -24,32 +25,28 @@ def main():
         'small':ParagraphStyle('small',fontName='Hei',fontSize=8.5,leading=13,spaceAfter=6,wordWrap='CJK'),
         'cell':ParagraphStyle('cell',fontName='Hei',fontSize=9,leading=13,wordWrap='CJK'),
     }
-    story=[]; web=[]
+    story=[]
     def p(text,style='body'):
         story.append(Paragraph(html.escape(text).replace('\n','<br/>'),styles[style]))
-        tag={'title':'h1','h1':'h2','h2':'h3'}.get(style,'p')
-        web.append(f'<{tag}>{html.escape(text).replace(chr(10),"<br>")}</{tag}>')
     def table(rows,widths=None):
         cells=[[Paragraph(html.escape(str(x)),styles['cell']) for x in row] for row in rows]
         t=Table(cells,colWidths=widths or [483/len(rows[0])]*len(rows[0]),repeatRows=1,hAlign='LEFT')
         t.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#eeeeee')),('LINEBELOW',(0,0),(-1,0),.7,colors.black),('LINEBELOW',(0,-1),(-1,-1),.7,colors.black),('VALIGN',(0,0),(-1,-1),'TOP'),('TOPPADDING',(0,0),(-1,-1),6),('BOTTOMPADDING',(0,0),(-1,-1),6)]))
         story.extend([t,Spacer(1,10)])
-        web.append('<table>'+''.join('<tr>'+''.join(f'<td>{html.escape(str(x))}</td>' for x in row)+'</tr>' for row in rows)+'</table>')
     def fig(name,width=483):
         from PIL import Image as PI
-        path=ROOT/'figures'/name
+        path=FIGURES_DIR/name
         with PI.open(path) as im: h=width*im.height/im.width
         story.append(Image(str(path),width=width,height=h)); story.append(Spacer(1,8))
-        web.append(f'<img src="figures/{name}">')
-    def page(): story.append(PageBreak()); web.append('<hr>')
-    summary=json.loads((ROOT/'results'/'summary.json').read_text(encoding='utf-8'))
+    def page(): story.append(PageBreak())
+    summary=json.loads((RESULTS_DIR/'summary.json').read_text(encoding='utf-8'))
     s={(x['policy'],x['scenario']):x for x in summary}
-    analysis=json.loads((ROOT/'results'/'analysis.json').read_text(encoding='utf-8'))
+    analysis=json.loads((RESULTS_DIR/'analysis.json').read_text(encoding='utf-8'))
     agg=analysis['three_seed_aggregate']; paired=analysis['paired_ppo42_minus_heuristic']
-    histories={n:pd.read_csv(ROOT/'runs'/n/'validation.csv') for n in LABELS if n.startswith('ppo')}
-    best={n:json.loads((ROOT/'runs'/n/'best_checkpoint.json').read_text()) for n in histories}
-    complete={n:json.loads((ROOT/'runs'/n/'completed.json').read_text()) for n in histories}
-    cfg=json.loads((ROOT/'runs'/'ppo_seed42'/'config.json').read_text())
+    histories={n:pd.read_csv(RUNS_DIR/n/'validation.csv') for n in LABELS if n.startswith('ppo')}
+    best={n:json.loads((RUNS_DIR/n/'best_checkpoint.json').read_text()) for n in histories}
+    complete={n:json.loads((RUNS_DIR/n/'completed.json').read_text()) for n in histories}
+    cfg=json.loads((RUNS_DIR/'ppo_seed42'/'config.json').read_text())
     standard=['ppo_seed42','ppo_seed43','ppo_seed44']
     a=s[('ppo_seed42','nominal')]; h=s[('heuristic','nominal')]; no=s[('ppo_noentropy_seed42','nominal')]
     def pct(x): return f'{100*x:.1f}%'
@@ -130,7 +127,7 @@ def main():
     p('对照同时给出了不同测试分布下的表现。某一方案可能在标准场景得分略低、在风场景稳定着陆率更高，反映指标与测试条件都会改变排序。这是本次单个配对种子的经验结果，不能解释为关闭熵奖励必然改善泛化。')
     page()
     p('八、着陆动画与决策过程','h1')
-    trace_result=json.loads((ROOT/'demo'/'ppo_seed42_nominal_30000_result.json').read_text())
+    trace_result=json.loads((DEMOS_DIR/'ppo_seed42_nominal_30000_result.json').read_text())
     p(f"主展示采用标准 PPO 42、演示种子 30000。该回合实际总回报为 {trace_result['total_return']:.1f}，长度为 {trace_result['length']} 步，稳定着陆标志为 {trace_result['success']}，目标区着陆标志为 {trace_result['pad_success']}。演示是预先指定种子的单回合记录，未将挑出的最好视频当作总体成功率。")
     fig('decision_trace.png')
     p('读图时先看水平位置 x 的偏离，再看垂直速度 vy 与姿态角：接近地面时，主机点火需要减缓下降，同时侧向发动机调整角速度与水平位置。两类发动机不能同一步同时开启，策略只能在时间上交替使用。图中的动作突变是离散控制本身的特征。')
@@ -139,7 +136,7 @@ def main():
         p(f"该回合首次触地发生在第 {contact} 步（约 {contact/50:.2f} 秒），触地前一观测的 vy 为 {trace_result['first_contact_vy']:.3f}（环境缩放值）。主机累计 {trace_result['main_steps']} 步，侧机累计 {trace_result['side_steps']} 步。这些值取自逐步轨迹；它们描述动作与状态的对应，不能反推神经网络具备人类式的显式阶段规划。")
     p('演示脚本显示发动机动作、当前回报、水平位置、垂直速度和姿态角。课堂先运行已保存模型，再切换规则基准或风场景。录制视频是备用材料，断网时可直接播放。完整 trace.csv 允许暂停后逐步核对，模型权重可在本地重新运行。')
     p('8.1 一个实际的目标区外着陆案例','h2')
-    all_episodes=pd.read_csv(ROOT/'results'/'episodes.csv')
+    all_episodes=pd.read_csv(RESULTS_DIR/'episodes.csv')
     e=all_episodes[(all_episodes.policy=='heuristic')&(all_episodes.scenario=='nominal')&(all_episodes.seed==20000)].iloc[0].to_dict()
     p(f"规则策略在标准测试种子 20000 上取得 {e['total_return']:.1f} 分，稳定着陆标志为 {e['success']}，目标区着陆标志为 {e['pad_success']}，最终水平位置 x={e['final_x']:.3f}，姿态角={e['final_angle']:.3f}。该案例说明：终止奖励 +100 和机体休眠并不能充分证明着陆器位于平台。这个发现来自环境条件与实际轨迹核查，而不是人为更改失败标签。")
     page()
@@ -152,7 +149,7 @@ def main():
     p('个人复核与分工说明','h1')
     p('本次材料提供可复核的实验链条，但成员的独立理解与实际贡献需由本人确认。学号、真实分工和个人分析应在提交前补齐；附带的汇报分段属于建议安排，不是对已经发生的工作分工的声明。AI 参与了代码生成、运行组织、数据分析和文稿初稿；成员应依课程要求检查正确性并如实披露使用范围。')
     p('复现与证据索引','h1')
-    table([['证据','文件'],['实验定义与依赖','runs/*/config.json；requirements.txt'],['训练与模型选择','progress.csv、monitor/、validation.csv、validation_*.csv、best_checkpoint.json'],['权重','runs/*/best_model.zip；final_model.zip'],['最终评估','results/episodes.csv；summary.csv；analysis.json'],['演示与决策','demo/*.mp4；*_trace.csv；*_result.json'],['实现检查','test_project.py；checks.txt']],[125,358])
+    table([['证据','文件'],['实验定义与依赖','artifacts/runs/*/config.json；requirements.txt'],['训练与模型选择','progress.csv、monitor/、validation.csv、validation_*.csv、best_checkpoint.json'],['权重','artifacts/runs/*/best_model.zip；final_model.zip'],['最终评估','artifacts/results/episodes.csv；summary.csv；analysis.json'],['演示与决策','artifacts/demos/*.mp4；*_trace.csv；*_result.json'],['实现检查','tests/test_project.py']],[125,358])
     page()
     p('参考资料','h1')
     references=[
@@ -169,9 +166,7 @@ def main():
         canvas.setFont('Hei',8);canvas.setFillColor(colors.black)
         canvas.drawString(56,30,'LunarLander 自动着陆系统  |  孙家桢、金珂琪')
         canvas.drawRightString(A4[0]-56,30,str(doc.page))
-    doc=SimpleDocTemplate(str(ROOT/'项目报告.pdf'),pagesize=A4,leftMargin=56,rightMargin=56,topMargin=48,bottomMargin=48,title='LunarLander 自动着陆系统',author='孙家桢、金珂琪')
+    doc=SimpleDocTemplate(str(DOCS_DIR/'项目报告.pdf'),pagesize=A4,leftMargin=56,rightMargin=56,topMargin=48,bottomMargin=48,title='LunarLander 自动着陆系统',author='孙家桢、金珂琪')
     doc.build(story,onFirstPage=footer,onLaterPages=footer)
-    css='body{max-width:900px;margin:40px auto;font-family:Arial,SimHei,sans-serif;color:black;line-height:1.75}table{border-collapse:collapse;width:100%;margin:16px 0}td{padding:8px;border-bottom:1px solid #bbb}tr:first-child{background:#eee}img{width:100%}hr{border:0;margin:36px 0}@media print{body{margin:0}hr{break-before:page}}'
-    (ROOT/'report_source.html').write_text('<!doctype html><html lang="zh"><meta charset="utf-8"><title>LunarLander 项目报告</title><style>'+css+'</style><body>'+''.join(web)+'</body></html>',encoding='utf-8')
 
 if __name__=='__main__': main()

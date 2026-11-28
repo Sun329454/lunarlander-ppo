@@ -13,11 +13,8 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# Empty logs from an abandoned process-launch attempt.
-# Keep ppo_*.log and runs/ logs as experiment evidence.
-/train_seed*.log
-/train_seed*.err
-/train_noentropy.log
-/train_noentropy.err
+# Local presentation input contains machine-specific absolute paths.
+# Regenerate with: python -m scripts.prepare_slides
+/artifacts/results/slides_data.json
 
 # Trained model ZIPs, CSV evidence, figures and videos are intentionally tracked.

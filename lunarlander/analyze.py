@@ -6,7 +6,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
-from common import ROOT
+from .paths import RUNS_DIR, RESULTS_DIR, FIGURES_DIR, DEMOS_DIR
 
 LABELS={'random':'随机策略','heuristic':'规则策略','ppo_seed42':'PPO 42','ppo_seed43':'PPO 43',
         'ppo_seed44':'PPO 44','ppo_noentropy_seed42':'PPO 无熵奖励'}
@@ -23,16 +23,16 @@ def finish(fig,name,note=None):
     fig.text(.1,.025,'资料来源：Gymnasium',ha='left',color='black',fontsize=10)
     if note: fig.text(.1,.065,'注：'+note,ha='left',color='black',fontsize=9)
     fig.tight_layout(rect=(0,.1 if note else .07,1,.96))
-    fig.savefig(ROOT/'figures'/name,dpi=180)
+    fig.savefig(FIGURES_DIR/name,dpi=180)
     plt.close(fig)
 
 def main():
-    setup(); (ROOT/'figures').mkdir(exist_ok=True)
-    data=pd.read_csv(ROOT/'results'/'episodes.csv')
-    summary=pd.read_csv(ROOT/'results'/'summary.csv')
+    setup(); FIGURES_DIR.mkdir(parents=True, exist_ok=True)
+    data=pd.read_csv(RESULTS_DIR/'episodes.csv')
+    summary=pd.read_csv(RESULTS_DIR/'summary.csv')
     fig,ax=plt.subplots(figsize=(8.2,4.6))
     for name in ['ppo_seed42','ppo_seed43','ppo_seed44','ppo_noentropy_seed42']:
-        d=pd.read_csv(ROOT/'runs'/name/'validation.csv')
+        d=pd.read_csv(RUNS_DIR/name/'validation.csv')
         ax.plot(d.timesteps/1000,d.mean_return,label=LABELS[name],lw=1.5,
                 linestyle='--' if 'noentropy' in name else '-')
     ax.axhline(200,color='black',linestyle=':',lw=.8)
@@ -74,8 +74,8 @@ def main():
         g=summary[(summary.scenario==scenario)&summary.policy.isin(['ppo_seed42','ppo_seed43','ppo_seed44'])]
         aggregates[scenario]={'mean_of_seed_means':float(g.mean_return.mean()),'sd_of_seed_means':float(g.mean_return.std(ddof=1)),
             'mean_success_rate':float(g.success_rate.mean()),'mean_pad_success':float(g.pad_success.mean())}
-    (ROOT/'results'/'analysis.json').write_text(json.dumps({'paired_ppo42_minus_heuristic':pairs,'three_seed_aggregate':aggregates},indent=2),encoding='utf-8')
-    for trace_file in sorted((ROOT/'demo').glob('*trace.csv')):
+    (RESULTS_DIR/'analysis.json').write_text(json.dumps({'paired_ppo42_minus_heuristic':pairs,'three_seed_aggregate':aggregates},indent=2),encoding='utf-8')
+    for trace_file in sorted((DEMOS_DIR).glob('*trace.csv')):
         if not trace_file.name.startswith('ppo_seed42_nominal_'): continue
         trace=pd.read_csv(trace_file)
         fig,axes=plt.subplots(2,1,figsize=(8.2,5.8),sharex=True)

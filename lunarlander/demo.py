@@ -7,7 +7,8 @@ import torch
 import imageio.v2 as imageio
 from PIL import Image, ImageDraw, ImageFont
 from stable_baselines3 import PPO
-from common import ROOT, episode, make_env, save_csv
+from .common import episode, make_env, save_csv
+from .paths import RUNS_DIR, DEMOS_DIR
 
 def main():
     p=argparse.ArgumentParser()
@@ -17,8 +18,8 @@ def main():
     p.add_argument('--record',action='store_true')
     a=p.parse_args()
     torch.set_num_threads(1)
-    policy=a.policy if a.policy in ('random','heuristic') else PPO.load(ROOT/'runs'/a.policy/'best_model.zip',device='cpu')
-    folder=ROOT/'demo'; folder.mkdir(exist_ok=True)
+    policy=a.policy if a.policy in ('random','heuristic') else PPO.load(RUNS_DIR/a.policy/'best_model.zip',device='cpu')
+    folder=DEMOS_DIR; folder.mkdir(parents=True, exist_ok=True)
     stem=f'{a.policy}_{a.scenario}_{a.seed}'
     env=make_env(a.scenario,'rgb_array' if a.record else 'human')
     writer=imageio.get_writer(folder/f'{stem}.mp4',fps=25,codec='libx264',macro_block_size=1) if a.record else None

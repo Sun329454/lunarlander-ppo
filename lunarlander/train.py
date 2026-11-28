@@ -10,7 +10,8 @@ from stable_baselines3 import PPO
 from stable_baselines3.common.callbacks import BaseCallback
 from stable_baselines3.common.env_util import make_vec_env
 from stable_baselines3.common.logger import configure
-from common import ROOT, ENV_ID, episode, save_csv
+from .common import ENV_ID, episode, save_csv
+from .paths import RUNS_DIR
 
 class Validation(BaseCallback):
     def __init__(self, folder, every=65536):
@@ -49,7 +50,7 @@ def main():
     a=p.parse_args()
     torch.set_num_threads(1)
     name=a.name or f'ppo_seed{a.seed}'
-    folder=ROOT/'runs'/name
+    folder=RUNS_DIR/name
     folder.mkdir(parents=True, exist_ok=True)
     if (folder/'config.json').exists():
         raise FileExistsError(f'Run already exists: {folder}; choose a new --name.')

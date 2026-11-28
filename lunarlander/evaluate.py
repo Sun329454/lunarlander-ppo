@@ -5,7 +5,8 @@ import numpy as np
 import torch
 from concurrent.futures import ProcessPoolExecutor
 from stable_baselines3 import PPO
-from common import ROOT, episode, save_csv
+from .common import episode, save_csv
+from .paths import RUNS_DIR, RESULTS_DIR
 
 def summarize(rows):
     result=[]
@@ -29,7 +30,7 @@ def summarize(rows):
 def evaluate_policy(task):
     name,episodes,seed_start=task
     torch.set_num_threads(1)
-    policy=name if name in ('random','heuristic') else PPO.load(ROOT/'runs'/name/'best_model.zip',device='cpu')
+    policy=name if name in ('random','heuristic') else PPO.load(RUNS_DIR/name/'best_model.zip',device='cpu')
     rows=[]
     for scenario in ['nominal','wind','noise']:
         for seed in range(seed_start,seed_start+episodes):
@@ -45,7 +46,7 @@ def main():
     a=p.parse_args()
     torch.set_num_threads(1)
     policies=['random','heuristic']
-    for folder in sorted((ROOT/'runs').glob('*')):
+    for folder in sorted((RUNS_DIR).glob('*')):
         if (folder/'completed.json').exists():
             policies.append(folder.name)
     rows=[]
@@ -53,10 +54,10 @@ def main():
     with ProcessPoolExecutor(max_workers=a.workers) as pool:
         for batch in pool.map(evaluate_policy,tasks):
             rows.extend(batch)
-            save_csv(ROOT/'results'/'episodes.csv',rows)
+            save_csv(RESULTS_DIR/'episodes.csv',rows)
             for item in summarize(batch): print(json.dumps(item),flush=True)
     summaries=summarize(rows)
-    save_csv(ROOT/'results'/'summary.csv',summaries)
-    (ROOT/'results'/'summary.json').write_text(json.dumps(summaries,indent=2),encoding='utf-8')
+    save_csv(RESULTS_DIR/'summary.csv',summaries)
+    (RESULTS_DIR/'summary.json').write_text(json.dumps(summaries,indent=2),encoding='utf-8')
 
 if __name__=='__main__': main()

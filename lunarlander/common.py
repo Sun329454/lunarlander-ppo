@@ -5,7 +5,6 @@ import numpy as np
 import gymnasium as gym
 from gymnasium.envs.box2d.lunar_lander import heuristic
 
-ROOT = Path(__file__).resolve().parent
 ENV_ID = 'LunarLander-v3'
 SCENARIOS = {
     'nominal': {},

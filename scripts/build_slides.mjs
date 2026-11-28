@@ -39,11 +39,11 @@ export async function addResults({presentation,input}) {
     legend:{position:'bottom',textStyle:{typeface:'Arial',fontSize:20,fill:'#000000'}},
     xAxis:{...axis},yAxis:{...axis,title:{text:'Return',textStyle:{typeface:'Arial',fontSize:20,fill:'#000000'}}},
     lineOptions:{smooth:false},chartFill:'#FFFFFF',plotAreaFill:'#FFFFFF',...extra});
-  let s=slide('验证回报随训练步数的变化','约 1 分钟。每点 10 个固定验证回合。注意早期退化、种子差异。来源：runs/*/validation.csv。');
+  let s=slide('验证回报随训练步数的变化','约 1 分钟。每点 10 个固定验证回合。注意早期退化、种子差异。来源：artifacts/runs/*/validation.csv。');
   const runs=names.slice(2);
   chart(s,'line',input.validation.ppo_seed42.map(x=>String(Math.round(x.timesteps/1000))),runs.map((n,i)=>({name:short[i+2],values:input.validation[n].map(x=>x.mean_return),smooth:false,line:{fill:colors[i],width:2},marker:{symbol:'none'}})),{xAxis:{...axis,tickLabelPosition:'low',title:{text:'Environment steps (k)',textStyle:{typeface:'Arial',fontSize:20,fill:'#000000'}}},yAxis:{...axis,min:-400,max:300,crossesAt:-400,title:{text:'Return',textStyle:{typeface:'Arial',fontSize:20,fill:'#000000'}}}});
   text(s,'注：每个点为 10 回合均值；检查点仅按验证回报选择。',78,615,1100,35,23);source(s);
-  s=slide('独立标准测试结果','约 1 分钟。每行 100 回合。SD 为固定模型回合间波动；三种子模型不能混成 300 次训练。来源：results/summary.csv。');
+  s=slide('独立标准测试结果','约 1 分钟。每行 100 回合。SD 为固定模型回合间波动；三种子模型不能混成 300 次训练。来源：artifacts/results/summary.csv。');
   const values=[['策略','回报均值 ± SD','稳定着陆','目标区着陆','≥200 分'],...names.map((n,i)=>{const v=find(n);return [labels[i],v.mean_return.toFixed(1)+' ± '+v.std_return.toFixed(1),percent(v.success_rate),percent(v.pad_success),percent(v.return_ge_200)];})];
   const tb=s.tables.add({rows:values.length,columns:5,left:75,top:155,width:1130,height:390,columnWidths:[250,280,200,200,200],values});
   tb.cells.block({row:0,column:0,rowCount:values.length,columnCount:5}).assign({fill:'#FFFFFF',textStyle:{typeface:'SimHei',fontSize:25,color:'#000000'},margins:{left:10,right:10,top:8,bottom:8}});
@@ -65,7 +65,7 @@ export async function addResults({presentation,input}) {
     '只有一个配对训练种子，结果属于探索性证据。',
     '熵奖励改变探索，也改变随后采样到的轨迹。'
   ].forEach((t,i)=>text(s,t,78,175+i*78,1110,68,29));source(s);
-  s=slide('模型运行与发动机决策演示','约 2 分 50 秒。运行 python demo.py --policy ppo_seed42 --seed 30000。可用 demo/index.html 视频备用，接着演示规则策略在 seed 20000 的平台外停靠。');
+  s=slide('模型运行与发动机决策演示','约 2 分 50 秒。运行 python -m lunarlander.demo --policy ppo_seed42 --seed 30000。可用 artifacts/demos/index.html 视频备用，接着演示规则策略在 seed 20000 的平台外停靠。');
   s.images.add({path:input.frame,position:{left:72,top:158,width:580,height:464}});
   const d=input.demo;
   [
