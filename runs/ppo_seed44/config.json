@@ -1,0 +1,53 @@
+{
+  "seed": 44,
+  "requested_steps": 1048576,
+  "n_envs": 16,
+  "n_steps": 1024,
+  "batch_size": 64,
+  "n_epochs": 4,
+  "gamma": 0.999,
+  "gae_lambda": 0.98,
+  "learning_rate": 0.0003,
+  "clip_range": 0.2,
+  "ent_coef": 0.01,
+  "vf_coef": 0.5,
+  "max_grad_norm": 0.5,
+  "policy": "MlpPolicy",
+  "net_arch": {
+    "pi": [
+      64,
+      64
+    ],
+    "vf": [
+      64,
+      64
+    ]
+  },
+  "activation": "Tanh",
+  "env": "LunarLander-v3",
+  "device": "cpu",
+  "validation_seeds": [
+    10000,
+    10001,
+    10002,
+    10003,
+    10004,
+    10005,
+    10006,
+    10007,
+    10008,
+    10009
+  ],
+  "validation_every": 65536,
+  "normalize_observations": false,
+  "normalize_rewards": false,
+  "platform": "Windows-11-10.0.26320-SP0",
+  "python": "3.13.2",
+  "versions": {
+    "torch": "2.15.0",
+    "stable-baselines3": "2.9.2",
+    "gymnasium": "1.4.0",
+    "numpy": "2.2.5",
+    "Box2D": "2.3.10"
+  }
+}

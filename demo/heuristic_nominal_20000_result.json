@@ -1,0 +1,22 @@
+{
+  "seed": 20000,
+  "scenario": "nominal",
+  "total_return": 155.88075824323505,
+  "length": 807,
+  "success": 1,
+  "pad_success": 0,
+  "return_ge_200": 0,
+  "crashed": 0,
+  "out_of_bounds": 0,
+  "timeout": 0,
+  "main_steps": 285,
+  "side_steps": 71,
+  "fuel_penalty": 87.63,
+  "final_x": -0.34463611245155334,
+  "final_vx": 0.0,
+  "final_vy": 0.0,
+  "final_angle": 0.48035919666290283,
+  "first_contact_step": 154,
+  "first_contact_vy": -0.13658782839775085,
+  "terminal_reward": 100.0
+}

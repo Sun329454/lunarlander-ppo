@@ -1,0 +1,22 @@
+{
+  "seed": 30000,
+  "scenario": "wind",
+  "total_return": 193.1459945206027,
+  "length": 365,
+  "success": 1,
+  "pad_success": 0,
+  "return_ge_200": 0,
+  "crashed": 0,
+  "out_of_bounds": 0,
+  "timeout": 0,
+  "main_steps": 139,
+  "side_steps": 209,
+  "fuel_penalty": 47.97,
+  "final_x": 0.2590624690055847,
+  "final_vx": 0.0,
+  "final_vy": 0.0,
+  "final_angle": 0.3563365638256073,
+  "first_contact_step": 275,
+  "first_contact_vy": -0.1672513633966446,
+  "terminal_reward": 100.0
+}

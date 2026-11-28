@@ -1,0 +1,7 @@
+{
+  "timesteps": 1048576,
+  "mean_return": 255.1071643558263,
+  "std_return": 17.89769458685528,
+  "success_rate": 1.0,
+  "elapsed_seconds": 1106.7079393863678
+}

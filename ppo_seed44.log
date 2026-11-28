@@ -1,0 +1,16 @@
+{"timesteps": 65536, "mean_return": 59.73671270420168, "std_return": 94.76470233148471, "success_rate": 0.5, "elapsed_seconds": 37.273592472076416}
+{"timesteps": 131072, "mean_return": -153.9960079515158, "std_return": 50.02069286301068, "success_rate": 0.0, "elapsed_seconds": 80.44934344291687}
+{"timesteps": 196608, "mean_return": -100.83378134761789, "std_return": 104.62514521828851, "success_rate": 0.1, "elapsed_seconds": 141.8995156288147}
+{"timesteps": 262144, "mean_return": -114.28275141535758, "std_return": 82.5906697311027, "success_rate": 0.0, "elapsed_seconds": 241.85730934143066}
+{"timesteps": 327680, "mean_return": -31.959935981748924, "std_return": 66.02927954535001, "success_rate": 0.1, "elapsed_seconds": 326.0074372291565}
+{"timesteps": 393216, "mean_return": -26.571256108282938, "std_return": 18.263416336099, "success_rate": 0.0, "elapsed_seconds": 427.79502391815186}
+{"timesteps": 458752, "mean_return": -26.00054286592382, "std_return": 17.961744737393985, "success_rate": 0.0, "elapsed_seconds": 488.8163332939148}
+{"timesteps": 524288, "mean_return": 110.67890884683077, "std_return": 36.95540261549195, "success_rate": 0.1, "elapsed_seconds": 567.0372829437256}
+{"timesteps": 589824, "mean_return": 204.63745046493764, "std_return": 21.74456859348972, "success_rate": 1.0, "elapsed_seconds": 674.2339513301849}
+{"timesteps": 655360, "mean_return": 235.51038621230515, "std_return": 18.116102474907702, "success_rate": 1.0, "elapsed_seconds": 776.4566240310669}
+{"timesteps": 720896, "mean_return": 249.87265012734528, "std_return": 18.83116488781727, "success_rate": 1.0, "elapsed_seconds": 874.1236970424652}
+{"timesteps": 786432, "mean_return": 248.96557320511738, "std_return": 15.987770576751386, "success_rate": 1.0, "elapsed_seconds": 964.654399394989}
+{"timesteps": 851968, "mean_return": 247.91132625402787, "std_return": 17.823046837202657, "success_rate": 1.0, "elapsed_seconds": 1052.316309928894}
+{"timesteps": 917504, "mean_return": 245.47147359329756, "std_return": 17.613722758839902, "success_rate": 1.0, "elapsed_seconds": 1124.348795890808}
+{"timesteps": 983040, "mean_return": 252.8444996194453, "std_return": 13.613468881987115, "success_rate": 1.0, "elapsed_seconds": 1184.1285738945007}
+{"timesteps": 1048576, "mean_return": 258.80545948558927, "std_return": 12.608170296258885, "success_rate": 1.0, "elapsed_seconds": 1243.5197808742523}

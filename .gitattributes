@@ -1,0 +1,13 @@
+# Keep evidence hashes and generated artifacts byte-for-byte consistent.
+* -text
+*.py diff
+*.md diff
+*.txt diff
+*.json diff
+*.csv diff
+*.html diff
+*.mjs diff
+*.pdf binary
+*.png binary
+*.mp4 binary
+*.zip binary

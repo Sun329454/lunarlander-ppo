@@ -1,0 +1,23 @@
+# Python environments and generated caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Local credentials and operating-system files
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# Empty logs from an abandoned process-launch attempt.
+# Keep ppo_*.log and runs/ logs as experiment evidence.
+/train_seed*.log
+/train_seed*.err
+/train_noentropy.log
+/train_noentropy.err
+
+# Trained model ZIPs, CSV evidence, figures and videos are intentionally tracked.
