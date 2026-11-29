@@ -138,7 +138,7 @@ python -m scripts.run_wind_study --output artifacts/wind_reproduction --workers 
 python -m lunarlander.evaluate --protocol artifacts/wind_reproduction/protocol.json --output artifacts/wind_reproduction/evaluation --workers 6
 
 # 从完整测试数据制图与计算统计量
-python -m lunarlander.analyze_wind --study artifacts/wind_reproduction
+python -m lunarlander.analyze_wind --study artifacts/wind_reproduction --output artifacts/wind_reproduction_analysis_v1
 
 # 核查配对设计、验证选择、完整测试矩阵和数据口径
 python -m scripts.verify_wind_study --study artifacts/wind_reproduction
@@ -167,7 +167,35 @@ python -m lunarlander.train --seed 42 --domain randomized --init-model artifacts
 
 新训练流程修正了验证时点，原始历史日志仍保留当时的规则。因此原始检查点选择与新流程并非逐项相同；本轮两组使用相同的新流程，原始实验用于说明研究动机。
 
-图表使用黑体（中文）和 Arial（西文），文字与坐标轴为黑色。其他系统重新制图时需要提供这些字体；模型训练和评估不依赖字体。下载后可运行 `python -m scripts.check_integrity` 检查原始交付文件；重新生成文件后哈希可能改变。
+图表使用黑体（中文）和 Arial（西文），文字与坐标轴为黑色。其他系统重新制图时需要提供这些字体；模型训练和评估不依赖字体。原始 `SHA256SUMS.txt` 属于交付时的版本；代码升级后可运行 `python -m scripts.check_integrity --artifacts-only` 核对历史实验文件。完整交付校验应在相应基线版本运行。
+
+## P0：评估、分析与版本管理
+
+评估必须指定 `--policies` 或 `--protocol`，分析也必须指定新的 `--output`。
+输出目录已存在时拒绝执行；失败后保留现场，换一个新目录重试。分析不会再把
+`analysis.json`、汇总表和图表写回输入实验。旧实验文件保持原样。
+
+```powershell
+# 小规模开发验证，使用开发种子；不要用最终测试集调参
+python -m lunarlander.evaluate --policies heuristic ppo_seed42 --scenarios nominal wind --episodes 2 --seed-start 90000 --workers 1 --output artifacts/dev_eval_v1
+python -m lunarlander.analyze --results artifacts/dev_eval_v1 --output artifacts/dev_analysis_v1
+
+# 只重新分析已交付的原始数据，结果另存
+python -m lunarlander.analyze --output artifacts/original_analysis_v2
+
+# 只重新分析已交付的风实验，结果另存
+python -m lunarlander.analyze_wind --study artifacts/wind_study_v1 --output artifacts/wind_analysis_v2
+```
+
+评估和分析的新目录附带 `provenance.json` 与 `source/`：Git commit、未提交改动状态、
+依赖版本、执行时的包源码快照及其 SHA-256。分析另存 `inputs.json` 和
+`captions.json`，记录输入文件哈希和根据数据生成的图注；成功后才写 `completed.json`。
+原始实验分析支持显式 `--results`、`--runs`、`--demos` 路径和实际存在的策略集合。
+若另选训练目录，应通过 `--runs` 指向它；验证曲线回合数来自对应运行配置。
+
+Git 管代码，独立实验目录管数据；每次正式实验从干净提交启动，另存新结果，
+不修改旧结果来适配新代码。分支、标签和回退命令见
+[版本管理说明](development/VERSIONING.md)。
 
 ## 评估口径与局限
 
