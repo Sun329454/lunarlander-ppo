@@ -1,0 +1,10 @@
+{
+  "timesteps": 983040,
+  "phase": "post_update",
+  "n_updates": 496,
+  "mean_return": 206.83275454184377,
+  "std_return": 116.66765715053761,
+  "success_rate": 0.75,
+  "pad_success_rate": 0.6,
+  "elapsed_seconds": 830.473393201828
+}

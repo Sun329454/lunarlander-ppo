@@ -1,0 +1,49 @@
+{
+  "training_seed": 42,
+  "candidate_seeds": [
+    30000,
+    30001,
+    30002,
+    30003,
+    30004,
+    30005,
+    30006,
+    30007,
+    30008,
+    30009,
+    30010,
+    30011,
+    30012,
+    30013,
+    30014,
+    30015,
+    30016,
+    30017,
+    30018,
+    30019
+  ],
+  "cases": [
+    {
+      "name": "nominal_fixed",
+      "seed": 30000,
+      "scenario": "nominal",
+      "title": "标准环境：相同初始条件的着陆对比",
+      "note": "Fixed seed 30000, fixed training seed 42; not chosen for favorable results."
+    },
+    {
+      "name": "wind_improvement",
+      "seed": 30008,
+      "scenario": "wind",
+      "title": "风扰动案例：随机风训练改善目标区着陆",
+      "note": "First seed in 30000..30019 where DR reaches the target and control does not. Illustrative selection, not unbiased performance evidence."
+    },
+    {
+      "name": "wind_remaining_failure",
+      "seed": 30000,
+      "scenario": "wind",
+      "title": "剩余局限：随机风策略仍会失败",
+      "note": "First seed in 30000..30019 where DR does not reach the target. Includes off-pad resting, collision, bounds or timeout."
+    }
+  ],
+  "purpose": "Illustrative successes and limitations; aggregate claims use independent 40000..40099 tests."
+}

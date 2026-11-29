@@ -1,0 +1,121 @@
+{
+  "episodes_per_policy_scenario": 100,
+  "seed_start": 40000,
+  "scenarios": {
+    "nominal": {},
+    "wind": {
+      "enable_wind": true,
+      "wind_power": 15.0,
+      "turbulence_power": 1.5
+    },
+    "wind_only_5": {
+      "enable_wind": true,
+      "wind_power": 5.0,
+      "turbulence_power": 0.0
+    },
+    "wind_only_10": {
+      "enable_wind": true,
+      "wind_power": 10.0,
+      "turbulence_power": 0.0
+    },
+    "wind_only_15": {
+      "enable_wind": true,
+      "wind_power": 15.0,
+      "turbulence_power": 0.0
+    },
+    "wind_only_20": {
+      "enable_wind": true,
+      "wind_power": 20.0,
+      "turbulence_power": 0.0
+    },
+    "turbulence_only_0.5": {
+      "enable_wind": true,
+      "wind_power": 0.0,
+      "turbulence_power": 0.5
+    },
+    "turbulence_only_1": {
+      "enable_wind": true,
+      "wind_power": 0.0,
+      "turbulence_power": 1.0
+    },
+    "turbulence_only_1.5": {
+      "enable_wind": true,
+      "wind_power": 0.0,
+      "turbulence_power": 1.5
+    },
+    "turbulence_only_2": {
+      "enable_wind": true,
+      "wind_power": 0.0,
+      "turbulence_power": 2.0
+    },
+    "combined_20_2": {
+      "enable_wind": true,
+      "wind_power": 20.0,
+      "turbulence_power": 2.0
+    }
+  },
+  "policies": [
+    {
+      "name": "heuristic",
+      "kind": "heuristic",
+      "group": "heuristic",
+      "training_seed": null
+    },
+    {
+      "name": "control_seed42",
+      "kind": "ppo",
+      "group": "control",
+      "training_seed": 42,
+      "model": "artifacts/wind_study_v1/runs/control_seed42/best_model.zip",
+      "model_sha256": "af82f875d03bb5d51c5c50b2b448e235bb36cc85488cbabd96f8c18190f7dc7e"
+    },
+    {
+      "name": "dr_seed42",
+      "kind": "ppo",
+      "group": "dr",
+      "training_seed": 42,
+      "model": "artifacts/wind_study_v1/runs/dr_seed42/best_model.zip",
+      "model_sha256": "c608eca32fbefeaefc3d73db347b0f26b5c1aef2f7af93f14466711a6da42713"
+    },
+    {
+      "name": "control_seed43",
+      "kind": "ppo",
+      "group": "control",
+      "training_seed": 43,
+      "model": "artifacts/wind_study_v1/runs/control_seed43/best_model.zip",
+      "model_sha256": "a051deda3ee67f6b3f2e4c801734179eba1055fa116d1e2a109923e229547553"
+    },
+    {
+      "name": "dr_seed43",
+      "kind": "ppo",
+      "group": "dr",
+      "training_seed": 43,
+      "model": "artifacts/wind_study_v1/runs/dr_seed43/best_model.zip",
+      "model_sha256": "c1042e19139540cecc670c27cdcd2d766bf30fe83f9f34a7f3831c10669f3e03"
+    },
+    {
+      "name": "control_seed44",
+      "kind": "ppo",
+      "group": "control",
+      "training_seed": 44,
+      "model": "artifacts/wind_study_v1/runs/control_seed44/best_model.zip",
+      "model_sha256": "9cd414e91c7c75f3935646a8fbbf45a36bb9f0a6acebd3cede63c904ed1e28b0"
+    },
+    {
+      "name": "dr_seed44",
+      "kind": "ppo",
+      "group": "dr",
+      "training_seed": 44,
+      "model": "artifacts/wind_study_v1/runs/dr_seed44/best_model.zip",
+      "model_sha256": "a52885f09e8807076d0106ddfe48a2ec933ed7cf32f252fa62e558d28a96efcf"
+    }
+  ],
+  "protocol_sha256": "c3c08c47c559d70458fd8aa15ab2a0021667ac6b405a3d8957018b911440b4a2",
+  "git_commit": "9989a652a4ad1fe631d85c77e30ad7cd6c51f708",
+  "python": "3.13.2",
+  "deterministic_actions": true,
+  "source_sha256": {
+    "evaluate.py": "e12ee05caf7d1d5ff016494cea16b7e754154f44c71e6a3280feea05f0e419c8",
+    "common.py": "4ed9f321162754b4c53dcbdaab57f08e5d07d8b515a419b04de3d1eb6f1dd6c2"
+  }
+}

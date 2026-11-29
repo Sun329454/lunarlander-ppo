@@ -4,6 +4,9 @@ import json
 import time
 import platform
 import importlib.metadata
+import hashlib
+import subprocess
+from pathlib import Path
 import numpy as np
 import torch
 from stable_baselines3 import PPO
@@ -12,33 +15,46 @@ from stable_baselines3.common.env_util import make_vec_env
 from stable_baselines3.common.logger import configure
 from .common import ENV_ID, episode, save_csv
 from .paths import RUNS_DIR
+from .randomization import DR_CONFIG, make_randomized_env
 
 class Validation(BaseCallback):
-    def __init__(self, folder, every=65536):
+    def __init__(self, folder, every=65536, scenarios=('nominal',), seed_start=10000, episodes=10):
         super().__init__()
         self.folder, self.every, self.next_eval = folder, every, every
         self.history, self.best, self.started = [], -float('inf'), time.time()
+        self.scenarios, self.seed_start, self.episodes = scenarios, seed_start, episodes
 
     def evaluate(self):
-        values = [episode(self.model, seed)[0] for seed in range(10000, 10010)]
+        values = [episode(self.model, seed, scenario)[0] for scenario in self.scenarios
+                  for seed in range(self.seed_start, self.seed_start+self.episodes)]
         mean = float(np.mean([x['total_return'] for x in values]))
-        entry = dict(timesteps=self.num_timesteps, mean_return=mean,
+        entry = dict(timesteps=self.num_timesteps, phase='post_update', n_updates=self.model._n_updates,
+            mean_return=mean,
             std_return=float(np.std([x['total_return'] for x in values], ddof=1)),
             success_rate=float(np.mean([x['success'] for x in values])),
+            pad_success_rate=float(np.mean([x['pad_success'] for x in values])),
             elapsed_seconds=time.time()-self.started)
         self.history.append(entry)
         save_csv(self.folder/'validation.csv', self.history)
-        save_csv(self.folder/f'validation_{self.num_timesteps}.csv', values)
+        save_csv(self.folder/f'validation_{self.num_timesteps}_post_update.csv', values)
         if mean > self.best:
             self.best = mean
             self.model.save(self.folder/'best_model')
             (self.folder/'best_checkpoint.json').write_text(json.dumps(entry, indent=2), encoding='utf-8')
         print(json.dumps(entry), flush=True)
 
-    def _on_step(self):
+    def _on_rollout_start(self):
+        # SB3 calls this after the previous rollout's optimizer updates.
         if self.num_timesteps >= self.next_eval:
             self.evaluate()
-            self.next_eval += self.every
+            self.next_eval = (self.num_timesteps // self.every + 1) * self.every
+
+    def _on_training_end(self):
+        # Includes the final optimizer update, even for a short smoke run.
+        if not self.history or self.history[-1]['timesteps'] != self.num_timesteps:
+            self.evaluate()
+
+    def _on_step(self):
         return True
 
 def main():
@@ -47,10 +63,22 @@ def main():
     p.add_argument('--steps', type=int, default=1048576)
     p.add_argument('--entropy', type=float, default=.01)
     p.add_argument('--name', default=None)
+    p.add_argument('--domain', choices=['nominal','randomized'], default='nominal')
+    p.add_argument('--init-model', type=Path, help='Continue from these weights AND optimizer state')
+    p.add_argument('--run-dir', type=Path, help='Explicit output directory; refuses existing config')
+    p.add_argument('--validation-scenarios', nargs='+', default=['nominal'])
+    p.add_argument('--validation-seed-start', type=int, default=10000)
+    p.add_argument('--validation-episodes', type=int, default=10)
+    p.add_argument('--validation-every', type=int, default=65536)
     a=p.parse_args()
     torch.set_num_threads(1)
     name=a.name or f'ppo_seed{a.seed}'
-    folder=RUNS_DIR/name
+    if a.steps <= 0 or a.validation_episodes <= 0 or a.validation_every <= 0:
+        p.error('Steps, validation episodes and interval must be positive')
+    from .common import SCENARIOS
+    if any(s not in SCENARIOS for s in a.validation_scenarios):
+        p.error('Unknown validation scenario')
+    folder=a.run_dir or RUNS_DIR/name
     folder.mkdir(parents=True, exist_ok=True)
     if (folder/'config.json').exists():
         raise FileExistsError(f'Run already exists: {folder}; choose a new --name.')
@@ -58,21 +86,44 @@ def main():
         batch_size=64, n_epochs=4, gamma=.999, gae_lambda=.98, learning_rate=.0003,
         clip_range=.2, ent_coef=a.entropy, vf_coef=.5, max_grad_norm=.5,
         policy='MlpPolicy', net_arch=dict(pi=[64,64], vf=[64,64]), activation='Tanh',
-        env=ENV_ID, device='cpu', validation_seeds=list(range(10000,10010)),
-        validation_every=65536, normalize_observations=False, normalize_rewards=False,
+        env=ENV_ID, device='cpu', domain=a.domain,
+        randomization=DR_CONFIG if a.domain=='randomized' else None,
+        initialization=None if a.init_model is None else dict(path=a.init_model.as_posix(),
+            sha256=hashlib.sha256(a.init_model.read_bytes()).hexdigest(), retains_optimizer=True),
+        validation_seeds=list(range(a.validation_seed_start,a.validation_seed_start+a.validation_episodes)),
+        validation_scenarios=a.validation_scenarios, selection='mean_original_return_equal_scenario_weight',
+        validation_phase='post_update', validation_every=a.validation_every,
+        normalize_observations=False, normalize_rewards=False,
         platform=platform.platform(), python=platform.python_version(),
         versions={k:importlib.metadata.version(k) for k in ['torch','stable-baselines3','gymnasium','numpy','Box2D']})
+    config['git_commit']=subprocess.run(['git','rev-parse','HEAD'],capture_output=True,text=True).stdout.strip()
+    config['source_sha256']={Path(__file__).name:hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
+    from . import randomization, common
+    for module in (randomization, common):
+        source=Path(module.__file__)
+        config['source_sha256'][source.name]=hashlib.sha256(source.read_bytes()).hexdigest()
+    env=make_vec_env(make_randomized_env if a.domain=='randomized' else ENV_ID,
+        n_envs=16,seed=a.seed,monitor_dir=str(folder/'monitor'),
+        monitor_kwargs={'info_keywords':('enable_wind','wind_power','turbulence_power')} if a.domain=='randomized' else None)
+    if a.init_model:
+        model=PPO.load(a.init_model,env=env,device='cpu',seed=a.seed,ent_coef=a.entropy)
+        for key in ('n_steps','batch_size','n_epochs','gamma','gae_lambda','learning_rate','clip_range','ent_coef'):
+            value=getattr(model,key)
+            config[key]=float(value(1.0)) if callable(value) else value
+        config['initial_model_timesteps']=model.num_timesteps
+    else:
+        model=PPO('MlpPolicy',env,seed=a.seed,device='cpu',verbose=0,n_steps=1024,
+            batch_size=64,n_epochs=4,gamma=.999,gae_lambda=.98,learning_rate=.0003,
+            clip_range=.2,ent_coef=a.entropy,policy_kwargs=dict(net_arch=dict(pi=[64,64],vf=[64,64])))
+        config['initial_model_timesteps']=0
     (folder/'config.json').write_text(json.dumps(config, indent=2), encoding='utf-8')
-    env=make_vec_env(ENV_ID,n_envs=16,seed=a.seed,monitor_dir=str(folder/'monitor'))
-    model=PPO('MlpPolicy',env,seed=a.seed,device='cpu',verbose=0,n_steps=1024,
-        batch_size=64,n_epochs=4,gamma=.999,gae_lambda=.98,learning_rate=.0003,
-        clip_range=.2,ent_coef=a.entropy,policy_kwargs=dict(net_arch=dict(pi=[64,64],vf=[64,64])))
     model.set_logger(configure(str(folder),['csv']))
-    cb=Validation(folder)
+    cb=Validation(folder,a.validation_every,a.validation_scenarios,a.validation_seed_start,a.validation_episodes)
     start=time.time()
     model.learn(total_timesteps=a.steps,callback=cb)
     model.save(folder/'final_model')
     (folder/'completed.json').write_text(json.dumps(dict(actual_steps=model.num_timesteps,
+        total_steps_including_initial=config['initial_model_timesteps']+model.num_timesteps,
         elapsed_seconds=time.time()-start),indent=2),encoding='utf-8')
     env.close()
 

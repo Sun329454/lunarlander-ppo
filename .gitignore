@@ -13,8 +13,8 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# Local presentation input contains machine-specific absolute paths.
-# Regenerate with: python -m scripts.prepare_slides
+# Classroom reports and slides are kept outside this code repository.
+/docs/
 /artifacts/results/slides_data.json
 
 # Trained model ZIPs, CSV evidence, figures and videos are intentionally tracked.

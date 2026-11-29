@@ -1,0 +1,79 @@
+{
+  "seed": 43,
+  "requested_steps": 1048576,
+  "n_envs": 16,
+  "n_steps": 1024,
+  "batch_size": 64,
+  "n_epochs": 4,
+  "gamma": 0.999,
+  "gae_lambda": 0.98,
+  "learning_rate": 0.0003,
+  "clip_range": 0.2,
+  "ent_coef": 0.01,
+  "vf_coef": 0.5,
+  "max_grad_norm": 0.5,
+  "policy": "MlpPolicy",
+  "net_arch": {
+    "pi": [
+      64,
+      64
+    ],
+    "vf": [
+      64,
+      64
+    ]
+  },
+  "activation": "Tanh",
+  "env": "LunarLander-v3",
+  "device": "cpu",
+  "domain": "randomized",
+  "randomization": {
+    "nominal_probability": 0.25,
+    "wind_low": 0.0,
+    "wind_high": 20.0,
+    "turbulence_low": 0.0,
+    "turbulence_high": 2.0
+  },
+  "initialization": {
+    "path": "D:/\u5927\u5b66\u8bfe\u7a0b/\u5927\u56db\u4e0a/\u5f3a\u5316\u5b66\u4e60/Project7_LunarLander/artifacts/runs/ppo_seed43/final_model.zip",
+    "sha256": "6220f50ad430beb4b37f23e5f7c678de33b2a41f69a9e6493d8350cb9f7de33a",
+    "retains_optimizer": true
+  },
+  "validation_seeds": [
+    11000,
+    11001,
+    11002,
+    11003,
+    11004,
+    11005,
+    11006,
+    11007,
+    11008,
+    11009
+  ],
+  "validation_scenarios": [
+    "nominal",
+    "wind"
+  ],
+  "selection": "mean_original_return_equal_scenario_weight",
+  "validation_phase": "post_update",
+  "validation_every": 65536,
+  "normalize_observations": false,
+  "normalize_rewards": false,
+  "platform": "Windows-11-10.0.26320-SP0",
+  "python": "3.13.2",
+  "versions": {
+    "torch": "2.15.0",
+    "stable-baselines3": "2.9.2",
+    "gymnasium": "1.4.0",
+    "numpy": "2.2.5",
+    "Box2D": "2.3.10"
+  },
+  "git_commit": "9989a652a4ad1fe631d85c77e30ad7cd6c51f708",
+  "source_sha256": {
+    "train.py": "6f6164c12fa73c2cf6b86a0458e0b90f3257c1f41832bed4fdd08bc074325514",
+    "randomization.py": "65b8427c51fb4b6e8f5a3163fa7fc32cb5d9f1da6023f1b2d85c72922461c09d",
+    "common.py": "4ed9f321162754b4c53dcbdaab57f08e5d07d8b515a419b04de3d1eb6f1dd6c2"
+  },
+  "initial_model_timesteps": 1048576
+}

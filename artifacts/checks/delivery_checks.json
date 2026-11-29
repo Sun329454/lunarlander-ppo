@@ -1,0 +1,19 @@
+{
+  "local_readme_links_checked": 17,
+  "comparison_videos": 3,
+  "video_durations_seconds": {
+    "nominal_fixed": 8.24,
+    "wind_improvement": 8.32,
+    "wind_remaining_failure": 8.12
+  },
+  "candidate_replay_matches": true,
+  "recording_reward_sums_match": true,
+  "figures_visually_checked": [
+    "main_comparison",
+    "strength_sweep",
+    "failure_modes",
+    "validation_curve"
+  ],
+  "report_and_slide_files_in_current_tree": 0,
+  "original_experiment_files_unchanged": 198
+}

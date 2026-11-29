@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "training_runs": [
+    "control_seed42",
+    "dr_seed42",
+    "control_seed43",
+    "dr_seed43",
+    "control_seed44",
+    "dr_seed44"
+  ],
+  "evaluated_episodes": 7700,
+  "policy_scenario_groups": 77,
+  "protocol_sha256": "c3c08c47c559d70458fd8aa15ab2a0021667ac6b405a3d8957018b911440b4a2",
+  "episodes_sha256": "e38a60c585fe3f0e00c5ce7be00235f94116a7f766f841ef2c61ddf35a388bdf",
+  "checks": [
+    "paired initialization/budget/algorithm",
+    "training source hashes",
+    "post-update final validation",
+    "validation-only checkpoint selection",
+    "complete independent test matrix",
+    "metric consistency"
+  ]
+}

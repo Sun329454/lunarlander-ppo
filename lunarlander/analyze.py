@@ -47,7 +47,8 @@ def main():
     ax.set_xticks(range(len(d)),[LABELS[x] for x in names],fontsize=10)
     ax.set(title='独立测试集平均回报',ylabel='回报')
     ax.axhline(0,color='black',lw=.7)
-    finish(fig,'test_returns.png','每种策略 100 个回合；误差线为回合均值的近似 95% 置信区间。')
+    counts='/'.join(str(int(n)) for n in sorted(d.n.unique()))
+    finish(fig,'test_returns.png',f'每种策略 {counts} 个回合；误差线为回合均值的近似 95% 置信区间。')
     fig,ax=plt.subplots(figsize=(8.2,4.5))
     x=np.arange(len(d)); w=.25
     for i,(key,label,color) in enumerate([('success_rate','稳定着陆','#376a9c'),('pad_success','目标区着陆','#6d8a6b'),('return_ge_200','回报达到 200','#b58b4f')]):
@@ -61,7 +62,8 @@ def main():
         ax.plot([0,1,2],s.mean_return,'o-',label=LABELS[name])
     ax.set_xticks([0,1,2],['标准环境','风与湍流','观测噪声'])
     ax.set(title='未经扰动训练的策略表现',ylabel='平均回报'); ax.legend(frameon=False,ncol=2)
-    finish(fig,'robustness.png','每种策略、每个场景各 100 回合；不在扰动测试集调参。')
+    counts='/'.join(str(int(n)) for n in sorted(summary.n.unique()))
+    finish(fig,'robustness.png',f'每种策略、每个场景各 {counts} 回合；不在扰动测试集调参。')
     rng=np.random.default_rng(2026)
     pairs={}
     for scenario in ['nominal','wind','noise']:

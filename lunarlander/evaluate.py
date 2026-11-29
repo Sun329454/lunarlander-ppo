@@ -1,63 +1,139 @@
-"""Held-out evaluation. Never use these results to choose a training checkpoint."""
+"""Explicit, immutable held-out evaluations with model/data provenance."""
 import argparse
+from concurrent.futures import ProcessPoolExecutor
+import hashlib
 import json
+from pathlib import Path
+import platform
+import subprocess
+import time
 import numpy as np
 import torch
-from concurrent.futures import ProcessPoolExecutor
 from stable_baselines3 import PPO
-from .common import episode, save_csv
-from .paths import RUNS_DIR, RESULTS_DIR
+from .common import SCENARIOS, episode, save_csv
+from .paths import ROOT, RUNS_DIR
+
+
+def wilson(successes, n):
+    if n <= 0:
+        raise ValueError('Wilson interval requires observations')
+    rate=successes/n; z=1.96
+    center=(rate+z*z/(2*n))/(1+z*z/n)
+    half=z*np.sqrt(rate*(1-rate)/n+z*z/(4*n*n))/(1+z*z/n)
+    return max(0.0,float(center-half)), min(1.0,float(center+half))
+
 
 def summarize(rows):
     result=[]
     for policy in sorted({r['policy'] for r in rows}):
         for scenario in sorted({r['scenario'] for r in rows}):
             group=[r for r in rows if r['policy']==policy and r['scenario']==scenario]
-            if not group: continue
-            returns=np.array([r['total_return'] for r in group])
-            n=len(group)
-            # Wilson interval for an episode-level binary outcome, not across-training uncertainty.
-            rate=np.mean([r['success'] for r in group]); z=1.96
-            center=(rate+z*z/(2*n))/(1+z*z/n)
-            half=z*np.sqrt(rate*(1-rate)/n+z*z/(4*n*n))/(1+z*z/n)
-            result.append(dict(policy=policy,scenario=scenario,n=n,mean_return=float(returns.mean()),
-                std_return=float(returns.std(ddof=1)),median_return=float(np.median(returns)),
-                min_return=float(returns.min()),success_rate=float(rate),success_ci_low=center-half,
-                success_ci_high=center+half,**{key:float(np.mean([r[key] for r in group])) for key in
-                ['pad_success','return_ge_200','length','crashed','out_of_bounds','timeout','main_steps','side_steps','fuel_penalty']}))
+            if not group:
+                continue
+            returns=np.array([r['total_return'] for r in group]); n=len(group)
+            success=sum(r['success'] for r in group)
+            pad=sum(r['pad_success'] for r in group)
+            success_ci=wilson(success,n); pad_ci=wilson(pad,n)
+            row=dict(policy=policy,group=group[0].get('group',policy),
+                training_seed=group[0].get('training_seed'),scenario=scenario,n=n,
+                mean_return=float(returns.mean()),std_return=float(returns.std(ddof=1)) if n>1 else 0.0,
+                median_return=float(np.median(returns)),min_return=float(returns.min()),
+                success_rate=success/n,success_ci_low=success_ci[0],success_ci_high=success_ci[1],
+                pad_ci_low=pad_ci[0],pad_ci_high=pad_ci[1],
+                **{key:float(np.mean([r[key] for r in group])) for key in
+                ['pad_success','return_ge_200','length','crashed','out_of_bounds','timeout',
+                 'main_steps','side_steps','fuel_penalty','airborne_after_contact']})
+            for label in ('pad_landing','off_pad_landing','crashed','out_of_bounds','timeout','other'):
+                row[f'outcome_{label}']=sum(r['outcome']==label for r in group)/n
+            row['contact_n']=sum(r['first_contact_step'] is not None for r in group)
+            for field in ('first_contact_vx','first_contact_vy','first_contact_angle'):
+                values=[abs(r[field]) for r in group if r[field] is not None]
+                row[f'mean_abs_{field}']=float(np.mean(values)) if values else None
+            result.append(row)
     return result
 
+
 def evaluate_policy(task):
-    name,episodes,seed_start=task
+    specification,scenario,episodes,seed_start=task
     torch.set_num_threads(1)
-    policy=name if name in ('random','heuristic') else PPO.load(RUNS_DIR/name/'best_model.zip',device='cpu')
+    policy=(specification['kind'] if specification['kind'] in ('random','heuristic')
+            else PPO.load(specification['resolved_model'],device='cpu'))
     rows=[]
-    for scenario in ['nominal','wind','noise']:
+    env=None
+    try:
+        from .common import make_env
+        env=make_env(scenario)
         for seed in range(seed_start,seed_start+episodes):
-            record,_=episode(policy,seed,scenario)
-            rows.append(dict(policy=name,**record))
+            record,_=episode(policy,seed,scenario,env=env)
+            rows.append(dict(policy=specification['name'],group=specification['group'],
+                             training_seed=specification.get('training_seed'),**record))
+    finally:
+        if env is not None:
+            env.close()
     return rows
+
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('--episodes',type=int,default=100)
-    p.add_argument('--seed-start',type=int,default=20000)
-    p.add_argument('--workers',type=int,default=3)
+    selection=p.add_mutually_exclusive_group(required=True)
+    selection.add_argument('--protocol',type=Path,help='Predefined study protocol')
+    selection.add_argument('--policies',nargs='+',help='Explicit original run names, random, or heuristic')
+    p.add_argument('--output',type=Path,required=True,help='New directory; existing output is never overwritten')
+    p.add_argument('--scenarios',nargs='+',choices=list(SCENARIOS))
+    p.add_argument('--episodes',type=int)
+    p.add_argument('--seed-start',type=int)
+    p.add_argument('--workers',type=int,default=6)
     a=p.parse_args()
-    torch.set_num_threads(1)
-    policies=['random','heuristic']
-    for folder in sorted((RUNS_DIR).glob('*')):
-        if (folder/'completed.json').exists():
-            policies.append(folder.name)
+    protocol=json.loads(a.protocol.read_text(encoding='utf-8')) if a.protocol else None
+    test=protocol['final_test'] if protocol else {}
+    episodes=a.episodes if a.episodes is not None else test.get('episodes_per_policy_scenario',100)
+    seed_start=a.seed_start if a.seed_start is not None else test.get('seed_start',20000)
+    scenarios=a.scenarios or list(test.get('scenarios',{'nominal':{},'wind':{},'noise':{}}))
+    if episodes<1 or a.workers<1 or seed_start<0:
+        p.error('Positive episodes/workers and non-negative seed start required')
+    policies=protocol['policies'] if protocol else [dict(name=name,
+        kind=name if name in ('random','heuristic') else 'ppo',group=name,training_seed=None,
+        **({} if name in ('random','heuristic') else {'model':str(RUNS_DIR/name/'best_model.zip')}))
+        for name in a.policies]
+    if len({x['name'] for x in policies})!=len(policies) or len(set(scenarios))!=len(scenarios):
+        p.error('Policy and scenario names must be unique')
+    if any(s not in SCENARIOS for s in scenarios):
+        p.error('Unknown scenario in protocol')
+    if protocol:
+        for scenario in scenarios:
+            if scenario in test['scenarios'] and test['scenarios'][scenario] != SCENARIOS[scenario]:
+                raise ValueError(f'Scenario changed since protocol was saved: {scenario}')
+    for spec in policies:
+        if spec['kind']=='ppo':
+            model=Path(spec['model'])
+            model=model if model.is_absolute() else ROOT/model
+            spec['model_sha256']=hashlib.sha256(model.read_bytes()).hexdigest()
+            spec['resolved_model']=str(model)
+    # Preflight all model paths before creating an output directory.
+    a.output.mkdir(parents=True,exist_ok=False)
+    start=time.time()
+    config=dict(episodes_per_policy_scenario=episodes,seed_start=seed_start,scenarios={s:SCENARIOS[s] for s in scenarios},
+        policies=[{k:v for k,v in spec.items() if k!='resolved_model'} for spec in policies],
+        protocol_sha256=hashlib.sha256(a.protocol.read_bytes()).hexdigest() if a.protocol else None,
+        git_commit=subprocess.run(['git','rev-parse','HEAD'],cwd=ROOT,capture_output=True,text=True).stdout.strip(),
+        python=platform.python_version(),deterministic_actions=True,
+        source_sha256={name:hashlib.sha256((Path(__file__).parent/name).read_bytes()).hexdigest()
+                       for name in ('evaluate.py','common.py')})
+    (a.output/'config.json').write_text(json.dumps(config,indent=2),encoding='utf-8')
+    tasks=[(spec,scenario,episodes,seed_start) for spec in policies for scenario in scenarios]
     rows=[]
-    tasks=[(name,a.episodes,a.seed_start) for name in policies]
     with ProcessPoolExecutor(max_workers=a.workers) as pool:
         for batch in pool.map(evaluate_policy,tasks):
             rows.extend(batch)
-            save_csv(RESULTS_DIR/'episodes.csv',rows)
-            for item in summarize(batch): print(json.dumps(item),flush=True)
+            save_csv(a.output/'episodes.csv',rows)
+            item=summarize(batch)[0]
+            print(json.dumps({k:item[k] for k in ('policy','scenario','mean_return','pad_success','n')}),flush=True)
     summaries=summarize(rows)
-    save_csv(RESULTS_DIR/'summary.csv',summaries)
-    (RESULTS_DIR/'summary.json').write_text(json.dumps(summaries,indent=2),encoding='utf-8')
+    save_csv(a.output/'summary.csv',summaries)
+    (a.output/'summary.json').write_text(json.dumps(summaries,indent=2),encoding='utf-8')
+    (a.output/'completed.json').write_text(json.dumps(dict(episodes=len(rows),
+        policy_scenario_groups=len(tasks),elapsed_seconds=time.time()-start),indent=2),encoding='utf-8')
 
-if __name__=='__main__': main()
+
+if __name__=='__main__':
+    main()

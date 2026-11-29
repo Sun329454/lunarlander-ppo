@@ -1,93 +1,107 @@
-# LunarLander 自动着陆系统
+# LunarLander：PPO 自动着陆与风扰动鲁棒性
 
-强化学习与智能决策（2026 秋）课程项目 7。使用 **PPO** 在 Gymnasium `LunarLander-v3` 中学习离散发动机控制，并比较规则策略、训练随机性及扰动下的表现。
+强化学习与智能决策（2026 秋）项目 7。成员：孙家桢、金珂琪。
 
-成员：孙家桢、金珂琪。
+项目使用 Stable-Baselines3 PPO 控制 Gymnasium `LunarLander-v3` 的四种离散发动机动作。研究主线是：**标准环境能否可靠着陆 → 遇到风和湍流后如何失效 → 随机风训练能否改善表现，以及付出什么代价。**
 
-## 仓库结构
+仓库保留训练与评估代码、模型、逐回合结果、图表和真实运行视频。课程报告、PPT 及其生成工具不纳入当前仓库。
+
+## 新增实验：受控的随机风继续训练
+
+两组分别使用训练种子 42、43、44；同一个种子的两组从**完全相同的原始训练终点模型及 optimizer state**出发。这样比较的是训练环境的变化，而不是额外训练时间的变化。
+
+| 项目 | 标准环境继续训练（control） | 随机风继续训练（DR） |
+| --- | --- | --- |
+| 初始训练 | 已有标准环境模型，1,048,576 步 | 同一份模型与优化器状态 |
+| 新增训练预算 | 1,048,576 步 | 1,048,576 步 |
+| 每条训练路线总预算 | 2,097,152 步 | 2,097,152 步 |
+| 训练环境 | 无风、无湍流 | 每回合 25% 概率无扰动；其余回合独立采样 wind ∼ U(0,20)、turbulence ∼ U(0,2) |
+| 算法、网络、奖励 | 相同 PPO、64×64 Tanh 网络、Gymnasium 原始奖励 | 相同 |
+| 模型选择 | 标准环境与固定风场景的验证平均原始回报，等权 | 相同 |
+| 验证种子 | 11000–11009，每场景 10 回合 | 相同 |
+| 最终测试种子 | 40000–40099，每场景 100 回合 | 相同 |
+
+这是一项 **Domain Randomization 继续训练实验**。风参数在每回合 reset **之前**抽取，使用与地形、初始推力分离的随机数流；风的演化、动力学、观测和奖励仍由 Gymnasium 提供。没有复制其他项目的算法实现，也没有使用外部预训练权重。
+
+每新增 65,536 步在**优化器更新后**验证；训练结束的最后一次更新也纳入模型选择。验证标准在训练前固定，最终测试不用于挑选检查点或调参。完整计划见 [protocol.json](artifacts/wind_study_v1/protocol.json)。
+
+表中的步数指训练环境交互，验证与测试另计。两组均保留所有训练终点模型和按验证规则选出的模型。
+
+### 实验结果
+
+本轮新增六次继续训练，共 **6,291,456 个训练环境交互步**；完成 **7,700 个独立测试回合**（7 个策略 × 11 个场景 × 100 回合）。下表为三训练种子的均值，回报后的 ± 为种子均值之间的样本标准差。
+
+| 场景 | 标准继续训练：回报 | 随机风继续训练：回报 | 标准继续训练：目标区率 | 随机风继续训练：目标区率 |
+| --- | ---: | ---: | ---: | ---: |
+| 标准环境 | 273.4 ± 5.0 | 254.4 ± 2.5 | 95.7% | 95.3% |
+| 风与湍流（15，1.5） | 148.1 ± 26.2 | 176.6 ± 21.3 | 22.7% | 34.0% |
+| 强组合（20，2） | 28.7 ± 6.2 | 79.4 ± 7.0 | 8.0% | 13.0% |
+
+风与湍流主场景的分种子结果：
+
+| 训练种子 | 标准继续训练目标区率 | 随机风继续训练目标区率 | 差值 |
+| --- | ---: | ---: | ---: |
+| 42 | 21% | 26% | +5 个百分点 |
+| 43 | 27% | 31% | +4 个百分点 |
+| 44 | 20% | 45% | +25 个百分点 |
+
+**结果解释：**随机风训练在这三个种子上的风场景目标区率平均提高 **11.3 个百分点**，平均回报提高 **28.5**；机体碰撞率从 **36.0% 降到 19.7%**。但目标区率差值的配对 bootstrap 95% 区间为 **−2.3 至 +26.3 个百分点**，仍包含零差异；只有三个训练种子，不能据此声称已证明稳定、普遍的提升。回报差值的对应区间为 **+4.8 至 +52.7**。
+
+**代价与剩余问题：**标准环境目标区率基本持平（95.7% → 95.3%），平均回报下降 19.0；发动机成本代理在标准环境从 34.3 增至 52.9，在风场景从 32.3 增至 48.9。风场景仍有 **40.3%** 回合停稳但未满足目标区着陆条件。纯风强度达到 20 时，随机风组目标区率为 **16.3%**，低于对照的 **17.7%**，也低于规则策略的 **30.0%**。目前的收益主要体现在减少碰撞、应对湍流，强风下精准落点与控制效率仍是后续改进重点。
+
+以上均是本项目实际运行结果。规则策略在同一批风测试种子上回报为 98.6、目标区率为 21.0%。这些结果不与其他仓库采用不同动作空间、预算或成功口径的成绩直接比较。
+
+证据：[逐回合记录](artifacts/wind_study_v1/evaluation/episodes.csv) · [分模型汇总与 Wilson 区间](artifacts/wind_study_v1/evaluation/summary.csv) · [跨种子汇总](artifacts/wind_study_v1/evaluation/aggregate.csv) · [配对统计](artifacts/wind_study_v1/evaluation/analysis.json) · [实验完整性核查](artifacts/wind_study_v1/audit.json)。
+
+![随机风训练收益与代价](artifacts/wind_study_v1/figures/main_comparison.png)
+
+![风力与湍流强度扫描](artifacts/wind_study_v1/figures/strength_sweep.png)
+
+另见 [失败类型组成](artifacts/wind_study_v1/figures/failure_modes.png) 和 [验证曲线](artifacts/wind_study_v1/figures/validation_curve.png)。
+
+### 对照视频
+
+视频两侧使用相同环境种子，左侧为标准继续训练，右侧为随机风继续训练；均使用预先固定的训练种子 42。先结束的一侧保持最终画面，不改变另一侧播放速度。
+
+- [风中改善案例](artifacts/wind_study_v1/demos/wind_improvement/comparison.mp4)：种子 30008，对照机体碰撞，随机风策略落到目标区。
+- [仍会失败的案例](artifacts/wind_study_v1/demos/wind_remaining_failure/comparison.mp4)：种子 30000，对照成功，随机风策略停在目标区外。
+- [标准环境对照](artifacts/wind_study_v1/demos/nominal_fixed/comparison.mp4)：种子 30000，两侧均完成目标区着陆。
+
+改善与失败视频分别选择演示种子 30000–30019 中第一个满足对应条件的案例，选择规则和全部候选回合见 [selection.json](artifacts/wind_study_v1/demos/selection.json) 与 [candidate_episodes.csv](artifacts/wind_study_v1/demos/candidate_episodes.csv)。它们用于解释策略行为，不代表未经筛选的成功率。下载后可打开 [离线视频入口](artifacts/wind_study_v1/demos/index.html)；GitHub 文件页面不运行 HTML。
+
+## 目录
 
 ```text
-lunarlander-ppo/
-├── README.md                       # 项目介绍、安装与复现说明
-├── requirements.txt                # Python 依赖版本
-├── lunarlander/                    # 核心实验代码（Python 包）
-│   ├── __init__.py
-│   ├── paths.py                    # 统一管理数据、模型和文档路径
-│   ├── common.py                   # 环境、基准策略、回合运行与着陆指标
-│   ├── train.py                    # PPO 训练、验证与模型保存
-│   ├── evaluate.py                 # 独立测试与指标汇总
-│   ├── analyze.py                  # 统计分析和结果制图
-│   └── demo.py                     # 窗口演示、视频录制与状态动作遥测
-├── scripts/                        # 实验组织和交付材料生成
-│   ├── __init__.py
-│   ├── run_experiments.py          # 同时启动四组原始训练实验
-│   ├── build_report.py             # 根据实际结果生成中文报告 PDF
-│   ├── prepare_slides.py           # 为展示材料导出数据
-│   ├── build_slides.mjs            # 可编辑展示的 Artifact Session 回调
-│   └── package_project.py          # 校验实验、生成文件哈希并打包
-├── tests/
-│   └── test_project.py            # 随机种子、奖励统计、截断与渲染检查
-├── docs/                           # 阅读、汇报与提交材料
-│   ├── 项目报告.pdf                # 12 页中文报告
-│   ├── 课堂展示.pdf                # 15 页展示材料
-│   ├── 答辩与演示说明.md            # 汇报安排、现场命令及问答准备
-│   └── 提交前核对.md                # 学号、真实分工与个人复核清单
-└── artifacts/                      # 实际运行产物，随仓库保留
-    ├── runs/                       # 四组训练的配置、日志、验证记录和权重
-    │   ├── ppo_seed42/
-    │   ├── ppo_seed43/
-    │   ├── ppo_seed44/
-    │   └── ppo_noentropy_seed42/
-    ├── results/                    # 逐回合测试、汇总表与统计分析
-    ├── figures/                    # 从实验数据生成的五张结果图
-    ├── demos/                      # 实际运行视频、截图与逐步轨迹
-    │   └── index.html              # 离线视频入口
-    └── checks/
-        └── SHA256SUMS.txt          # 随包文件的 SHA-256 校验清单
+lunarlander/
+  common.py          环境、规则基线、回合运行、着陆与接触指标
+  randomization.py   每回合风与湍流随机化
+  train.py           从零训练或继续训练，验证与模型保存
+  evaluate.py        显式选择模型，独立输出目录，逐回合评估和置信区间
+  analyze_wind.py    多种子对照、扰动曲线、失败组成、配对统计
+  demo.py            实时遥测、暂停/重播/慢速演示、视频录制
+  compare.py         相同初始条件的双画面对照视频
+  analyze.py         原始实验分析
+scripts/
+  run_wind_study.py   启动新的六组配对实验并保存协议
+  verify_wind_study.py 检查预算、模型选择、数据完整性及来源哈希
+  make_wind_demos.py  按公开规则选择改善与失败案例，生成对照视频
+  check_integrity.py  检查仓库文件 SHA-256
+  run_experiments.py  原始四组训练入口
+tests/               环境、随机化、验证时点和防覆盖检查
+artifacts/
+  wind_study_v1/     本轮改进：协议、六组训练、评估、图表、对照视频
+  runs/             原始三组 PPO 和单种子无熵对照
+  results/          原始 1,800 个测试回合
+  figures/          原始实验图表
+  demos/            原始运行视频
+  checks/           文件完整性与测试记录
 ```
 
-根目录另有 Git 配置文件 `.gitignore`、`.gitattributes`。项目说明统一维护在本 README；答辩备忘和提交清单各保留一份 Markdown。缓存、空日志、重复说明及可再生的展示中间数据不纳入版本管理。
+原始噪声测试和单种子熵奖励对照保留为探索性记录，不作为本轮抗风改进的主要证据。原始数据没有被新实验覆盖。
 
-每个训练目录包含：
+## 安装与快速演示
 
-| 文件 | 用途 |
-| --- | --- |
-| `config.json` | 超参数、训练种子和实际依赖版本 |
-| `completed.json` | 实际训练步数与耗时 |
-| `best_model.zip` / `final_model.zip` | 验证集选出的模型 / 训练终点模型；正式测试使用前者 |
-| `best_checkpoint.json` | 最优验证检查点的指标 |
-| `validation.csv` / `validation_*.csv` | 验证曲线 / 每次验证的逐回合记录 |
-| `progress.csv` / `monitor/` | PPO 优化日志 / 16 个并行环境的回合日志 |
-| `stdout.log` | 训练控制台输出；如有错误，另保留 `stderr.log` |
-
-运行链条是：**训练 → 验证集选择模型 → 独立测试 → 统计制图 → 报告与展示**。演示可直接加载已有模型。
-
-## 项目内容与主要结果
-
-- 三个标准 PPO 训练种子（42、43、44），每次训练 1,048,576 步。
-- 一个无熵奖励对照（种子 42），采用相同训练预算。
-- 随机策略、官方 heuristic 规则策略与四个训练模型，在标准、风、观测噪声场景各测试 100 回合，共 1,800 回合。
-- 分别统计稳定着陆、目标区着陆和回报达到 200 分，保留逐回合数据、模型权重和真实运行视频。
-
-以下为三个标准 PPO 模型的汇总；每个模型在每个场景测试 100 回合。回报 SD 是三个训练种子均值之间的样本标准差。
-
-| 场景 | 平均回报 | 跨种子 SD | 平均稳定着陆率 | 平均目标区着陆率 |
-| --- | ---: | ---: | ---: | ---: |
-| 标准环境 | 262.4 | 7.0 | 99.7% | 97.0% |
-| 风与湍流 | 85.6 | 25.4 | 39.7% | 15.7% |
-| 观测噪声 | 266.6 | 5.7 | 98.7% | 97.0% |
-
-规则策略在标准环境的稳定着陆率为 93%，目标区着陆率为 57%。PPO 在标准环境改善了目标区着陆表现，但风扰动下性能明显下降。单种子熵奖励对照属于探索性证据，不能据此推断普遍因果关系。
-
-数据见 [逐回合记录](artifacts/results/episodes.csv)、[汇总表](artifacts/results/summary.csv) 和 [统计分析](artifacts/results/analysis.json)。完整口径及局限见 [项目报告](docs/项目报告.pdf)。
-
-![验证集学习曲线](artifacts/figures/learning_curve.png)
-
-## 快速开始
-
-本次实际运行环境为 Windows、Python 3.13、CPU。依赖版本见 [requirements.txt](requirements.txt)。报告、CSV 和视频可以直接打开；随仓库提供训练权重，演示不需要重新训练。
-
-在**仓库根目录**打开 PowerShell：
+实际运行环境：Windows、Python 3.13、CPU，版本见 [requirements.txt](requirements.txt)。在仓库根目录运行：
 
 ```powershell
 python -m venv .venv
@@ -96,84 +110,86 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m lunarlander.demo --policy ppo_seed42 --seed 30000
 ```
 
-当前原始工作区的已有环境位于仓库上一级，可直接用 `..\.venv\Scripts\python.exe` 代替以上解释器路径。这个快捷方式仅适用于当前工作区。Linux/macOS 使用虚拟环境内的 `python` 执行相同模块；Box2D 若无对应平台的预编译包，需按 Gymnasium 官方说明配置编译工具。
+下文中的 `python` 指已安装依赖的解释器。当前原始工作区的环境位于仓库上一级，可用 `..\.venv\Scripts\python.exe`；这只是本机快捷方式。Linux/macOS 使用各自虚拟环境中的 Python。Box2D 没有对应平台预编译包时，需要编译工具。
 
-下载仓库后可打开 [离线演示入口](artifacts/demos/index.html)，或直接下载 [标准着陆视频](artifacts/demos/ppo_seed42_nominal_30000.mp4)。GitHub 文件页面不会运行本地 HTML 应用。
-
-下面的命令均在仓库根目录运行，`python` 指已安装上述依赖的环境内解释器。也可以像快速开始一样使用完整的虚拟环境解释器路径。
-
-## 演示与复现实验
+加载新的随机风模型：
 
 ```powershell
-# 窗口演示：标准 PPO、风场景、规则策略
-python -m lunarlander.demo --policy ppo_seed42 --seed 30000
-python -m lunarlander.demo --policy ppo_seed42 --scenario wind --seed 30000
-python -m lunarlander.demo --policy heuristic --seed 20000
-
-# 录制视频、状态动作轨迹和回合结果到 artifacts/demos/
-python -m lunarlander.demo --policy ppo_seed42 --seed 30000 --record
-
-# 使用现有模型重做测试，会覆盖 artifacts/results/ 中的评估结果
-python -m lunarlander.evaluate --episodes 100 --seed-start 20000
-
-# 从测试和验证记录重新生成统计分析与图
-python -m lunarlander.analyze
-
-# 新建一次训练，保留已交付的原始运行
-python -m lunarlander.train --seed 42 --name reproduction_seed42 --steps 1048576
+python -m lunarlander.demo --model artifacts/wind_study_v1/runs/dr_seed42/best_model.zip --label PPO-DR --scenario wind --seed 30000 --speed 0.5
 ```
 
-同一策略、场景、种子的演示会覆盖同名轨迹和回合结果；`--record` 还会更新相应视频和截图。视频为 25 fps，环境为 50 fps，每两步取一帧，保留终止帧并停留一秒。
+窗口实时显示动作、回报、水平位置、垂直速度、姿态角和触地状态。**空格暂停，R 重播，Esc 退出**；`--speed 0.5` 为半速。实时演示不覆盖已有记录。
 
-训练拒绝覆盖已有 `config.json` 的运行目录。评估会读取 `artifacts/runs/` 中所有已完成运行的 `best_model.zip`，新增模型后，测试结果中的策略数量也会增加。默认训练每 65,536 步执行一次验证；少于这一间隔的试运行不会产生最优验证模型。
-
-要精确复现原始四组实验，请在一份**不含原 `artifacts/runs/`** 的代码副本中依次运行：
+录制一段新视频（输出同名文件时会拒绝覆盖）：
 
 ```powershell
-python -m scripts.run_experiments
-python -m lunarlander.evaluate
-python -m lunarlander.demo --policy ppo_seed42 --seed 30000 --record
-python -m lunarlander.analyze
-python -m scripts.build_report
+python -m lunarlander.demo --model artifacts/wind_study_v1/runs/dr_seed42/best_model.zip --label PPO-DR --scenario wind --seed 30000 --record --output artifacts/my_demo --name dr_wind
 ```
 
-批量脚本会同时启动四个训练进程，且在启动前检查已有实验，避免覆盖原日志。内存有限时可依次运行训练模块：三个标准种子为 42、43、44；无熵对照参数为 `--seed 42 --entropy 0 --name ppo_noentropy_seed42`。分析、报告和打包脚本针对这四组原始实验设计；更改实验矩阵后应同步调整汇总与展示内容。
+视频为 25 fps，物理环境为 50 Hz，每两步录一帧并保留终止帧；结束画面停留一秒。录制的状态和动作由真实仿真产生。
 
-## 实验口径
-
-- 验证种子为 10000–10009，测试种子为 20000–20099，演示种子从 30000 起。仅根据验证平均回报选择模型，测试时不更新权重。
-- 相同测试种子用于策略间配对比较；动作不同会导致状态轨迹不同。不同平台与依赖版本可能带来数值差异。
-- 训练与测试均保持 Gymnasium 原始奖励，不进行奖励重塑或观测标准化。
-- **稳定着陆**：自然终止、机体休眠、无机体碰撞和水平越界。**目标区着陆**：稳定着陆且机体中心在平台横向范围内、双腿触地。回报 ≥ 200 单独报告。
-- `fuel_penalty` 是发动机命令的成本代理，不是物理燃料消耗；终止奖励会覆盖当步奖励。
-- 风场景开启 `wind_power=15`、`turbulence_power=1.5`。噪声场景仅对策略读到的前 6 个观测分量加入独立 N(0, 0.03²) 噪声；轨迹 CSV 保留真实环境状态。
-- Wilson 区间描述固定模型的回合成功率，不包含重新训练的不确定性。三个训练种子与同一模型的 100 个测试回合属于不同层次。
-
-## 报告、展示与打包
-
-直接阅读 [中文报告](docs/项目报告.pdf)、[课堂展示](docs/课堂展示.pdf) 和 [答辩与演示说明](docs/答辩与演示说明.md)。
+## 复现新的实验
 
 ```powershell
-# 根据已保存的数据和图重新生成 docs/项目报告.pdf
-python -m scripts.build_report
+# 六组继续训练，输出到新目录；不会覆盖交付的 wind_study_v1
+python -m scripts.run_wind_study --output artifacts/wind_reproduction --workers 6
 
-# 导出展示所需的本机中间数据（不提交 Git）
-python -m scripts.prepare_slides
+# 按实验开始时保存的协议，显式评估指定模型
+python -m lunarlander.evaluate --protocol artifacts/wind_reproduction/protocol.json --output artifacts/wind_reproduction/evaluation --workers 6
 
-# 使用现有 PDF 打包到仓库上一级，并更新文件哈希清单
-python -m scripts.package_project
+# 从完整测试数据制图与计算统计量
+python -m lunarlander.analyze_wind --study artifacts/wind_reproduction
+
+# 核查配对设计、验证选择、完整测试矩阵和数据口径
+python -m scripts.verify_wind_study --study artifacts/wind_reproduction
+
+# 制作独立于最终测试集的对照演示
+python -m scripts.make_wind_demos --study artifacts/wind_reproduction
 ```
 
-报告构建使用 Windows 的黑体和 Arial 字体；其他系统重新构建前需修改字体路径。已有 PDF 可直接阅读。报告源内容维护在 `scripts/build_report.py`，不另存重复的 HTML 报告。
+训练脚本需要原始三个 `final_model.zip`，这些文件已随仓库保留。新目录在运行前必须不存在；可减少 `--workers` 降低 CPU/内存占用。每次评估保存模型 SHA-256、协议哈希、场景参数、种子和代码来源信息；不再自动把目录里所有模型混入评估。
 
-`scripts/build_slides.mjs` 是 Artifact Session 的展示构建回调，并非直接用 Node 运行即可生成 PDF 的脚本。先调用 `addMethods`，再调用 `addResults`；后者接收 `prepare_slides` 生成的 `artifacts/results/slides_data.json`。该文件包含本机绝对路径，应按需生成。现有展示 PDF 可以直接使用；若已有新的 15 张 `slide-1.png` 至 `slide-15.png` 渲染图，可通过 `python -m scripts.package_project --slide-images <图片目录>` 更新展示 PDF 后打包。
+仅重测原始模型：
 
-打包脚本会检查原始 1,800 回合测试矩阵、着陆标记和 PDF，生成 [SHA-256 清单](artifacts/checks/SHA256SUMS.txt) 并检查压缩包完整性；清单路径均相对于仓库根目录，清单不对自身计算哈希。使用 `--output <仓库外的zip路径>` 可指定输出位置。
+```powershell
+python -m lunarlander.evaluate --policies heuristic ppo_seed42 ppo_seed43 ppo_seed44 --scenarios nominal wind --episodes 100 --seed-start 20000 --output artifacts/original_recheck
+```
 
-## 外部资源与 AI 使用
+单独训练：
 
-环境与规则策略来自 [Gymnasium](https://gymnasium.farama.org/environments/box2d/lunar_lander/)，PPO 核心实现使用 [Stable-Baselines3](https://stable-baselines3.readthedocs.io/en/master/modules/ppo.html)，参数起点参考 [RL Baselines3 Zoo](https://github.com/DLR-RM/rl-baselines3-zoo/blob/master/hyperparams/ppo.yml)。算法论文为 [Schulman 等（2017），Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347)。
+```powershell
+# 从零训练标准 PPO
+python -m lunarlander.train --seed 42 --name new_nominal_seed42 --steps 1048576
 
-项目新增实验组织、验证与测试种子隔离、着陆指标、扰动测试、遥测和分析脚本；没有声称从零实现 PPO，也没有使用下载的预训练权重。
+# 从已有模型继续进行随机风训练
+python -m lunarlander.train --seed 42 --domain randomized --init-model artifacts/runs/ppo_seed42/final_model.zip --run-dir artifacts/new_dr_seed42 --steps 1048576 --validation-scenarios nominal wind --validation-seed-start 11000
+```
 
-代码、实验执行、分析和文稿使用了 AI 辅助。课程提交前，两位成员需完成本人理解与复核，并补充真实分工、学号和个人分析。具体见 [提交前核对](docs/提交前核对.md)。
+新训练流程修正了验证时点，原始历史日志仍保留当时的规则。因此原始检查点选择与新流程并非逐项相同；本轮两组使用相同的新流程，原始实验用于说明研究动机。
+
+图表使用黑体（中文）和 Arial（西文），文字与坐标轴为黑色。其他系统重新制图时需要提供这些字体；模型训练和评估不依赖字体。下载后可运行 `python -m scripts.check_integrity` 检查原始交付文件；重新生成文件后哈希可能改变。
+
+## 评估口径与局限
+
+- **主指标：风与湍流（wind=15、turbulence=1.5）下的目标区着陆率。** 同时检查标准环境表现。
+- **稳定着陆**：自然终止、机体休眠、没有机体碰撞或水平越界。**目标区着陆**：稳定着陆，机体中心位于平台横向范围内，并且双腿触地。该口径不等同于“两只脚坐标均在平台内”。
+- 原始环境回报、回报 ≥ 200、稳定着陆和目标区着陆分别记录；它们不能互相替代。
+- 互斥结局优先级：碰撞 → 越界 → 目标区着陆 → 目标区外停稳 → 超时 → 其他。目标区外停稳也包括稳定后未满足双腿触地条件的回合。
+- `fuel_penalty = 0.3 × main_steps + 0.03 × side_steps` 是发动机命令成本代理，不是实测燃料，也不是终止步奖励的精确拆分。
+- 首次触地速度与姿态取第一次接触前一帧，速度采用环境缩放单位；`airborne_after_contact` 统计有接触到完全离地的切换次数。它们用于失败诊断，不是独立的软着陆判据。
+- 压力测试分别扫描纯风 5/10/15/20、纯湍流 0.5/1/1.5/2，并评估组合（20,2）。这些强度位于训练分布的范围或边界内；本实验不证明任意极端风况的泛化。
+- 固定模型的成功率提供 Wilson 95% 区间；组均值的 SD 描述三个训练种子的差异。配对 bootstrap 同时重采样训练种子与共同测试种子。只有三个独立训练种子，区间与结论应谨慎解释。
+- 不同策略在相同种子下共享环境初始随机条件，但控制动作不同会产生不同轨迹。跨平台、依赖版本变化可能带来数值差异。
+- 三个初始模型均由既有标准训练得到，结论适用于这组继续训练设置，不直接等同于“从零随机化训练也有相同收益”。
+
+## 参考与借鉴范围
+
+- [Gymnasium LunarLander](https://gymnasium.farama.org/environments/box2d/lunar_lander/)：环境、四种动作、原始奖励和官方 heuristic。
+- [PPO 原论文](https://arxiv.org/abs/1707.06347)、[Stable-Baselines3 PPO](https://stable-baselines3.readthedocs.io/en/master/modules/ppo.html)、[RL Baselines3 Zoo 参数](https://github.com/DLR-RM/rl-baselines3-zoo/blob/master/hyperparams/ppo.yml)：算法实现与参数起点。
+- [StartTrek 的训练代码](https://github.com/Vulcaaa/StartTrek/blob/main/train.py)：参考每回合开关风并采样风强度的思路。本项目自行实现独立 RNG、湍流随机化、参数日志和回放检查；保留 PPO，未迁入其 DQN。
+- [rl-lunarlander-comparative-study](https://github.com/gmiraat-lgtm/rl-lunarlander-comparative-study)：参考标准 PPO 后进行风随机化微调的研究路线。对方任务实现与成功口径不同，其成绩不与本项目横向比较。
+- [rocket-lander-rl 的环境封装](https://github.com/cloudynirvana/rocket-lander-rl/blob/main/src/lander/envs.py)：参考分开记录原始回报、结局和控制成本的实验方法。本轮保留原始奖励，没有加入其奖励塑形。
+
+本轮优先做环境随机化对照；奖励塑形、Optuna 搜索、循环策略和补充熵奖励消融留作后续研究，避免同时改变多个因素。
+
+代码实现、实验执行与分析使用 AI 辅助。PPO 核心来自 SB3；两位成员仍需自行理解、复核，并在课程材料中填写真实分工和个人分析。
