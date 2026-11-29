@@ -1,5 +1,6 @@
 """Evidence-first analysis of the paired wind-training study."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import numpy as np
@@ -9,6 +10,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from .analyze import setup
 from .paths import ARTIFACTS_DIR
+from .provenance import record_provenance
 
 LABELS={'control':'标准环境继续训练','dr':'随机风继续训练','heuristic':'规则策略'}
 COLORS={'control':'#777777','dr':'#376a9c','heuristic':'#b58b4f'}
@@ -39,7 +41,10 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--study',type=Path,default=ARTIFACTS_DIR/'wind_study_v1')
     parser.add_argument('--evaluation',type=Path,help='Defaults to STUDY/evaluation')
+    parser.add_argument('--output',type=Path,required=True,help='New analysis directory; preserves study evidence')
     args=parser.parse_args()
+    if args.output.exists():
+        raise FileExistsError(f'Analysis output already exists: {args.output}')
     study=args.study
     evaluation=args.evaluation or study/'evaluation'
     if not (evaluation/'completed.json').exists():
@@ -47,9 +52,14 @@ def main():
     protocol=json.loads((study/'protocol.json').read_text(encoding='utf-8'))
     data=pd.read_csv(evaluation/'episodes.csv')
     summary=pd.read_csv(evaluation/'summary.csv')
-    figures=study/'figures'; figures.mkdir(exist_ok=True)
+    args.output.mkdir(parents=True,exist_ok=False)
+    figures=args.output/'figures'; figures.mkdir()
+    inputs={str(path.resolve()):hashlib.sha256(path.read_bytes()).hexdigest() for path in
+            (study/'protocol.json',evaluation/'episodes.csv',evaluation/'summary.csv',evaluation/'completed.json')}
+    captions={}
     setup()
     def finish(fig,name,note=None):
+        captions[name]=note
         fig.text(.09,.025,'资料来源：Gymnasium',color='black',fontsize=10)
         if note:
             fig.text(.09,.068,'注：'+note,color='black',fontsize=9)
@@ -60,24 +70,26 @@ def main():
              'outcome_crashed','outcome_out_of_bounds','outcome_off_pad_landing','outcome_timeout']
     aggregate=[]
     for (group,scenario),frame in summary.groupby(['group','scenario']):
-        row=dict(group=group,scenario=scenario,training_runs=len(frame),episodes_per_model=int(frame.n.iloc[0]))
+        row=dict(group=group,scenario=scenario,training_runs=len(frame),
+                 episodes_per_model=int(frame.n.iloc[0]) if frame.n.nunique()==1 else None,
+                 episodes_per_model_min=int(frame.n.min()),episodes_per_model_max=int(frame.n.max()))
         for metric in metrics:
             row[metric]=float(frame[metric].mean())
             row[f'{metric}_sd']=float(frame[metric].std(ddof=1)) if len(frame)>1 else None
         aggregate.append(row)
-    pd.DataFrame(aggregate).to_csv(evaluation/'aggregate.csv',index=False,encoding='utf-8-sig')
+    pd.DataFrame(aggregate).to_csv(args.output/'aggregate.csv',index=False,encoding='utf-8-sig')
     intervals={scenario:{metric:paired_interval(data,scenario,metric)
                for metric in ('pad_success','total_return','fuel_penalty')}
                for scenario in ['nominal','wind','combined_20_2']}
     analysis=dict(aggregate=aggregate,paired_dr_minus_control=intervals,
-        uncertainty='Per-model Wilson intervals: episode uncertainty. Aggregate SD: three training seeds. '
-                    'Bootstrap resamples shared training/environment seed pairs; exploratory with n_train=3.',
+        uncertainty='Per-model Wilson intervals: episode uncertainty. Aggregate SD: training-seed variation. '
+                    'Bootstrap resamples shared training/environment seed pairs; inspect training_seeds in each interval.',
         evaluation_protocol='All checkpoints selected on validation, before final test. No held-out tuning.')
-    (evaluation/'analysis.json').write_text(json.dumps(analysis,indent=2,ensure_ascii=False),encoding='utf-8')
+    (args.output/'analysis.json').write_text(json.dumps(analysis,indent=2,ensure_ascii=False),encoding='utf-8')
     agg=pd.DataFrame(aggregate).set_index(['group','scenario'])
     counts='/'.join(str(int(x)) for x in sorted(summary.n.unique()))
-    training_count=len(protocol['train_seeds'])
-    note=f'两组 PPO 各 {training_count} 个训练种子；每模型每场景 {counts} 回合，误差线为训练种子标准差。'
+    training_counts={group:summary.loc[summary.group==group,'training_seed'].nunique() for group in ('control','dr')}
+    note=f'对照/随机风组各 {training_counts["control"]}/{training_counts["dr"]} 个训练种子；每模型每场景回合数 {counts}，误差线为训练种子标准差。'
 
     fig,axes=plt.subplots(1,2,figsize=(11,4.8))
     for ax,metric,title in zip(axes,['pad_success','mean_return'],['目标区着陆率（%）','原始环境回报']):
@@ -133,7 +145,9 @@ def main():
     fig,axes=plt.subplots(1,2,figsize=(11,4.6),sharey=True)
     for ax,group in zip(axes,['control','dr']):
         for seed in protocol['train_seeds']:
-            validation=pd.read_csv(study/'runs'/f'{group}_seed{seed}'/'validation.csv')
+            validation_path=study/'runs'/f'{group}_seed{seed}'/'validation.csv'
+            inputs[str(validation_path.resolve())]=hashlib.sha256(validation_path.read_bytes()).hexdigest()
+            validation=pd.read_csv(validation_path)
             ax.plot(validation.timesteps/1000,validation.mean_return,label=f'seed {seed}')
         ax.set(xlabel='新增环境交互步数（千步）'); ax.legend(frameon=False,fontsize=9,loc='lower right')
         ax.text(.04,.96,LABELS[group],transform=ax.transAxes,color='black',va='top')
@@ -141,6 +155,11 @@ def main():
     fig.suptitle('相同起点和预算下的验证曲线',color='black')
     validation_n=len(protocol['validation']['seeds'])*len(protocol['validation']['scenarios'])
     finish(fig,'validation_curve.png',f'每次 {validation_n} 个验证回合，标准环境与风场景等权；所有点均在参数更新后计算。')
+
+    record_provenance(args.output)
+    (args.output/'inputs.json').write_text(json.dumps(inputs,indent=2),encoding='utf-8')
+    (args.output/'captions.json').write_text(json.dumps(captions,indent=2,ensure_ascii=False),encoding='utf-8')
+    (args.output/'completed.json').write_text(json.dumps(dict(figures=list(captions))),encoding='utf-8')
 
     # A compact machine-readable digest is used by README updates and reviewers.
     print(json.dumps({'primary':intervals['wind'],'nominal':intervals['nominal']},ensure_ascii=False,indent=2))
