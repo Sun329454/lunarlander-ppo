@@ -1,0 +1,127 @@
+{
+  "purpose": "Developer failure diagnosis; not a new held-out efficacy test",
+  "models": [
+    {
+      "name": "control_seed42",
+      "group": "control",
+      "training_seed": 42,
+      "model": "/Users/cathy/Documents/Codex/2026-11-28/github-plugin-github-openai-curated-remote-2/work/lunarlander-ppo/artifacts/wind_study_v1/runs/control_seed42/best_model.zip",
+      "model_relative_to_repo": "artifacts/wind_study_v1/runs/control_seed42/best_model.zip",
+      "model_sha256": "af82f875d03bb5d51c5c50b2b448e235bb36cc85488cbabd96f8c18190f7dc7e"
+    },
+    {
+      "name": "dr_seed42",
+      "group": "dr",
+      "training_seed": 42,
+      "model": "/Users/cathy/Documents/Codex/2026-11-28/github-plugin-github-openai-curated-remote-2/work/lunarlander-ppo/artifacts/wind_study_v1/runs/dr_seed42/best_model.zip",
+      "model_relative_to_repo": "artifacts/wind_study_v1/runs/dr_seed42/best_model.zip",
+      "model_sha256": "c608eca32fbefeaefc3d73db347b0f26b5c1aef2f7af93f14466711a6da42713"
+    },
+    {
+      "name": "control_seed43",
+      "group": "control",
+      "training_seed": 43,
+      "model": "/Users/cathy/Documents/Codex/2026-11-28/github-plugin-github-openai-curated-remote-2/work/lunarlander-ppo/artifacts/wind_study_v1/runs/control_seed43/best_model.zip",
+      "model_relative_to_repo": "artifacts/wind_study_v1/runs/control_seed43/best_model.zip",
+      "model_sha256": "a051deda3ee67f6b3f2e4c801734179eba1055fa116d1e2a109923e229547553"
+    },
+    {
+      "name": "dr_seed43",
+      "group": "dr",
+      "training_seed": 43,
+      "model": "/Users/cathy/Documents/Codex/2026-11-28/github-plugin-github-openai-curated-remote-2/work/lunarlander-ppo/artifacts/wind_study_v1/runs/dr_seed43/best_model.zip",
+      "model_relative_to_repo": "artifacts/wind_study_v1/runs/dr_seed43/best_model.zip",
+      "model_sha256": "c1042e19139540cecc670c27cdcd2d766bf30fe83f9f34a7f3831c10669f3e03"
+    },
+    {
+      "name": "control_seed44",
+      "group": "control",
+      "training_seed": 44,
+      "model": "/Users/cathy/Documents/Codex/2026-11-28/github-plugin-github-openai-curated-remote-2/work/lunarlander-ppo/artifacts/wind_study_v1/runs/control_seed44/best_model.zip",
+      "model_relative_to_repo": "artifacts/wind_study_v1/runs/control_seed44/best_model.zip",
+      "model_sha256": "9cd414e91c7c75f3935646a8fbbf45a36bb9f0a6acebd3cede63c904ed1e28b0"
+    },
+    {
+      "name": "dr_seed44",
+      "group": "dr",
+      "training_seed": 44,
+      "model": "/Users/cathy/Documents/Codex/2026-11-28/github-plugin-github-openai-curated-remote-2/work/lunarlander-ppo/artifacts/wind_study_v1/runs/dr_seed44/best_model.zip",
+      "model_relative_to_repo": "artifacts/wind_study_v1/runs/dr_seed44/best_model.zip",
+      "model_sha256": "a52885f09e8807076d0106ddfe48a2ec933ed7cf32f252fa62e558d28a96efcf"
+    }
+  ],
+  "episode_seeds": [
+    90000,
+    90001,
+    90002,
+    90003,
+    90004,
+    90005,
+    90006,
+    90007,
+    90008,
+    90009,
+    90010,
+    90011,
+    90012,
+    90013,
+    90014,
+    90015,
+    90016,
+    90017,
+    90018,
+    90019,
+    90020,
+    90021,
+    90022,
+    90023,
+    90024,
+    90025,
+    90026,
+    90027,
+    90028,
+    90029,
+    90030,
+    90031,
+    90032,
+    90033,
+    90034,
+    90035,
+    90036,
+    90037,
+    90038,
+    90039,
+    90040,
+    90041,
+    90042,
+    90043,
+    90044,
+    90045,
+    90046,
+    90047,
+    90048,
+    90049
+  ],
+  "scenarios": {
+    "nominal": {},
+    "wind": {
+      "enable_wind": true,
+      "wind_power": 15.0,
+      "turbulence_power": 1.5
+    },
+    "wind_only_20": {
+      "enable_wind": true,
+      "wind_power": 20.0,
+      "turbulence_power": 0.0
+    }
+  },
+  "source_study_protocol_sha256": "c3c08c47c559d70458fd8aa15ab2a0021667ac6b405a3d8957018b911440b4a2",
+  "expected_episodes": 900,
+  "deterministic_actions": true,
+  "low_altitude": "0 <= observation y <= 0.3 strictly before first leg contact",
+  "units": "pad_offset: pad half-widths; outside distance: Box2D world meters; velocities: environment scaled units; angle: radians",
+  "observation_timing": "Trace geometry/states are post-action. Original first-contact vx/vy/angle are previous pre-contact observation.",
+  "cases": "First (training_seed, episode_seed) matching each predefined category; absent cases are reported.",
+  "read_only_telemetry": true,
+  "training_performed": false
+}
