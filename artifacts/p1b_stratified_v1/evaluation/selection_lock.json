@@ -1,0 +1,117 @@
+{
+  "protocol_sha256": "f3d0ee9770354f83de21f46888fc7b9e7f394a3d911fe721ab222fe6586b5ae6",
+  "policies": [
+    {
+      "name": "uniform_seed42",
+      "group": "uniform",
+      "kind": "ppo",
+      "training_seed": 42,
+      "model": "runs/uniform_seed42/best_model.zip",
+      "model_sha256": "b02fb0bc7300b31e275f1bd54c49a3565319ce65a4d3931097cdb89f7ec40307"
+    },
+    {
+      "name": "stratified_seed42",
+      "group": "stratified",
+      "kind": "ppo",
+      "training_seed": 42,
+      "model": "runs/stratified_seed42/best_model.zip",
+      "model_sha256": "af795a38025160843c226195a1d9de80825e8c899d0d8befc5728c2534a8440d"
+    },
+    {
+      "name": "uniform_seed43",
+      "group": "uniform",
+      "kind": "ppo",
+      "training_seed": 43,
+      "model": "runs/uniform_seed43/best_model.zip",
+      "model_sha256": "64a16d396d087cc3b817e3754d109b333093082965b99e28be38353118c054f3"
+    },
+    {
+      "name": "stratified_seed43",
+      "group": "stratified",
+      "kind": "ppo",
+      "training_seed": 43,
+      "model": "runs/stratified_seed43/best_model.zip",
+      "model_sha256": "47770bbbc9a368e1b7c7459c11f64824881492a9cc36161920591eaa4af5fb97"
+    },
+    {
+      "name": "uniform_seed44",
+      "group": "uniform",
+      "kind": "ppo",
+      "training_seed": 44,
+      "model": "runs/uniform_seed44/best_model.zip",
+      "model_sha256": "ce7148e23d132bc840bd0ef4a712594d9af67c6e253bad125b72fe430a52ffab"
+    },
+    {
+      "name": "stratified_seed44",
+      "group": "stratified",
+      "kind": "ppo",
+      "training_seed": 44,
+      "model": "runs/stratified_seed44/best_model.zip",
+      "model_sha256": "bb7811b78137293407106148c9ab03cf3397e7fb8e996399f740269b1b04ff3b"
+    },
+    {
+      "name": "heuristic",
+      "group": "heuristic",
+      "kind": "heuristic",
+      "training_seed": null
+    }
+  ],
+  "final_test": {
+    "seed_start": 60000,
+    "episodes": 100,
+    "scenarios": {
+      "nominal": {},
+      "wind": {
+        "enable_wind": true,
+        "wind_power": 15.0,
+        "turbulence_power": 1.5
+      },
+      "wind_only_5": {
+        "enable_wind": true,
+        "wind_power": 5.0,
+        "turbulence_power": 0.0
+      },
+      "wind_only_10": {
+        "enable_wind": true,
+        "wind_power": 10.0,
+        "turbulence_power": 0.0
+      },
+      "wind_only_15": {
+        "enable_wind": true,
+        "wind_power": 15.0,
+        "turbulence_power": 0.0
+      },
+      "wind_only_20": {
+        "enable_wind": true,
+        "wind_power": 20.0,
+        "turbulence_power": 0.0
+      },
+      "turbulence_only_0.5": {
+        "enable_wind": true,
+        "wind_power": 0.0,
+        "turbulence_power": 0.5
+      },
+      "turbulence_only_1": {
+        "enable_wind": true,
+        "wind_power": 0.0,
+        "turbulence_power": 1.0
+      },
+      "turbulence_only_1.5": {
+        "enable_wind": true,
+        "wind_power": 0.0,
+        "turbulence_power": 1.5
+      },
+      "turbulence_only_2": {
+        "enable_wind": true,
+        "wind_power": 0.0,
+        "turbulence_power": 2.0
+      },
+      "combined_20_2": {
+        "enable_wind": true,
+        "wind_power": 20.0,
+        "turbulence_power": 2.0
+      }
+    }
+  },
+  "selection_frozen_before_test": true
+}
