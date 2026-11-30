@@ -1,0 +1,9 @@
+{
+  "purpose": "Read-only measurement audit; shadow criterion does not replace official pad_success",
+  "source_diagnosis_sha256": "54aacb13ee63744e5a99e3164584327574986138c59f90a6a630d578e2106fd7",
+  "environment_source_sha256": "d8978e0e020fbe922f93d7c4f98cde573ba2175ca2014cc7d87eb4223e82c93a",
+  "physical_contact": "edge.contact.touching and edge.other == raw.moon for each leg",
+  "no_training": true,
+  "no_observation_or_reward_change": true,
+  "replay_tolerance": 1e-12
+}

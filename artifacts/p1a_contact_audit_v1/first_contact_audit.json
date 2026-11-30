@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "episodes": 900,
+  "matching_first_contact_timings": 900,
+  "physical_earlier_n": 0,
+  "diagnostic_episodes_sha256": "54aacb13ee63744e5a99e3164584327574986138c59f90a6a630d578e2106fd7",
+  "contact_episodes_sha256": "fb3f47348e2b8ed249890c0a345bc3c12a6371b78088aa02c24ebd388adf6e64"
+}

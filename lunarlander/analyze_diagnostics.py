@@ -193,15 +193,67 @@ def plot_cases(cases,evidence,figures):
         plt.close(fig)
 
 
+def contact_sensitivity(data,folder,output,figures):
+    """Reclassify identical trajectories for measurement sensitivity only."""
+    contacts=pd.read_csv(folder/'episodes.csv')
+    metadata=json.loads((folder/'protocol.json').read_text())
+    if hashlib.sha256((folder/'gymnasium_lunar_lander.py').read_bytes()).hexdigest()!=metadata['environment_source_sha256']:
+        raise ValueError('Installed environment source snapshot changed')
+    merged=contacts.merge(data[['policy','scenario','seed','first_contact_step']],
+                          on=['policy','scenario','seed'],validate='one_to_one')
+    if len(merged)!=len(data) or len(contacts)!=len(data):
+        raise ValueError('Contact audit is incomplete')
+    if not contacts.replay_matches_original.all():
+        raise ValueError('Contact audit replay did not match original')
+    timing_same=(merged.first_contact_step.fillna(-1)==merged.first_physical_contact_step.fillna(-1))
+    checks=dict(episodes=len(merged),matching_first_contact_timings=int(timing_same.sum()),
+                physical_earlier_n=int((merged.first_physical_contact_step<merged.first_contact_step).sum()))
+    (output/'contact_checks.json').write_text(json.dumps(checks,indent=2))
+    audit_metadata=json.loads((folder/'audit.json').read_text())
+    if audit_metadata['episodes']!=len(data):
+        raise ValueError('Contact audit count mismatch')
+    for name,digest in audit_metadata['trace_sha256'].items():
+        path=(folder/name).resolve()
+        if not path.is_relative_to(folder.resolve()) or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
+            raise ValueError('Contact trace hash mismatch')
+    rows=[]
+    for (group,scenario),part in contacts.groupby(['group','scenario']):
+        rows.append(dict(group=group,scenario=scenario,n=len(part),
+            original_pad_n=int(part.pad_success.sum()),shadow_pad_n=int(part.shadow_pad_success.sum()),
+            flag_liftoffs_mean=float(part.observation_liftoffs.mean()),
+            physical_liftoffs_mean=float(part.physical_liftoffs.mean())))
+    summary=pd.DataFrame(rows)
+    summary.to_csv(output/'contact_sensitivity.csv',index=False)
+    fig,axes=plt.subplots(1,3,figsize=(12,4.2),sharey=True)
+    for ax,scenario in zip(axes,['nominal','wind','wind_only_20']):
+        frame=summary[summary.scenario==scenario].set_index('group').loc[['control','dr']]
+        for i,(field,label,color) in enumerate([('original_pad_n','Original flag criterion','#777777'),
+                ('shadow_pad_n','Shadow touching-contact criterion','#376a9c')]):
+            values=frame[field]/frame.n*100
+            x=np.arange(2)-.18+i*.36
+            ax.bar(x,values,width=.34,label=label,color=color)
+            for position,value in zip(x,values):
+                ax.text(position,value+1,f'{value:.1f}',ha='center',fontsize=9)
+        ax.set(xticks=[0,1],xticklabels=['control','DR'],title=scenario,ylim=(0,110))
+    axes[0].set_ylabel('Developer episodes (%)')
+    fig.suptitle('Same trajectories, two contact definitions (no policy or environment changes)',fontsize=11)
+    fig.legend(*axes[0].get_legend_handles_labels(),loc='lower center',ncol=2,fontsize=9)
+    fig.tight_layout(rect=(0,.09,1,.93)); fig.savefig(figures/'contact_metric_sensitivity.png',dpi=150); plt.close(fig)
+    return metadata
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--diagnosis',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--contact-audit',type=Path,help='Optional completed read-only Box2D contact audit')
     args=parser.parse_args()
     if args.output.exists():
         raise FileExistsError(args.output)
     if not (args.diagnosis/'completed.json').exists():
         raise ValueError('Diagnostic collection has not completed')
+    if args.contact_audit and not (args.contact_audit/'completed.json').exists():
+        raise ValueError('Contact audit has not completed')
     protocol=json.loads((args.diagnosis/'protocol.json').read_text())
     data=pd.read_csv(args.diagnosis/'episodes.csv')
     pairs=pair_episodes(data)
@@ -239,6 +291,22 @@ def main():
     fig.legend(handles,labels,loc='lower center',ncol=4,fontsize=8)
     fig.tight_layout(rect=(0,.12,1,1)); fig.savefig(figures/'failure_composition.png',dpi=150); plt.close(fig)
     plot_cases(cases,args.diagnosis,figures)
+    terminal=[]
+    for (group,scenario,reason),frame in data[data.success==1].groupby(['group','scenario','stable_failure_reason']):
+        contact_count=frame.final_left_contact+frame.final_right_contact
+        terminal.append(dict(group=group,scenario=scenario,reason=reason,n=len(frame),
+            no_leg_flags_n=int((contact_count==0).sum()),one_leg_flag_n=int((contact_count==1).sum()),
+            both_leg_flags_n=int((contact_count==2).sum()),
+            median_abs_final_pad_offset=float(frame.final_pad_offset.abs().median()),
+            median_abs_final_angle=float(frame.final_angle.abs().median())))
+    pd.DataFrame(terminal).to_csv(args.output/'terminal_geometry.csv',index=False)
+    if args.contact_audit:
+        metadata=contact_sensitivity(data,args.contact_audit,args.output,figures)
+        if metadata['source_diagnosis_sha256']!=inputs['episodes.csv']:
+            raise ValueError('Contact audit used a different diagnostic dataset')
+        (args.output/'contact_inputs.json').write_text(json.dumps({name:
+            hashlib.sha256((args.contact_audit/name).read_bytes()).hexdigest()
+            for name in ('protocol.json','episodes.csv','audit.json','completed.json')},indent=2))
     (args.output/'completed.json').write_text(json.dumps(dict(episodes=len(data),paired_episodes=len(pairs),
         figures=[p.name for p in sorted(figures.glob('*.png'))])),encoding='utf-8')
     print(f'Validated {len(data)} episodes and {len(pairs)} pairs; analysis: {args.output}',flush=True)

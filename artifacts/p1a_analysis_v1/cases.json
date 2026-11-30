@@ -1,0 +1,66 @@
+[
+  {
+    "category": "dr_improves_pad",
+    "scenario": "wind",
+    "candidates": 23,
+    "selection": "first by training_seed then developer episode seed",
+    "selected": {
+      "training_seed": 42,
+      "seed": 90007,
+      "control_trace": "traces/control_seed42/wind/90007.csv.gz",
+      "dr_trace": "traces/dr_seed42/wind/90007.csv.gz",
+      "control_reason": "center_outside_only",
+      "dr_reason": "pad_landing",
+      "control_outcome": "off_pad_landing",
+      "dr_outcome": "pad_landing"
+    }
+  },
+  {
+    "category": "dr_regresses_pad",
+    "scenario": "wind",
+    "candidates": 23,
+    "selection": "first by training_seed then developer episode seed",
+    "selected": {
+      "training_seed": 42,
+      "seed": 90000,
+      "control_trace": "traces/control_seed42/wind/90000.csv.gz",
+      "dr_trace": "traces/dr_seed42/wind/90000.csv.gz",
+      "control_reason": "pad_landing",
+      "dr_reason": "center_outside_missing_contact",
+      "control_outcome": "pad_landing",
+      "dr_outcome": "off_pad_landing"
+    }
+  },
+  {
+    "category": "both_stable_nonpad",
+    "scenario": "wind",
+    "candidates": 26,
+    "selection": "first by training_seed then developer episode seed",
+    "selected": {
+      "training_seed": 42,
+      "seed": 90004,
+      "control_trace": "traces/control_seed42/wind/90004.csv.gz",
+      "dr_trace": "traces/dr_seed42/wind/90004.csv.gz",
+      "control_reason": "center_inside_missing_contact",
+      "dr_reason": "center_outside_missing_contact",
+      "control_outcome": "off_pad_landing",
+      "dr_outcome": "off_pad_landing"
+    }
+  },
+  {
+    "category": "both_stable_nonpad_strong_wind",
+    "scenario": "wind_only_20",
+    "candidates": 32,
+    "selection": "first by training_seed then developer episode seed",
+    "selected": {
+      "training_seed": 42,
+      "seed": 90000,
+      "control_trace": "traces/control_seed42/wind_only_20/90000.csv.gz",
+      "dr_trace": "traces/dr_seed42/wind_only_20/90000.csv.gz",
+      "control_reason": "center_inside_missing_contact",
+      "dr_reason": "center_outside_only",
+      "control_outcome": "off_pad_landing",
+      "dr_outcome": "off_pad_landing"
+    }
+  }
+]

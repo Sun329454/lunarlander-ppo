@@ -203,7 +203,8 @@ P1-A 开发诊断可用以下命令重跑，两个输出目录必须不存在：
 
 ```powershell
 python -m lunarlander.diagnose --output artifacts/p1a_diagnosis_v1 --workers 3
-python -m lunarlander.analyze_diagnostics --diagnosis artifacts/p1a_diagnosis_v1 --output artifacts/p1a_analysis_v1
+python -m lunarlander.audit_contacts --diagnosis artifacts/p1a_diagnosis_v1 --output artifacts/p1a_contact_audit_v1 --workers 3
+python -m lunarlander.analyze_diagnostics --diagnosis artifacts/p1a_diagnosis_v1 --contact-audit artifacts/p1a_contact_audit_v1 --output artifacts/p1a_analysis_v2
 ```
 
 诊断使用六个已有模型、标准/组合风/纯强风三个场景，以及开发种子
@@ -212,6 +213,13 @@ python -m lunarlander.analyze_diagnostics --diagnosis artifacts/p1a_diagnosis_v1
 统计表分别给出全部回合和接触过地面的回合作为分母的离地比例。
 平台内外判定针对机体中心，触地状态不是两只脚都在平台内的证明。
 诊断表和按固定规则选出的轨迹用于提出假设，不是新的最终效果检验。
+
+本轮已完成 900 回合诊断及同轨迹的 900 回合只读接触审计。重要发现：组合风下
+DR 的 71 次停稳未达原口径回合中，37 次中心在平台内但腿部观测标志不完整；
+这 37 次最终均有双腿 Box2D 地面接触。因此不能把它们直接当成落点或接触控制
+失败。环境接触标志也参与观测、奖励和风的施加条件；本轮保留原指标，仅报告
+影子口径，不修改环境、不重写历史结果。详细诊断与局限见
+[P1-A 报告](artifacts/p1a_analysis_v2/report.md)。
 
 - **主指标：风与湍流（wind=15、turbulence=1.5）下的目标区着陆率。** 同时检查标准环境表现。
 - **稳定着陆**：自然终止、机体休眠、没有机体碰撞或水平越界。**目标区着陆**：稳定着陆，机体中心位于平台横向范围内，并且双腿触地。该口径不等同于“两只脚坐标均在平台内”。

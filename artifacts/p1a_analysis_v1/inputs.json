@@ -1,0 +1,9 @@
+{
+  "diagnosis": "/Users/cathy/Documents/Codex/2026-11-28/github-plugin-github-openai-curated-remote-2/work/lunarlander-ppo/artifacts/p1a_diagnosis_v1",
+  "sha256": {
+    "protocol.json": "d810aa5cce62a58234c9c7494f48f26df87bfae1304a87d1abc41ad43aed4cd1",
+    "episodes.csv": "54aacb13ee63744e5a99e3164584327574986138c59f90a6a630d578e2106fd7",
+    "completed.json": "d158f6ab6bc733b9c21ca42f98f80f7b4f99e8f3e1ff543430515c0ab969f271",
+    "provenance.json": "e98dc186d98f57a47b781b7e31a64a623a2ff87d2415fdc6536686961abf3300"
+  }
+}

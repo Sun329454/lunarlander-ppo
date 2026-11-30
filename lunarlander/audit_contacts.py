@@ -5,6 +5,7 @@ import csv
 import gzip
 import hashlib
 import inspect
+import importlib.metadata
 import io
 import json
 from pathlib import Path
@@ -98,6 +99,11 @@ def main():
     record_provenance(args.output)
     env_source=Path(inspect.getsourcefile(lunar_lander))
     (args.output/'gymnasium_lunar_lander.py').write_bytes(env_source.read_bytes())
+    distribution=importlib.metadata.distribution('gymnasium')
+    for path in distribution.files:
+        if str(path).endswith('/licenses/LICENSE'):
+            (args.output/'GYMNASIUM_LICENSE').write_bytes(Path(distribution.locate_file(path)).read_bytes())
+            break
     metadata=dict(purpose='Read-only measurement audit; shadow criterion does not replace official pad_success',
         source_diagnosis_sha256=hashlib.sha256((args.diagnosis/'episodes.csv').read_bytes()).hexdigest(),
         environment_source_sha256=hashlib.sha256(env_source.read_bytes()).hexdigest(),
