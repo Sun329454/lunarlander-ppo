@@ -1,0 +1,227 @@
+{
+  "paired_stratified_minus_uniform": {
+    "nominal": {
+      "physical_pad_success": {
+        "mean_difference": 0.0,
+        "paired_bootstrap_ci95": [
+          0.0,
+          0.0
+        ],
+        "per_training_seed_difference": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "training_seeds": 3,
+        "environment_seeds": 100
+      },
+      "pad_success": {
+        "mean_difference": -0.016666666666666666,
+        "paired_bootstrap_ci95": [
+          -0.05333333333333334,
+          0.02666666666666667
+        ],
+        "per_training_seed_difference": [
+          0.0,
+          -0.02,
+          -0.03
+        ],
+        "training_seeds": 3,
+        "environment_seeds": 100
+      },
+      "total_return": {
+        "mean_difference": 8.85042647785863,
+        "paired_bootstrap_ci95": [
+          3.6175553141851062,
+          17.468053065434187
+        ],
+        "per_training_seed_difference": [
+          3.480616347478974,
+          5.50158102312912,
+          17.56908206296779
+        ],
+        "training_seeds": 3,
+        "environment_seeds": 100
+      },
+      "fuel_penalty": {
+        "mean_difference": -9.052099999999998,
+        "paired_bootstrap_ci95": [
+          -17.902635,
+          -3.694777500000005
+        ],
+        "per_training_seed_difference": [
+          -3.5181,
+          -5.7012,
+          -17.937
+        ],
+        "training_seeds": 3,
+        "environment_seeds": 100
+      },
+      "stable_center_outside": {
+        "mean_difference": 0.0,
+        "paired_bootstrap_ci95": [
+          0.0,
+          0.0
+        ],
+        "per_training_seed_difference": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "training_seeds": 3,
+        "environment_seeds": 100
+      }
+    },
+    "wind": {
+      "physical_pad_success": {
+        "mean_difference": -0.07,
+        "paired_bootstrap_ci95": [
+          -0.18,
+          0.04
+        ],
+        "per_training_seed_difference": [
+          -0.1,
+          0.01,
+          -0.12
+        ],
+        "training_seeds": 3,
+        "environment_seeds": 100
+      },
+      "pad_success": {
+        "mean_difference": 0.03333333333333333,
+        "paired_bootstrap_ci95": [
+          -0.09,
+          0.14
+        ],
+        "per_training_seed_difference": [
+          0.06,
+          0.1,
+          -0.06
+        ],
+        "training_seeds": 3,
+        "environment_seeds": 100
+      },
+      "total_return": {
+        "mean_difference": -9.979279262588483,
+        "paired_bootstrap_ci95": [
+          -35.986238880809495,
+          14.840930248368219
+        ],
+        "per_training_seed_difference": [
+          -30.83286857265705,
+          1.9066812487554847,
+          -1.0116504638638832
+        ],
+        "training_seeds": 3,
+        "environment_seeds": 100
+      },
+      "fuel_penalty": {
+        "mean_difference": -7.753799999999999,
+        "paired_bootstrap_ci95": [
+          -17.289540000000006,
+          -1.6511999999999996
+        ],
+        "per_training_seed_difference": [
+          -1.9163999999999999,
+          -3.6938999999999997,
+          -17.6511
+        ],
+        "training_seeds": 3,
+        "environment_seeds": 100
+      },
+      "stable_center_outside": {
+        "mean_difference": 0.006666666666666667,
+        "paired_bootstrap_ci95": [
+          -0.09333333333333334,
+          0.10666666666666667
+        ],
+        "per_training_seed_difference": [
+          -0.05,
+          -0.02,
+          0.09
+        ],
+        "training_seeds": 3,
+        "environment_seeds": 100
+      }
+    },
+    "wind_only_20": {
+      "physical_pad_success": {
+        "mean_difference": -0.07,
+        "paired_bootstrap_ci95": [
+          -0.17333333333333334,
+          0.03
+        ],
+        "per_training_seed_difference": [
+          -0.06,
+          -0.06,
+          -0.09
+        ],
+        "training_seeds": 3,
+        "environment_seeds": 100
+      },
+      "pad_success": {
+        "mean_difference": -0.01,
+        "paired_bootstrap_ci95": [
+          -0.08333333333333333,
+          0.06333333333333334
+        ],
+        "per_training_seed_difference": [
+          0.01,
+          -0.02,
+          -0.02
+        ],
+        "training_seeds": 3,
+        "environment_seeds": 100
+      },
+      "total_return": {
+        "mean_difference": -18.48074165336374,
+        "paired_bootstrap_ci95": [
+          -39.559875354979624,
+          3.9709050588864887
+        ],
+        "per_training_seed_difference": [
+          -11.281946565051305,
+          -25.17031616235961,
+          -18.989962232680305
+        ],
+        "training_seeds": 3,
+        "environment_seeds": 100
+      },
+      "fuel_penalty": {
+        "mean_difference": -8.2265,
+        "paired_bootstrap_ci95": [
+          -18.569325,
+          -1.6456925000000011
+        ],
+        "per_training_seed_difference": [
+          -2.2173000000000003,
+          -3.2957999999999994,
+          -19.1664
+        ],
+        "training_seeds": 3,
+        "environment_seeds": 100
+      },
+      "stable_center_outside": {
+        "mean_difference": -0.05333333333333334,
+        "paired_bootstrap_ci95": [
+          -0.14333333333333334,
+          0.03
+        ],
+        "per_training_seed_difference": [
+          -0.01,
+          -0.09,
+          -0.06
+        ],
+        "training_seeds": 3,
+        "environment_seeds": 100
+      }
+    }
+  },
+  "engineering_acceptance": {
+    "primary_gain_pp": -7.000000000000001,
+    "nominal_delta_pp": 0.0,
+    "positive_training_pairs": 1,
+    "target_met": false,
+    "interpretation": "Prespecified engineering target; does not establish universal benefit with three training seeds"
+  }
+}

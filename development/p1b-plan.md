@@ -39,11 +39,31 @@ Intervals and n_train=3 limit general claims even if these targets pass.
 
 ## Tasks
 
-- [ ] RED→GREEN tests for read-only physical metrics, stratified mixture and
+- [x] RED→GREEN tests for read-only physical metrics, stratified mixture and
   deterministic replay, selection ordering and immutable experiment outputs.
-- [ ] Implement isolated measurement/training/evaluation/analysis entry points.
-- [ ] Review and run full tests; commit code and protocol before training.
-- [ ] Complete six training runs; audit same start/budget/selection and actual
+- [x] Implement isolated measurement/training/evaluation/analysis entry points.
+- [x] Review and run full tests; commit code and protocol before training.
+- [x] Complete six training runs; audit same start/budget/selection and actual
   sampled environment categories. Freeze best hashes, then final evaluation.
-- [ ] Complete paired analysis and report all benefits/costs or failure to
+- [x] Complete paired analysis and report all benefits/costs or failure to
   improve. Preserve old artifacts and package code/history/evidence.
+
+## Execution evidence and decision
+
+- Training source frozen at13c7680; smoke pipeline passed using developer seeds.
+- Six real CPU training runs completed, total added steps6,291,456; each paired
+  initialization, optimizer continuation, budget and validation ordering passed.
+- Final evaluation completed7700 episodes on60000–60099, with model hashes locked
+  before testing; all16 post-update validations per run include final update.
+- Final suite33/33 passed. Independent review found summary.csv should not be
+  trusted for audited plots; regression reproduced and analysis now recomputes
+  every aggregate from validated episodes. No training change was needed.
+- Physical-contact primary wind pad rate: uniform58%, stratified51%; paired
+  delta−7pp, bootstrap95%CI[−18,+4]pp, positive in1/3 training pairs.
+- Nominal physical pad rates both100%; candidate failed the frozen engineering
+  target and is not promoted. Engine command cost fell, but crashes rose.
+- Legacy wind pad rates28.3%→31.7% reverse the physical-metric ordering; preserve
+  both definitions and avoid declaring an optimization on the legacy rate alone.
+- All486 historical artifact hashes passed; old models/data/core modules intact.
+- Final report: artifacts/p1b_analysis_v1/report.md. Used final seeds are no
+  longer unseen. No retuning or checkpoint reselection after final evaluation.

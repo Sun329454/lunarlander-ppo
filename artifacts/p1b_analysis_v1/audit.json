@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "training_runs": 6,
+  "episodes": 7700,
+  "protocol_sha256": "f3d0ee9770354f83de21f46888fc7b9e7f394a3d911fe721ab222fe6586b5ae6",
+  "episodes_sha256": "95d01d702e40556addbd906e93060b98a8fbca59b4bbfe5a703a38c007d1084e",
+  "checks": [
+    "same initialization/optimizer and budget",
+    "post-update validation selection",
+    "frozen model hashes",
+    "complete new test matrix",
+    "physical/legacy metric accounting",
+    "actual environment categories",
+    "source snapshots"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "training_runs": 6,
+  "added_steps": 6291456,
+  "final_test_episodes": 7700,
+  "validation_episodes": 14400,
+  "pretest_model_hash_lock_matches": true,
+  "raw_summary_matches_regenerated": true,
+  "source_snapshots_verified": true
+}
