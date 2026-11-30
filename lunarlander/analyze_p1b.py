@@ -15,6 +15,18 @@ from .paths import ROOT
 from .provenance import record_provenance
 from .study_p1b import sha
 from .stratified import selection_key
+from .evaluate import summarize,wilson
+
+
+def summarize_evidence(data):
+    rows=data.astype(object).where(pd.notna(data),None).to_dict('records')
+    entries=summarize(rows)
+    for entry in entries:
+        frame=data[(data.policy==entry['policy'])&(data.scenario==entry['scenario'])]
+        for metric in ('physical_pad_success','stable_center_outside','center_in_pad'):
+            entry[metric]=float(frame[metric].mean())
+        entry['physical_pad_ci_low'],entry['physical_pad_ci_high']=wilson(int(frame.physical_pad_success.sum()),len(frame))
+    return pd.DataFrame(entries)
 
 
 def verify_training(study):
@@ -111,10 +123,12 @@ def main():
     categories=verify_training(args.study)
     data=pd.read_csv(args.study/'evaluation'/'episodes.csv')
     verify_evaluation(args.study,data)
-    summary=pd.read_csv(args.study/'evaluation'/'summary.csv')
+    # The validated episode evidence is authoritative, never a potentially stale summary.
+    summary=summarize_evidence(data)
     args.output.mkdir(parents=True,exist_ok=False)
     record_provenance(args.output)
     pd.DataFrame(categories).to_csv(args.output/'sampled_categories.csv',index=False)
+    summary.to_csv(args.output/'summary_from_episodes.csv',index=False)
     metrics=['physical_pad_success','pad_success','success_rate','mean_return','crashed','stable_center_outside','fuel_penalty','length']
     aggregate=[]
     for (group,scenario),frame in summary.groupby(['group','scenario']):
@@ -152,7 +166,7 @@ def main():
     axes[0].legend(frameon=False)
     fig.suptitle('P1-B: same PPO budget, different training distributions (error bars: training-seed SD)',fontsize=11)
     fig.tight_layout(); fig.savefig(figures/'comparison.png',dpi=150); plt.close(fig)
-    audit=dict(passed=True,training_runs=len(categories)>0,episodes=len(data),
+    audit=dict(passed=True,training_runs=int(summary.loc[summary.group!='heuristic','policy'].nunique()),episodes=len(data),
         protocol_sha256=sha(args.study/'protocol.json'),episodes_sha256=sha(args.study/'evaluation'/'episodes.csv'),
         checks=['same initialization/optimizer and budget','post-update validation selection','frozen model hashes',
                 'complete new test matrix','physical/legacy metric accounting','actual environment categories','source snapshots'])

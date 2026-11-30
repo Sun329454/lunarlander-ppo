@@ -9,9 +9,21 @@ from lunarlander.common import episode
 from lunarlander.measurement import measured_episode
 from lunarlander.stratified import StratifiedWind, selection_key
 from lunarlander.study_p1b import main
+from lunarlander import analyze_p1b
+import pandas as pd
 
 
 class StratifiedChecks(unittest.TestCase):
+    def test_physical_summary_is_recomputed_from_episode_evidence(self):
+        rows=[]
+        for seed in (90050,90051):
+            result,_=measured_episode('heuristic',seed,'nominal')
+            rows.append(dict(policy='heuristic',group='heuristic',training_seed=None,**result))
+        summary=analyze_p1b.summarize_evidence(pd.DataFrame(rows))
+        self.assertEqual(summary.iloc[0]['n'],2)
+        self.assertAlmostEqual(summary.iloc[0]['physical_pad_success'],np.mean([r['physical_pad_success'] for r in rows]))
+        self.assertAlmostEqual(summary.iloc[0]['mean_return'],np.mean([r['total_return'] for r in rows]))
+
     def test_measurement_preserves_legacy_trajectory_and_uses_physical_contacts(self):
         old,trace=episode('heuristic',90050,'wind',trace=True)
         new,other=measured_episode('heuristic',90050,'wind',trace=True)
