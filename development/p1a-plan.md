@@ -27,13 +27,13 @@ reward changes, checkpoint reselection or use of reserved final-test seeds.
 
 ## Implementation and checks
 
-- [ ] Tests: exact outcome decomposition, telemetry leaves physics/actions/reward
+- [x] Tests: exact outcome decomposition, telemetry leaves physics/actions/reward
   unchanged, low-altitude coverage, accounting, replay, output protection.
-- [ ] Isolated diagnostic collector and reusable analysis CLI; no training edits.
-- [ ] Run full suite; commit code/protocol before collecting the 900 episodes.
-- [ ] Audit complete pairs, labels, counts, trace accounting and source hashes.
-- [ ] Generate a readable report, failure tables and paired trajectory plots.
-- [ ] Preserve all previous artifacts, review, commit results, deliver outputs.
+- [x] Isolated diagnostic collector and reusable analysis CLI; no training edits.
+- [x] Run full suite; commit code/protocol before collecting the 900 episodes.
+- [x] Audit complete pairs, labels, counts, trace accounting and source hashes.
+- [x] Generate a readable report, failure tables and paired trajectory plots.
+- [x] Preserve all previous artifacts, review, commit results, deliver outputs.
 
 ## Evidence-driven measurement audit
 
@@ -46,3 +46,24 @@ This is a measurement audit, not a change to observations/rewards/success.
 Preserve official pad_success and report any physical-contact criterion only as
 a separately named shadow diagnostic. Do not infer actual bouncing from flag
 transitions alone. Save the installed environment source and hash.
+
+## Verification and findings
+
+- 28 local tests passed. Diagnostic collector executed from clean commit
+  `a461987`; contact replay records its later code/source snapshot separately.
+- Completed 900 original diagnostic episodes and 900 identical-trajectory
+  contact replays; 450 control/DR pairs, 1,800 compressed trace files.
+- All 900 first contact times match between flags and physical contact edges.
+- All 157 centered, stable episodes with incomplete final contact flags still
+  have both legs physically touching the ground. Keep original metrics and
+  report shadow sensitivity separately; do not claim an environment fix.
+- Independent review found no blocking collector issues. Contact denominator
+  and source/label audit suggestions were implemented. Review explicitly
+  cautioned against causal interpretation of outcome-conditioned metrics and
+  against treating shadow counts as results of fixing contact flags.
+- `scripts.verify_p1a` recomputed trace lengths, rewards, costs, labels,
+  contact transitions, hashes, source snapshots and denominator counts.
+- 486 historical artifact hashes passed. No changes to common.py, train.py,
+  randomization.py or pre-existing models/results.
+- Full report: `artifacts/p1a_analysis_v2/report.md`. Main and supplemental
+  data are preserved in their own versioned directories. No new training.

@@ -205,6 +205,7 @@ P1-A 开发诊断可用以下命令重跑，两个输出目录必须不存在：
 python -m lunarlander.diagnose --output artifacts/p1a_diagnosis_v1 --workers 3
 python -m lunarlander.audit_contacts --diagnosis artifacts/p1a_diagnosis_v1 --output artifacts/p1a_contact_audit_v1 --workers 3
 python -m lunarlander.analyze_diagnostics --diagnosis artifacts/p1a_diagnosis_v1 --contact-audit artifacts/p1a_contact_audit_v1 --output artifacts/p1a_analysis_v2
+python -m scripts.verify_p1a --diagnosis artifacts/p1a_diagnosis_v1 --contact-audit artifacts/p1a_contact_audit_v1 --analysis artifacts/p1a_analysis_v2
 ```
 
 诊断使用六个已有模型、标准/组合风/纯强风三个场景，以及开发种子
