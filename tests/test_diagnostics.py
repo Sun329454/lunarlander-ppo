@@ -1,6 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import numpy as np
@@ -8,9 +9,20 @@ import pandas as pd
 from lunarlander.common import episode
 from lunarlander.diagnose import diagnose_episode, stable_failure_reason, main
 from lunarlander.analyze_diagnostics import failure_tables, behavioral_table, pair_episodes, select_cases
+from lunarlander.audit_contacts import ground_contacts
 
 
 class DiagnosticChecks(unittest.TestCase):
+    def test_physical_contact_counts_only_touching_ground_edges(self):
+        ground,other=object(),object()
+        leg=SimpleNamespace(contacts=[
+            SimpleNamespace(other=ground,contact=SimpleNamespace(touching=True)),
+            SimpleNamespace(other=ground,contact=SimpleNamespace(touching=False)),
+            SimpleNamespace(other=other,contact=SimpleNamespace(touching=True))])
+        self.assertEqual(ground_contacts(leg,ground),1)
+        leg.contacts=[]
+        self.assertEqual(ground_contacts(leg,ground),0)
+
     def test_liftoff_rate_reports_contact_conditioned_denominator(self):
         result,_=diagnose_episode('heuristic',90000,'wind')
         contact={**result,'group':'dr','first_contact_step':1,'airborne_after_contact':1}

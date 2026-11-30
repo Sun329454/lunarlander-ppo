@@ -34,3 +34,15 @@ reward changes, checkpoint reselection or use of reserved final-test seeds.
 - [ ] Audit complete pairs, labels, counts, trace accounting and source hashes.
 - [ ] Generate a readable report, failure tables and paired trajectory plots.
 - [ ] Preserve all previous artifacts, review, commit results, deliver outputs.
+
+## Evidence-driven measurement audit
+
+The developer run found near-horizontal stable landers with false leg flags.
+Read-only sample replays showed active Box2D ground contacts despite those flags.
+Before interpreting these as policy failures, replay all 900 episodes with an
+additional contact-edge observer, require unchanged original states/actions/
+rewards, and record actual touching ground contacts and physical liftoffs.
+This is a measurement audit, not a change to observations/rewards/success.
+Preserve official pad_success and report any physical-contact criterion only as
+a separately named shadow diagnostic. Do not infer actual bouncing from flag
+transitions alone. Save the installed environment source and hash.
