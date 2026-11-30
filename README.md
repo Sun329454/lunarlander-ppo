@@ -199,6 +199,22 @@ Git 管代码，独立实验目录管数据；每次正式实验从干净提交�
 
 ## 评估口径与局限
 
+P1-B 分层随机化对照（新输出目录必须不存在）：
+
+```powershell
+python -m lunarlander.study_p1b train --output artifacts/p1b_stratified_v1 --workers 3
+python -m lunarlander.study_p1b evaluate --study artifacts/p1b_stratified_v1 --workers 3
+python -m lunarlander.analyze_p1b --study artifacts/p1b_stratified_v1 --output artifacts/p1b_analysis_v1
+```
+
+两组各用训练种子 42/43/44，从相同的原始终点权重与优化器状态继续训练相同预算。
+uniform 保留 25% 无扰动、75% 联合随机风/湍流；stratified 改成无扰动、纯风、
+纯湍流、组合各 25%。不修复接触标志，也不改变观测、奖励或动力学。
+新主指标 `physical_pad_success` 独立读取双腿实际 Box2D 地面接触，原
+`pad_success` 仍同时保留。新指标不能与历史旧口径直接比较。
+固定的验证规则、模型选择与最终测试协议见每次实验的 protocol.json；
+`--smoke` 仅用于小规模流程检查，使用开发种子，不占用正式保留测试种子。
+
 P1-A 开发诊断可用以下命令重跑，两个输出目录必须不存在：
 
 ```powershell
