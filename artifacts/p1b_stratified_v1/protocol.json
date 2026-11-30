@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "smoke": false,
+  "design": "paired training-distribution comparison; unchanged observations/reward/physics",
+  "train_seeds": [
+    42,
+    43,
+    44
+  ],
+  "initialization": {
+    "42": {
+      "path": "artifacts/runs/ppo_seed42/final_model.zip",
+      "sha256": "3391316305ac2b44a257ebcab720b42cb7e92a9004bf5ebcf7ff218cb223e9a8"
+    },
+    "43": {
+      "path": "artifacts/runs/ppo_seed43/final_model.zip",
+      "sha256": "6220f50ad430beb4b37f23e5f7c678de33b2a41f69a9e6493d8350cb9f7de33a"
+    },
+    "44": {
+      "path": "artifacts/runs/ppo_seed44/final_model.zip",
+      "sha256": "d51d79c57d59577430edfe6e62bee893f542449e6fe6459a2b3e9ef588c1a3be"
+    }
+  },
+  "additional_steps_per_run": 1048576,
+  "distributions": {
+    "uniform": {
+      "nominal": 0.25,
+      "combined": 0.75
+    },
+    "stratified": {
+      "nominal": 0.25,
+      "pure_wind": 0.25,
+      "pure_turbulence": 0.25,
+      "combined": 0.25
+    }
+  },
+  "parameter_ranges": {
+    "wind": [
+      0,
+      20
+    ],
+    "turbulence": [
+      0,
+      2
+    ]
+  },
+  "measurement": "v2 physical_pad_success: natural stable + center in pad + both touching Box2D ground contacts; legacy pad_success retained",
+  "validation": {
+    "seed_start": 12000,
+    "episodes_per_scenario": 50,
+    "scenarios": [
+      "nominal",
+      "wind",
+      "wind_only_20"
+    ],
+    "every": 65536,
+    "phase": "post_update",
+    "selection": "qualified nominal>=0.90: (1,wind_mean,nominal,return); otherwise (0,nominal,wind_mean,return); first wins ties"
+  },
+  "final_test": {
+    "seed_start": 60000,
+    "episodes": 100,
+    "scenarios": {
+      "nominal": {},
+      "wind": {
+        "enable_wind": true,
+        "wind_power": 15.0,
+        "turbulence_power": 1.5
+      },
+      "wind_only_5": {
+        "enable_wind": true,
+        "wind_power": 5.0,
+        "turbulence_power": 0.0
+      },
+      "wind_only_10": {
+        "enable_wind": true,
+        "wind_power": 10.0,
+        "turbulence_power": 0.0
+      },
+      "wind_only_15": {
+        "enable_wind": true,
+        "wind_power": 15.0,
+        "turbulence_power": 0.0
+      },
+      "wind_only_20": {
+        "enable_wind": true,
+        "wind_power": 20.0,
+        "turbulence_power": 0.0
+      },
+      "turbulence_only_0.5": {
+        "enable_wind": true,
+        "wind_power": 0.0,
+        "turbulence_power": 0.5
+      },
+      "turbulence_only_1": {
+        "enable_wind": true,
+        "wind_power": 0.0,
+        "turbulence_power": 1.0
+      },
+      "turbulence_only_1.5": {
+        "enable_wind": true,
+        "wind_power": 0.0,
+        "turbulence_power": 1.5
+      },
+      "turbulence_only_2": {
+        "enable_wind": true,
+        "wind_power": 0.0,
+        "turbulence_power": 2.0
+      },
+      "combined_20_2": {
+        "enable_wind": true,
+        "wind_power": 20.0,
+        "turbulence_power": 2.0
+      }
+    }
+  },
+  "primary": "physical_pad_success in wind(15,1.5)",
+  "policies": [
+    {
+      "name": "uniform_seed42",
+      "group": "uniform",
+      "kind": "ppo",
+      "training_seed": 42,
+      "model": "runs/uniform_seed42/best_model.zip"
+    },
+    {
+      "name": "stratified_seed42",
+      "group": "stratified",
+      "kind": "ppo",
+      "training_seed": 42,
+      "model": "runs/stratified_seed42/best_model.zip"
+    },
+    {
+      "name": "uniform_seed43",
+      "group": "uniform",
+      "kind": "ppo",
+      "training_seed": 43,
+      "model": "runs/uniform_seed43/best_model.zip"
+    },
+    {
+      "name": "stratified_seed43",
+      "group": "stratified",
+      "kind": "ppo",
+      "training_seed": 43,
+      "model": "runs/stratified_seed43/best_model.zip"
+    },
+    {
+      "name": "uniform_seed44",
+      "group": "uniform",
+      "kind": "ppo",
+      "training_seed": 44,
+      "model": "runs/uniform_seed44/best_model.zip"
+    },
+    {
+      "name": "stratified_seed44",
+      "group": "stratified",
+      "kind": "ppo",
+      "training_seed": 44,
+      "model": "runs/stratified_seed44/best_model.zip"
+    }
+  ],
+  "engineering_targets": {
+    "primary_improvement_pp": 5,
+    "nominal_drop_limit_pp": 3,
+    "positive_training_pairs_min": 2
+  }
+}

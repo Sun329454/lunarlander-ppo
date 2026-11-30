@@ -1,0 +1,16 @@
+{
+  "timesteps": 524288,
+  "phase": "post_update",
+  "n_updates": 384,
+  "nominal_physical_pad": 1.0,
+  "wind_mean_physical_pad": 0.56,
+  "mean_return": 193.659343224196,
+  "selection_key": [
+    1,
+    0.56,
+    1.0,
+    193.659343224196
+  ],
+  "qualified": true,
+  "elapsed_seconds": 60.36967206001282
+}

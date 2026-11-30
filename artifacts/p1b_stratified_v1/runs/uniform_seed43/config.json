@@ -1,0 +1,45 @@
+{
+  "training_seed": 43,
+  "group": "uniform",
+  "requested_steps": 1048576,
+  "initial_model_timesteps": 1048576,
+  "initial_updates": 256,
+  "initialization_sha256": "6220f50ad430beb4b37f23e5f7c678de33b2a41f69a9e6493d8350cb9f7de33a",
+  "n_envs": 16,
+  "algorithm": {
+    "n_steps": 1024,
+    "batch_size": 64,
+    "n_epochs": 4,
+    "gamma": 0.999,
+    "gae_lambda": 0.98,
+    "learning_rate": 0.0003,
+    "clip_range": 0.2,
+    "ent_coef": 0.01,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5
+  },
+  "validation": {
+    "seed_start": 12000,
+    "episodes_per_scenario": 50,
+    "scenarios": [
+      "nominal",
+      "wind",
+      "wind_only_20"
+    ],
+    "every": 65536,
+    "phase": "post_update",
+    "selection": "qualified nominal>=0.90: (1,wind_mean,nominal,return); otherwise (0,nominal,wind_mean,return); first wins ties"
+  },
+  "policy_net_arch": {
+    "pi": [
+      64,
+      64
+    ],
+    "vf": [
+      64,
+      64
+    ]
+  },
+  "study_protocol_sha256": "f3d0ee9770354f83de21f46888fc7b9e7f394a3d911fe721ab222fe6586b5ae6",
+  "source_provenance": "../../provenance.json"
+}

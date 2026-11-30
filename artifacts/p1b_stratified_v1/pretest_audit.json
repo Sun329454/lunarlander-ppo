@@ -1,0 +1,236 @@
+{
+  "passed": true,
+  "total_added_steps": 6291456,
+  "selected": [
+    {
+      "policy": "uniform_seed42",
+      "model_sha256": "b02fb0bc7300b31e275f1bd54c49a3565319ce65a4d3931097cdb89f7ec40307",
+      "checkpoint": {
+        "timesteps": 786432,
+        "phase": "post_update",
+        "n_updates": 448,
+        "nominal_physical_pad": 1.0,
+        "wind_mean_physical_pad": 0.62,
+        "mean_return": 202.1565636175769,
+        "selection_key": [
+          1,
+          0.62,
+          1.0,
+          202.1565636175769
+        ],
+        "qualified": true,
+        "elapsed_seconds": 94.03979182243347
+      }
+    },
+    {
+      "policy": "stratified_seed42",
+      "model_sha256": "af795a38025160843c226195a1d9de80825e8c899d0d8befc5728c2534a8440d",
+      "checkpoint": {
+        "timesteps": 524288,
+        "phase": "post_update",
+        "n_updates": 384,
+        "nominal_physical_pad": 1.0,
+        "wind_mean_physical_pad": 0.56,
+        "mean_return": 193.659343224196,
+        "selection_key": [
+          1,
+          0.56,
+          1.0,
+          193.659343224196
+        ],
+        "qualified": true,
+        "elapsed_seconds": 60.36967206001282
+      }
+    },
+    {
+      "policy": "uniform_seed43",
+      "model_sha256": "64a16d396d087cc3b817e3754d109b333093082965b99e28be38353118c054f3",
+      "checkpoint": {
+        "timesteps": 1048576,
+        "phase": "post_update",
+        "n_updates": 512,
+        "nominal_physical_pad": 1.0,
+        "wind_mean_physical_pad": 0.56,
+        "mean_return": 212.8643496922981,
+        "selection_key": [
+          1,
+          0.56,
+          1.0,
+          212.8643496922981
+        ],
+        "qualified": true,
+        "elapsed_seconds": 123.94113111495972
+      }
+    },
+    {
+      "policy": "stratified_seed43",
+      "model_sha256": "47770bbbc9a368e1b7c7459c11f64824881492a9cc36161920591eaa4af5fb97",
+      "checkpoint": {
+        "timesteps": 196608,
+        "phase": "post_update",
+        "n_updates": 304,
+        "nominal_physical_pad": 1.0,
+        "wind_mean_physical_pad": 0.5,
+        "mean_return": 195.56695892774755,
+        "selection_key": [
+          1,
+          0.5,
+          1.0,
+          195.56695892774755
+        ],
+        "qualified": true,
+        "elapsed_seconds": 22.219385147094727
+      }
+    },
+    {
+      "policy": "uniform_seed44",
+      "model_sha256": "ce7148e23d132bc840bd0ef4a712594d9af67c6e253bad125b72fe430a52ffab",
+      "checkpoint": {
+        "timesteps": 917504,
+        "phase": "post_update",
+        "n_updates": 480,
+        "nominal_physical_pad": 1.0,
+        "wind_mean_physical_pad": 0.65,
+        "mean_return": 191.1235020909034,
+        "selection_key": [
+          1,
+          0.65,
+          1.0,
+          191.1235020909034
+        ],
+        "qualified": true,
+        "elapsed_seconds": 112.13706612586975
+      }
+    },
+    {
+      "policy": "stratified_seed44",
+      "model_sha256": "bb7811b78137293407106148c9ab03cf3397e7fb8e996399f740269b1b04ff3b",
+      "checkpoint": {
+        "timesteps": 786432,
+        "phase": "post_update",
+        "n_updates": 448,
+        "nominal_physical_pad": 1.0,
+        "wind_mean_physical_pad": 0.57,
+        "mean_return": 184.13453175558476,
+        "selection_key": [
+          1,
+          0.57,
+          1.0,
+          184.13453175558476
+        ],
+        "qualified": true,
+        "elapsed_seconds": 85.95395588874817
+      }
+    }
+  ],
+  "sampled_categories": [
+    {
+      "policy": "uniform_seed42",
+      "category": "combined",
+      "episodes": 2202,
+      "fraction": 0.7456823569251608
+    },
+    {
+      "policy": "uniform_seed42",
+      "category": "nominal",
+      "episodes": 751,
+      "fraction": 0.2543176430748392
+    },
+    {
+      "policy": "stratified_seed42",
+      "category": "combined",
+      "episodes": 758,
+      "fraction": 0.24140127388535032
+    },
+    {
+      "policy": "stratified_seed42",
+      "category": "nominal",
+      "episodes": 787,
+      "fraction": 0.25063694267515924
+    },
+    {
+      "policy": "stratified_seed42",
+      "category": "pure_turbulence",
+      "episodes": 826,
+      "fraction": 0.26305732484076433
+    },
+    {
+      "policy": "stratified_seed42",
+      "category": "pure_wind",
+      "episodes": 769,
+      "fraction": 0.24490445859872612
+    },
+    {
+      "policy": "uniform_seed43",
+      "category": "combined",
+      "episodes": 2333,
+      "fraction": 0.7467989756722151
+    },
+    {
+      "policy": "uniform_seed43",
+      "category": "nominal",
+      "episodes": 791,
+      "fraction": 0.2532010243277849
+    },
+    {
+      "policy": "stratified_seed43",
+      "category": "combined",
+      "episodes": 835,
+      "fraction": 0.2470414201183432
+    },
+    {
+      "policy": "stratified_seed43",
+      "category": "nominal",
+      "episodes": 842,
+      "fraction": 0.24911242603550296
+    },
+    {
+      "policy": "stratified_seed43",
+      "category": "pure_turbulence",
+      "episodes": 875,
+      "fraction": 0.2588757396449704
+    },
+    {
+      "policy": "stratified_seed43",
+      "category": "pure_wind",
+      "episodes": 828,
+      "fraction": 0.24497041420118343
+    },
+    {
+      "policy": "uniform_seed44",
+      "category": "combined",
+      "episodes": 1994,
+      "fraction": 0.746816479400749
+    },
+    {
+      "policy": "uniform_seed44",
+      "category": "nominal",
+      "episodes": 676,
+      "fraction": 0.2531835205992509
+    },
+    {
+      "policy": "stratified_seed44",
+      "category": "combined",
+      "episodes": 812,
+      "fraction": 0.2514710436667699
+    },
+    {
+      "policy": "stratified_seed44",
+      "category": "nominal",
+      "episodes": 818,
+      "fraction": 0.25332920408795295
+    },
+    {
+      "policy": "stratified_seed44",
+      "category": "pure_turbulence",
+      "episodes": 806,
+      "fraction": 0.24961288324558686
+    },
+    {
+      "policy": "stratified_seed44",
+      "category": "pure_wind",
+      "episodes": 793,
+      "fraction": 0.24558686899969032
+    }
+  ]
+}
