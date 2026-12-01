@@ -1,0 +1,34 @@
+{
+  "environment_version": "legacy-v3",
+  "episodes_per_policy_scenario": 2,
+  "seed_start": 90210,
+  "scenarios": {
+    "nominal": {}
+  },
+  "policies": [
+    {
+      "name": "heuristic",
+      "kind": "heuristic",
+      "group": "heuristic"
+    }
+  ],
+  "protocol_sha256": "fc432bc6d1b7f06b5ae4a4bf85e58bdd50338da6408b8aa0cc3b99c0629185d4",
+  "git_commit": "a3550b80799e922a826c30e2ea6e079ae87e0531",
+  "python": "3.11.15",
+  "deterministic_actions": true,
+  "provenance_file": "provenance.json",
+  "git_dirty": true,
+  "versions": {
+    "torch": "2.15.0",
+    "stable-baselines3": "2.9.2",
+    "gymnasium": "1.4.0",
+    "numpy": "2.2.5",
+    "Box2D": "2.3.10",
+    "pandas": "2.3.1",
+    "matplotlib": "3.10.1"
+  },
+  "source_sha256": {
+    "evaluate.py": "554a2011a91dcdbc9b92424b2b0f1d150e37d96a3bfd1c9eade120f33893506c",
+    "common.py": "0a5f30b94b2a8ef0d9a684b8fb7104f336ba4fa77bbd0c9ba9dd461933d107c0"
+  }
+}

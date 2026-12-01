@@ -1,0 +1,53 @@
+{
+  "environment_version": "contact-v1",
+  "episodes_per_policy_scenario": 2,
+  "seed_start": 90200,
+  "scenarios": {
+    "nominal": {},
+    "wind": {
+      "enable_wind": true,
+      "wind_power": 15.0,
+      "turbulence_power": 1.5
+    },
+    "wind_only_20": {
+      "enable_wind": true,
+      "wind_power": 20.0,
+      "turbulence_power": 0.0
+    }
+  },
+  "policies": [
+    {
+      "name": "heuristic",
+      "kind": "heuristic",
+      "group": "heuristic",
+      "training_seed": null
+    },
+    {
+      "name": "ppo_seed42",
+      "kind": "ppo",
+      "group": "ppo_seed42",
+      "training_seed": null,
+      "model": "/Users/cathy/Documents/Codex/2026-11-28/github-plugin-github-openai-curated-remote-2/work/lunarlander-ppo/artifacts/runs/ppo_seed42/best_model.zip",
+      "model_sha256": "abc92d5bad8142e29fcbf5ea98a96b1d16f85690db641f5bdcd7d97598599505"
+    }
+  ],
+  "protocol_sha256": null,
+  "git_commit": "a3550b80799e922a826c30e2ea6e079ae87e0531",
+  "python": "3.11.15",
+  "deterministic_actions": true,
+  "provenance_file": "provenance.json",
+  "git_dirty": true,
+  "versions": {
+    "torch": "2.15.0",
+    "stable-baselines3": "2.9.2",
+    "gymnasium": "1.4.0",
+    "numpy": "2.2.5",
+    "Box2D": "2.3.10",
+    "pandas": "2.3.1",
+    "matplotlib": "3.10.1"
+  },
+  "source_sha256": {
+    "evaluate.py": "554a2011a91dcdbc9b92424b2b0f1d150e37d96a3bfd1c9eade120f33893506c",
+    "common.py": "0a5f30b94b2a8ef0d9a684b8fb7104f336ba4fa77bbd0c9ba9dd461933d107c0"
+  }
+}

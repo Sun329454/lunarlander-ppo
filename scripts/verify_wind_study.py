@@ -11,8 +11,9 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def verify(study):
+def verify(study,source_snapshot=None):
     protocol=json.loads((study/'protocol.json').read_text(encoding='utf-8'))
+    environment_version=protocol.get('environment_version','legacy-v3')
     policies=protocol['policies']
     checked=[]
     configs={}
@@ -20,6 +21,7 @@ def verify(study):
         if spec['kind']!='ppo': continue
         folder=study/'runs'/spec['name']
         config=json.loads((folder/'config.json').read_text(encoding='utf-8'))
+        assert config.get('environment_version','legacy-v3')==environment_version
         configs[spec['name']]=config
         completed=json.loads((folder/'completed.json').read_text(encoding='utf-8'))
         assert completed['actual_steps']==protocol['additional_steps_per_run']
@@ -27,7 +29,9 @@ def verify(study):
         init=protocol['initialization'][str(spec['training_seed'])]
         assert sha(ROOT/init['path'])==config['initialization']['sha256']==init['sha256']
         for filename,digest in config['source_sha256'].items():
-            assert sha(ROOT/'lunarlander'/filename)==digest, f'Training source changed: {filename}'
+            captured=folder/'source'/'lunarlander'
+            source_root=Path(source_snapshot) if source_snapshot is not None else captured if captured.exists() else ROOT/'lunarlander'
+            assert sha(source_root/filename)==digest, f'Training source changed: {filename}; supply --source-snapshot for historical code'
         validation=pd.read_csv(folder/'validation.csv')
         assert set(validation.phase)=={'post_update'}
         assert int(validation.iloc[-1].timesteps)==completed['actual_steps']
@@ -53,6 +57,7 @@ def verify(study):
         assert a['domain']=='nominal' and b['domain']=='randomized'
     evaluation=study/'evaluation'
     test_config=json.loads((evaluation/'config.json').read_text(encoding='utf-8'))
+    assert test_config.get('environment_version','legacy-v3')==environment_version
     assert test_config['protocol_sha256']==sha(study/'protocol.json')
     assert test_config['seed_start']==protocol['final_test']['seed_start']
     assert test_config['episodes_per_policy_scenario']==protocol['final_test']['episodes_per_policy_scenario']
@@ -82,9 +87,16 @@ def verify(study):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--study',type=Path,default=ARTIFACTS_DIR/'wind_study_v1')
+    parser.add_argument('--source-snapshot',type=Path,help='Archived lunarlander source directory for historical runs')
+    parser.add_argument('--output',type=Path,help='Optional new JSON file; default is read-only stdout')
     args=parser.parse_args()
-    result=verify(args.study)
-    (args.study/'audit.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
+    if args.output and args.output.exists():
+        raise FileExistsError(args.output)
+    result=verify(args.study,args.source_snapshot)
+    if args.output:
+        args.output.parent.mkdir(parents=True,exist_ok=True)
+        with args.output.open('x',encoding='utf-8') as stream:
+            stream.write(json.dumps(result,indent=2))
     print(json.dumps(result,indent=2))
 
 

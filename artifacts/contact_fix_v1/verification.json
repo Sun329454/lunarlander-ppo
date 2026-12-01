@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "corrected_episodes": 900,
+  "corrected_frames": 277224,
+  "corrected_mismatch_frames": 0,
+  "corrected_pad_disagreements": 0,
+  "legacy_reference_replays": 900,
+  "legacy_mismatch_frames": 38873,
+  "legacy_pad_disagreements": 157,
+  "trace_files_verified": 1800,
+  "source_snapshots_verified": true,
+  "installed_gymnasium_source_unchanged": true,
+  "gymnasium_source_sha256": "d8978e0e020fbe922f93d7c4f98cde573ba2175ca2014cc7d87eb4223e82c93a"
+}

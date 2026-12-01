@@ -23,3 +23,18 @@ next step's wind. Retain lander collision handling, engine and termination code.
   validation, not evidence of retrained performance or policy improvement.
 - Package local branch/tag and report. Do not modify installed dependencies,
   old weights/results or push/merge automatically.
+
+## Completed evidence
+
+- Core fix committed at a3550b8 before developer audit; source snapshot clean.
+- 40 tests passed. Independent review found no blocking lifecycle/routing issue.
+- 900 corrected episodes /277,224 frames: zero flag/contact mismatch,
+  zero active-set/native-count mismatch and zero pad-criterion disagreement.
+- 900 legacy episodes exactly replay P1-A;38,873 legacy mismatch frames and157
+  legacy pad disagreements retained as evidence.
+- 32,768-step corrected training smoke,12 evaluation episodes, legacy-protocol
+  evaluation and corrected video recording completed.
+- All1,800 trace hashes/source snapshots checked;486 historical artifact hashes
+  and archived original wind-study verification passed.
+- No production weights retrained or promoted; installed Gymnasium unchanged.
+- Full report: artifacts/contact_fix_v1/report.md.

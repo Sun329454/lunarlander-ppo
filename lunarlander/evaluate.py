@@ -34,11 +34,14 @@ def summarize(rows):
             group=[r for r in rows if r['policy']==policy and r['scenario']==scenario]
             if not group:
                 continue
+            versions={r.get('environment_version','legacy-v3') for r in group}
+            if len(versions)!=1:
+                raise ValueError('Cannot aggregate different environment versions as one policy/scenario')
             returns=np.array([r['total_return'] for r in group]); n=len(group)
             success=sum(r['success'] for r in group)
             pad=sum(r['pad_success'] for r in group)
             success_ci=wilson(success,n); pad_ci=wilson(pad,n)
-            row=dict(policy=policy,group=group[0].get('group',policy),
+            row=dict(policy=policy,group=group[0].get('group',policy),environment_version=next(iter(versions)),
                 training_seed=group[0].get('training_seed'),scenario=scenario,n=n,
                 mean_return=float(returns.mean()),std_return=float(returns.std(ddof=1)) if n>1 else 0.0,
                 median_return=float(np.median(returns)),min_return=float(returns.min()),

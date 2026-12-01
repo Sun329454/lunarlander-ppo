@@ -1,0 +1,75 @@
+{
+  "seed": 42,
+  "requested_steps": 32768,
+  "n_envs": 16,
+  "n_steps": 1024,
+  "batch_size": 64,
+  "n_epochs": 4,
+  "gamma": 0.999,
+  "gae_lambda": 0.98,
+  "learning_rate": 0.0003,
+  "clip_range": 0.2,
+  "ent_coef": 0.01,
+  "vf_coef": 0.5,
+  "max_grad_norm": 0.5,
+  "policy": "MlpPolicy",
+  "net_arch": {
+    "pi": [
+      64,
+      64
+    ],
+    "vf": [
+      64,
+      64
+    ]
+  },
+  "activation": "Tanh",
+  "env": "LunarLanderContact-v1",
+  "environment_version": "contact-v1",
+  "device": "cpu",
+  "domain": "randomized",
+  "randomization": {
+    "nominal_probability": 0.25,
+    "wind_low": 0.0,
+    "wind_high": 20.0,
+    "turbulence_low": 0.0,
+    "turbulence_high": 2.0
+  },
+  "initialization": {
+    "path": "artifacts/runs/ppo_seed42/final_model.zip",
+    "sha256": "3391316305ac2b44a257ebcab720b42cb7e92a9004bf5ebcf7ff218cb223e9a8",
+    "retains_optimizer": true
+  },
+  "validation_seeds": [
+    90200,
+    90201
+  ],
+  "validation_scenarios": [
+    "nominal",
+    "wind"
+  ],
+  "selection": "mean_original_return_equal_scenario_weight",
+  "validation_phase": "post_update",
+  "validation_every": 16384,
+  "normalize_observations": false,
+  "normalize_rewards": false,
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "python": "3.11.15",
+  "versions": {
+    "torch": "2.15.0",
+    "stable-baselines3": "2.9.2",
+    "gymnasium": "1.4.0",
+    "numpy": "2.2.5",
+    "Box2D": "2.3.10"
+  },
+  "git_commit": "a3550b80799e922a826c30e2ea6e079ae87e0531",
+  "git_dirty": true,
+  "source_provenance": "provenance.json",
+  "source_sha256": {
+    "train.py": "5ed6a9ffd13f003889ff88d331ab1364b9e5bfbc7e31c7ff556cb02393e5803a",
+    "randomization.py": "a157fba1036a2717b2a1fdc764d72f232ee604bba37798823244b0afe03cd7c2",
+    "common.py": "0a5f30b94b2a8ef0d9a684b8fb7104f336ba4fa77bbd0c9ba9dd461933d107c0",
+    "contact_env.py": "a886d86fe36ecc5ae167a985d3a5241ccae3f889b972dc27b27e114f2abd1562"
+  },
+  "initial_model_timesteps": 1048576
+}

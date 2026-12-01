@@ -12,6 +12,8 @@ from lunarlander import common
 from lunarlander.randomization import make_randomized_env
 from lunarlander.stratified import make_uniform_env,make_stratified_env
 from lunarlander.audit_contacts import ground_contacts
+from lunarlander.evaluate import summarize
+from lunarlander.measurement import measured_episode
 
 
 class Leg:
@@ -19,6 +21,13 @@ class Leg:
 
 
 class ContactEnvironmentChecks(unittest.TestCase):
+    def test_summary_rejects_mixed_environment_versions(self):
+        record,_=measured_episode('heuristic',90080)
+        rows=[dict(policy='heuristic',group='heuristic',training_seed=None,
+                   **{**record,'environment_version':version}) for version in ('legacy-v3','contact-v1')]
+        with self.assertRaises(ValueError):
+            summarize(rows)
+
     def test_new_entry_points_and_legacy_protocols_resolve_explicitly(self):
         self.assertEqual(common.resolve_environment_version(), 'contact-v1')
         self.assertEqual(common.resolve_environment_version(protocol={}), 'legacy-v3')

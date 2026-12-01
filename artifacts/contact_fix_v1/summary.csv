@@ -1,0 +1,7 @@
+environment_version,scenario,episodes,frames,mismatch_episodes,mismatch_frames,count_mismatch_frames,pad_disagreement_episodes,legacy_replay_checked_episodes
+contact-v1,nominal,300,87497,0,0,0,0,0
+contact-v1,wind,300,92521,0,0,0,0,0
+contact-v1,wind_only_20,300,97206,0,0,0,0,0
+legacy-v3,nominal,300,87945,15,1006,0,13,300
+legacy-v3,wind,300,98799,135,18061,0,69,300
+legacy-v3,wind_only_20,300,103974,141,19806,0,75,300

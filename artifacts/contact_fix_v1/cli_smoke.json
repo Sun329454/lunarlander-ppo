@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "training_steps": 32768,
+  "training_environment": "contact-v1",
+  "validation_steps": [
+    16384,
+    32768
+  ],
+  "final_updates": 264,
+  "evaluation_episodes": 12,
+  "pad_metrics_agree": true,
+  "old_protocol_environment": "legacy-v3",
+  "recorded_video": true
+}

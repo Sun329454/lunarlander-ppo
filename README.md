@@ -6,6 +6,49 @@
 
 仓库保留训练与评估代码、模型、逐回合结果、图表和真实运行视频。课程报告、PPT 及其生成工具不纳入当前仓库。
 
+## 触地一致性修复：contact-v1
+
+现已修复“同一条腿的一个接触结束，就清除整条腿触地标志”的问题。新环境
+`LunarLanderContact-v1` 用每条腿的活动地面接触集合维护状态，最后一个接触
+结束才清除标志；监听器在 reset 的首次物理步之前安装，每次重置重新创建。
+观测、奖励中的触地项、下一步风门控和成功判定使用同一组修正标志。
+没有修改已安装的 Gymnasium，也没有在 step 返回后只补观测值。
+
+| 入口 | 默认环境 |
+|---|---|
+| `lunarlander.train`、普通 `evaluate --policies`、`demo`、`compare` | `contact-v1` |
+| 旧协议没有 environment_version 字段的 `evaluate --protocol` | `legacy-v3` |
+| 原始实验 runner、P1-A/P1-B 历史诊断与对照模块 | `legacy-v3` |
+| Python 库 `make_env()` | 保留 legacy 默认；新代码请显式指定 contact-v1 |
+
+```powershell
+# 新入口默认使用修复环境；现有旧权重用于兼容性检查
+python -m lunarlander.evaluate --policies heuristic ppo_seed42 --scenarios nominal wind --episodes 10 --seed-start 90200 --output artifacts/contact_recheck
+python -m lunarlander.demo --policy ppo_seed42 --seed 90200
+
+# 按历史环境重放；两个版本的结果分目录保存
+python -m lunarlander.evaluate --policies heuristic ppo_seed42 --environment-version legacy-v3 --episodes 10 --seed-start 90200 --output artifacts/legacy_recheck
+
+# 冻结模型的逐帧修复审计，使用开发种子
+python -m scripts.check_contact_fix --output artifacts/contact_fix_reproduction --workers 3
+
+# 只读校验原始风实验的归档源码与旧结果
+python -m scripts.verify_wind_study --study artifacts/wind_study_v1 --source-snapshot artifacts/p1a_diagnosis_v1/source/lunarlander
+```
+
+Python API：`make_env('wind', environment_version='contact-v1')`，然后把环境传给
+`episode(..., env=env)`，使用完毕关闭环境。也可先导入
+`lunarlander.contact_env`，再通过 Gymnasium 创建 `LunarLanderContact-v1`。
+
+修复验证覆盖修复环境900回合、277,224帧：接触集合、物理接触与标志不一致均为0，
+两种目标区口径也完全一致；旧环境900回合逐步重放与历史记录相同。
+详细证据见 [修复报告](artifacts/contact_fix_v1/report.md)。
+
+修复会改变触地奖励值、策略输入和风施加时机，因此这是新的环境版本。
+旧权重和历史成绩保持不变，旧成绩仍对应 legacy-v3；在新环境中的正式效果需
+重新训练或独立评估。每次新训练/评估会记录环境版本及源码快照，汇总拒绝混合
+同一策略/场景下的不同环境版本。
+
 ## 新增实验：受控的随机风继续训练
 
 两组分别使用训练种子 42、43、44；同一个种子的两组从**完全相同的原始训练终点模型及 optimizer state**出发。这样比较的是训练环境的变化，而不是额外训练时间的变化。
@@ -132,7 +175,7 @@ python -m lunarlander.demo --model artifacts/wind_study_v1/runs/dr_seed42/best_m
 
 ```powershell
 # 六组继续训练，输出到新目录；不会覆盖交付的 wind_study_v1
-python -m scripts.run_wind_study --output artifacts/wind_reproduction --workers 6
+python -m scripts.run_wind_study --output artifacts/wind_reproduction --workers 6 --environment-version legacy-v3
 
 # 按实验开始时保存的协议，显式评估指定模型
 python -m lunarlander.evaluate --protocol artifacts/wind_reproduction/protocol.json --output artifacts/wind_reproduction/evaluation --workers 6
@@ -152,14 +195,14 @@ python -m scripts.make_wind_demos --study artifacts/wind_reproduction
 仅重测原始模型：
 
 ```powershell
-python -m lunarlander.evaluate --policies heuristic ppo_seed42 ppo_seed43 ppo_seed44 --scenarios nominal wind --episodes 100 --seed-start 20000 --output artifacts/original_recheck
+python -m lunarlander.evaluate --policies heuristic ppo_seed42 ppo_seed43 ppo_seed44 --environment-version legacy-v3 --scenarios nominal wind --episodes 100 --seed-start 20000 --output artifacts/original_recheck
 ```
 
 单独训练：
 
 ```powershell
 # 从零训练标准 PPO
-python -m lunarlander.train --seed 42 --name new_nominal_seed42 --steps 1048576
+python -m lunarlander.train --seed 42 --name new_nominal_seed42 --steps 1048576 --environment-version contact-v1
 
 # 从已有模型继续进行随机风训练
 python -m lunarlander.train --seed 42 --domain randomized --init-model artifacts/runs/ppo_seed42/final_model.zip --run-dir artifacts/new_dr_seed42 --steps 1048576 --validation-scenarios nominal wind --validation-seed-start 11000
