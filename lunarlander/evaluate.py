@@ -13,6 +13,9 @@ from stable_baselines3 import PPO
 from .common import SCENARIOS, episode, save_csv
 from .paths import ROOT, RUNS_DIR
 from .provenance import record_provenance
+from .contact_env import ENVIRONMENT_VERSIONS
+from .common import resolve_environment_version
+from .measurement import measured_episode
 
 
 def wilson(successes, n):
@@ -47,6 +50,12 @@ def summarize(rows):
             for label in ('pad_landing','off_pad_landing','crashed','out_of_bounds','timeout','other'):
                 row[f'outcome_{label}']=sum(r['outcome']==label for r in group)/n
             row['contact_n']=sum(r['first_contact_step'] is not None for r in group)
+            if 'physical_pad_success' in group[0]:
+                physical=sum(r['physical_pad_success'] for r in group)
+                row['physical_pad_success']=physical/n
+                row['physical_pad_ci_low'],row['physical_pad_ci_high']=wilson(physical,n)
+                row['stable_center_outside']=float(np.mean([r['stable_center_outside'] for r in group]))
+                row['center_in_pad']=float(np.mean([r['center_in_pad'] for r in group]))
             for field in ('first_contact_vx','first_contact_vy','first_contact_angle'):
                 values=[abs(r[field]) for r in group if r[field] is not None]
                 row[f'mean_abs_{field}']=float(np.mean(values)) if values else None
@@ -55,7 +64,8 @@ def summarize(rows):
 
 
 def evaluate_policy(task):
-    specification,scenario,episodes,seed_start=task
+    specification,scenario,episodes,seed_start,*versions=task
+    environment_version=versions[0] if versions else 'legacy-v3'
     torch.set_num_threads(1)
     policy=(specification['kind'] if specification['kind'] in ('random','heuristic')
             else PPO.load(specification['resolved_model'],device='cpu'))
@@ -63,9 +73,9 @@ def evaluate_policy(task):
     env=None
     try:
         from .common import make_env
-        env=make_env(scenario)
+        env=make_env(scenario,environment_version=environment_version)
         for seed in range(seed_start,seed_start+episodes):
-            record,_=episode(policy,seed,scenario,env=env)
+            record,_=measured_episode(policy,seed,scenario,env=env)
             rows.append(dict(policy=specification['name'],group=specification['group'],
                              training_seed=specification.get('training_seed'),**record))
     finally:
@@ -84,6 +94,7 @@ def main():
     p.add_argument('--episodes',type=int)
     p.add_argument('--seed-start',type=int)
     p.add_argument('--workers',type=int,default=6)
+    p.add_argument('--environment-version',choices=ENVIRONMENT_VERSIONS)
     a=p.parse_args()
     if a.output.exists():
         raise FileExistsError(f'Evaluation output already exists: {a.output}')
@@ -95,6 +106,10 @@ def main():
             p.error('Protocol requires final_test object and policies list')
     except (OSError,ValueError) as error:
         p.error(f'Cannot read protocol: {error}')
+    try:
+        environment_version=resolve_environment_version(protocol,a.environment_version)
+    except ValueError as error:
+        p.error(str(error))
     if a.policies and any(name not in ('random','heuristic') and
             (name in ('.','..') or '/' in name or '\\' in name) for name in a.policies):
         p.error('Run names must be single directory names; use --protocol for explicit model paths')
@@ -135,7 +150,8 @@ def main():
     a.output.mkdir(parents=True,exist_ok=False)
     provenance=record_provenance(a.output)
     start=time.time()
-    config=dict(episodes_per_policy_scenario=episodes,seed_start=seed_start,scenarios={s:SCENARIOS[s] for s in scenarios},
+    config=dict(environment_version=environment_version,
+        episodes_per_policy_scenario=episodes,seed_start=seed_start,scenarios={s:SCENARIOS[s] for s in scenarios},
         policies=[{k:v for k,v in spec.items() if k!='resolved_model'} for spec in policies],
         protocol_sha256=hashlib.sha256(a.protocol.read_bytes()).hexdigest() if a.protocol else None,
         git_commit=subprocess.run(['git','rev-parse','HEAD'],cwd=ROOT,capture_output=True,text=True).stdout.strip(),
@@ -144,7 +160,7 @@ def main():
         source_sha256={name:hashlib.sha256((Path(__file__).parent/name).read_bytes()).hexdigest()
                        for name in ('evaluate.py','common.py')})
     (a.output/'config.json').write_text(json.dumps(config,indent=2),encoding='utf-8')
-    tasks=[(spec,scenario,episodes,seed_start) for spec in policies for scenario in scenarios]
+    tasks=[(spec,scenario,episodes,seed_start,environment_version) for spec in policies for scenario in scenarios]
     rows=[]
     with ProcessPoolExecutor(max_workers=a.workers) as pool:
         for batch in pool.map(evaluate_policy,tasks):

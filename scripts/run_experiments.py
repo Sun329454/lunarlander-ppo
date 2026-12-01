@@ -27,6 +27,7 @@ def main():
             proc = subprocess.Popen([
                 sys.executable, '-u', '-m', 'lunarlander.train', '--seed', str(seed),
                 '--entropy', str(entropy), '--name', name,
+                '--environment-version','legacy-v3',
             ], stdout=out, stderr=err, cwd=ROOT)
             jobs.append((name, proc))
             print(f'Started {name}, PID {proc.pid}', flush=True)

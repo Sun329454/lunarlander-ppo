@@ -2,7 +2,7 @@
 import gymnasium as gym
 import numpy as np
 
-from .common import ENV_ID
+from .common import ENV_ID,make_env
 
 DR_CONFIG = dict(nominal_probability=0.25, wind_low=0.0, wind_high=20.0,
                  turbulence_low=0.0, turbulence_high=2.0)
@@ -43,5 +43,5 @@ class RandomWind(gym.Wrapper):
         return obs, reward, terminated, truncated, {**info, **self.parameters}
 
 
-def make_randomized_env():
-    return RandomWind(gym.make(ENV_ID, continuous=False))
+def make_randomized_env(environment_version='legacy-v3'):
+    return RandomWind(make_env(environment_version=environment_version))

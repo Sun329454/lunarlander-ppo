@@ -6,7 +6,7 @@ import subprocess
 import sys
 import torch
 from stable_baselines3 import PPO
-from lunarlander.common import episode, save_csv
+from lunarlander.common import episode, save_csv,make_env,resolve_environment_version
 from lunarlander.paths import ROOT, ARTIFACTS_DIR
 
 
@@ -15,6 +15,7 @@ def main():
     parser.add_argument('--study',type=Path,default=ARTIFACTS_DIR/'wind_study_v1')
     args=parser.parse_args()
     study=args.study.resolve()
+    environment_version=resolve_environment_version(json.loads((study/'protocol.json').read_text()))
     destination=study/'demos'
     if destination.exists(): raise FileExistsError(destination)
     torch.set_num_threads(1)
@@ -23,7 +24,11 @@ def main():
     candidates=[]
     for seed in range(30000,30020):
         for group in ('control','dr'):
-            row,_=episode(models[group],seed,'wind')
+            env=make_env('wind',environment_version=environment_version)
+            try:
+                row,_=episode(models[group],seed,'wind',env=env)
+            finally:
+                env.close()
             candidates.append(dict(group=group,**row))
     comparison={seed:{r['group']:r for r in candidates if r['seed']==seed} for seed in range(30000,30020)}
     improvements=[seed for seed,rows in comparison.items() if rows['dr']['pad_success'] and not rows['control']['pad_success']]
@@ -49,7 +54,7 @@ def main():
         subprocess.run([sys.executable,'-m','lunarlander.compare','--left',str(paths['control']),
                         '--right',str(paths['dr']),'--seed',str(case['seed']),'--scenario',case['scenario'],
                         '--output',str(destination/case['name']),'--title',case['title'],
-                        '--selection-note',case['note']],cwd=ROOT,check=True)
+                        '--selection-note',case['note'],'--environment-version',environment_version],cwd=ROOT,check=True)
     sections=[]
     for case in selections:
         name=case['name']

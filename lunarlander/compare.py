@@ -10,6 +10,7 @@ from PIL import Image, ImageDraw
 from stable_baselines3 import PPO
 from .common import SCENARIOS
 from .demo import replay, font
+from .contact_env import ENVIRONMENT_VERSIONS
 
 
 def compose(left,right,output,title):
@@ -51,6 +52,7 @@ def main():
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--title',default='相同初始条件下的策略对比')
     parser.add_argument('--selection-note',default='Fixed demonstration seed; illustrative, not aggregate evidence.')
+    parser.add_argument('--environment-version',choices=ENVIRONMENT_VERSIONS,default='contact-v1')
     args=parser.parse_args()
     if args.output.exists(): raise FileExistsError(args.output)
     # Resolve both models before making output artifacts.
@@ -59,9 +61,9 @@ def main():
     args.output.mkdir(parents=True)
     results=[]
     for model,side,label in zip(models,['control','dr'],[args.left_label,args.right_label]):
-        results.append(replay(model,args.seed,args.scenario,args.output,side,label,record=True))
+        results.append(replay(model,args.seed,args.scenario,args.output,side,label,record=True,environment_version=args.environment_version))
     frames=compose(args.output/'control.mp4',args.output/'dr.mp4',args.output/'comparison.mp4',args.title)
-    metadata=dict(seed=args.seed,scenario=args.scenario,selection_note=args.selection_note,
+    metadata=dict(seed=args.seed,scenario=args.scenario,environment_version=args.environment_version,selection_note=args.selection_note,
         model_sha256=[hashlib.sha256(p.read_bytes()).hexdigest() for p in (args.left,args.right)],
         results=results,frames=frames,fps=25,
         playback='Both trajectories start at t=0; a completed side holds its last frame. No time warping.')

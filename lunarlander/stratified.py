@@ -1,7 +1,7 @@
 """Four-category wind sampling; preserve Gymnasium dynamics and reward."""
 import gymnasium as gym
 import numpy as np
-from .common import ENV_ID
+from .common import ENV_ID,make_env
 from .randomization import RandomWind,make_randomized_env
 
 
@@ -32,12 +32,12 @@ class UniformCategory(gym.Wrapper):
         return obs,reward,terminated,truncated,{**info,'wind_category':self.category}
 
 
-def make_uniform_env():
-    return UniformCategory(make_randomized_env())
+def make_uniform_env(environment_version='legacy-v3'):
+    return UniformCategory(make_randomized_env(environment_version=environment_version))
 
 
-def make_stratified_env():
-    return StratifiedWind(gym.make(ENV_ID,continuous=False))
+def make_stratified_env(environment_version='legacy-v3'):
+    return StratifiedWind(make_env(environment_version=environment_version))
 
 
 def selection_key(nominal_rate,wind_rate,original_return):

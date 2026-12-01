@@ -4,8 +4,23 @@ import csv
 import numpy as np
 import gymnasium as gym
 from gymnasium.envs.box2d.lunar_lander import heuristic
+from .contact_env import CONTACT_ENV_ID,ENVIRONMENT_VERSIONS
 
 ENV_ID = 'LunarLander-v3'
+
+
+def resolve_environment_version(protocol=None,requested=None):
+    recorded=None if protocol is None else protocol.get('environment_version','legacy-v3')
+    if protocol is not None and recorded not in ENVIRONMENT_VERSIONS:
+        raise ValueError(f'Unknown environment version in protocol: {recorded}')
+    if protocol is not None and 'environment_version' in protocol and requested and requested!=recorded:
+        raise ValueError('Requested environment version conflicts with the saved protocol')
+    version=requested or recorded or 'contact-v1'
+    if version not in ENVIRONMENT_VERSIONS:
+        raise ValueError(f'Unknown environment version: {version}')
+    return version
+
+
 SCENARIOS = {
     'nominal': {},
     'wind': {'enable_wind': True, 'wind_power': 15.0, 'turbulence_power': 1.5},
@@ -17,10 +32,13 @@ for _turbulence in (0.5, 1.0, 1.5, 2.0):
     SCENARIOS[f'turbulence_only_{_turbulence:g}'] = dict(enable_wind=True, wind_power=0.0, turbulence_power=_turbulence)
 SCENARIOS['combined_20_2'] = dict(enable_wind=True, wind_power=20.0, turbulence_power=2.0)
 
-def make_env(scenario='nominal', render_mode=None):
+def make_env(scenario='nominal', render_mode=None, *, environment_version='legacy-v3'):
+    if environment_version not in ENVIRONMENT_VERSIONS:
+        raise ValueError(f'Unknown environment version: {environment_version}')
     kwargs = SCENARIOS[scenario].copy()
     kwargs.pop('observation_noise', None)
-    return gym.make(ENV_ID, continuous=False, render_mode=render_mode, **kwargs)
+    identifier=CONTACT_ENV_ID if environment_version=='contact-v1' else ENV_ID
+    return gym.make(identifier, continuous=False, render_mode=render_mode, **kwargs)
 
 def decide(policy, env, obs, rng, noise=0.):
     # A state-independent policy must not change its action RNG stream when
@@ -75,7 +93,8 @@ def episode(policy, seed, scenario='nominal', trace=False, env=None, on_step=Non
     outcome = ('crashed' if crashed else 'out_of_bounds' if out else
                'pad_landing' if on_pad else 'off_pad_landing' if success else
                'timeout' if truncated else 'other')
-    result = dict(seed=int(seed), scenario=scenario, total_return=total, length=step,
+    result = dict(seed=int(seed), scenario=scenario, environment_version=getattr(raw,'environment_version','legacy-v3'),
+        total_return=total, length=step,
         success=int(success), pad_success=int(on_pad), return_ge_200=int(total>=200),
         crashed=int(crashed), out_of_bounds=int(out), timeout=int(truncated),
         main_steps=main, side_steps=side, fuel_penalty=.3*main+.03*side,

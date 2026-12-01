@@ -5,28 +5,38 @@ import time
 import platform
 import importlib.metadata
 import hashlib
-import subprocess
 from pathlib import Path
+from functools import partial
 import numpy as np
 import torch
 from stable_baselines3 import PPO
 from stable_baselines3.common.callbacks import BaseCallback
 from stable_baselines3.common.env_util import make_vec_env
 from stable_baselines3.common.logger import configure
-from .common import ENV_ID, episode, save_csv
+from .common import ENV_ID, episode, save_csv,make_env
+from .contact_env import CONTACT_ENV_ID,ENVIRONMENT_VERSIONS
 from .paths import RUNS_DIR
 from .randomization import DR_CONFIG, make_randomized_env
+from .provenance import record_provenance
 
 class Validation(BaseCallback):
-    def __init__(self, folder, every=65536, scenarios=('nominal',), seed_start=10000, episodes=10):
+    def __init__(self, folder, every=65536, scenarios=('nominal',), seed_start=10000, episodes=10,
+                 environment_version='legacy-v3'):
         super().__init__()
         self.folder, self.every, self.next_eval = folder, every, every
         self.history, self.best, self.started = [], -float('inf'), time.time()
         self.scenarios, self.seed_start, self.episodes = scenarios, seed_start, episodes
+        self.environment_version=environment_version
 
     def evaluate(self):
-        values = [episode(self.model, seed, scenario)[0] for scenario in self.scenarios
-                  for seed in range(self.seed_start, self.seed_start+self.episodes)]
+        values=[]
+        for scenario in self.scenarios:
+            env=make_env(scenario,environment_version=self.environment_version)
+            try:
+                values.extend(episode(self.model,seed,scenario,env=env)[0]
+                    for seed in range(self.seed_start,self.seed_start+self.episodes))
+            finally:
+                env.close()
         mean = float(np.mean([x['total_return'] for x in values]))
         entry = dict(timesteps=self.num_timesteps, phase='post_update', n_updates=self.model._n_updates,
             mean_return=mean,
@@ -64,6 +74,7 @@ def main():
     p.add_argument('--entropy', type=float, default=.01)
     p.add_argument('--name', default=None)
     p.add_argument('--domain', choices=['nominal','randomized'], default='nominal')
+    p.add_argument('--environment-version',choices=ENVIRONMENT_VERSIONS,default='contact-v1')
     p.add_argument('--init-model', type=Path, help='Continue from these weights AND optimizer state')
     p.add_argument('--run-dir', type=Path, help='Explicit output directory; refuses existing config')
     p.add_argument('--validation-scenarios', nargs='+', default=['nominal'])
@@ -82,11 +93,13 @@ def main():
     folder.mkdir(parents=True, exist_ok=True)
     if (folder/'config.json').exists():
         raise FileExistsError(f'Run already exists: {folder}; choose a new --name.')
+    provenance=record_provenance(folder)
     config=dict(seed=a.seed, requested_steps=a.steps, n_envs=16, n_steps=1024,
         batch_size=64, n_epochs=4, gamma=.999, gae_lambda=.98, learning_rate=.0003,
         clip_range=.2, ent_coef=a.entropy, vf_coef=.5, max_grad_norm=.5,
         policy='MlpPolicy', net_arch=dict(pi=[64,64], vf=[64,64]), activation='Tanh',
-        env=ENV_ID, device='cpu', domain=a.domain,
+        env=CONTACT_ENV_ID if a.environment_version=='contact-v1' else ENV_ID,
+        environment_version=a.environment_version,device='cpu', domain=a.domain,
         randomization=DR_CONFIG if a.domain=='randomized' else None,
         initialization=None if a.init_model is None else dict(path=a.init_model.as_posix(),
             sha256=hashlib.sha256(a.init_model.read_bytes()).hexdigest(), retains_optimizer=True),
@@ -96,13 +109,17 @@ def main():
         normalize_observations=False, normalize_rewards=False,
         platform=platform.platform(), python=platform.python_version(),
         versions={k:importlib.metadata.version(k) for k in ['torch','stable-baselines3','gymnasium','numpy','Box2D']})
-    config['git_commit']=subprocess.run(['git','rev-parse','HEAD'],capture_output=True,text=True).stdout.strip()
+    config['git_commit']=provenance['git_commit']
+    config['git_dirty']=provenance['git_dirty']
+    config['source_provenance']='provenance.json'
     config['source_sha256']={Path(__file__).name:hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
-    from . import randomization, common
-    for module in (randomization, common):
+    from . import randomization, common,contact_env
+    for module in (randomization, common,contact_env):
         source=Path(module.__file__)
         config['source_sha256'][source.name]=hashlib.sha256(source.read_bytes()).hexdigest()
-    env=make_vec_env(make_randomized_env if a.domain=='randomized' else ENV_ID,
+    identifier=CONTACT_ENV_ID if a.environment_version=='contact-v1' else ENV_ID
+    factory=partial(make_randomized_env,environment_version=a.environment_version) if a.domain=='randomized' else identifier
+    env=make_vec_env(factory,
         n_envs=16,seed=a.seed,monitor_dir=str(folder/'monitor'),
         monitor_kwargs={'info_keywords':('enable_wind','wind_power','turbulence_power')} if a.domain=='randomized' else None)
     if a.init_model:
@@ -118,7 +135,7 @@ def main():
         config['initial_model_timesteps']=0
     (folder/'config.json').write_text(json.dumps(config, indent=2), encoding='utf-8')
     model.set_logger(configure(str(folder),['csv']))
-    cb=Validation(folder,a.validation_every,a.validation_scenarios,a.validation_seed_start,a.validation_episodes)
+    cb=Validation(folder,a.validation_every,a.validation_scenarios,a.validation_seed_start,a.validation_episodes,a.environment_version)
     start=time.time()
     model.learn(total_timesteps=a.steps,callback=cb)
     model.save(folder/'final_model')

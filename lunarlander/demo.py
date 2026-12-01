@@ -9,6 +9,7 @@ from PIL import Image, ImageDraw, ImageFont
 from stable_baselines3 import PPO
 from .common import SCENARIOS, episode, make_env, save_csv
 from .paths import RUNS_DIR, DEMOS_DIR
+from .contact_env import ENVIRONMENT_VERSIONS
 
 
 def font(size, chinese=False):
@@ -24,7 +25,8 @@ def frame_with_telemetry(env,row,label,scenario,seed,outcome=None,interactive=Fa
     canvas=Image.new('RGB',(600,572),'white')
     canvas.paste(frame,(0,40))
     draw=ImageDraw.Draw(canvas)
-    draw.text((12,7),label,font=font(22,True),fill='black')
+    version=getattr(env.unwrapped,'environment_version','legacy-v3')
+    draw.text((12,7),f'{label} [{version}]',font=font(22,True),fill='black')
     body=font(17)
     action=['OFF','LEFT ENGINE','MAIN ENGINE','RIGHT ENGINE'][row['action']]
     lines=[
@@ -38,7 +40,7 @@ def frame_with_telemetry(env,row,label,scenario,seed,outcome=None,interactive=Fa
     return canvas
 
 
-def replay(policy,seed,scenario,folder,stem,label,record=True,speed=1.0):
+def replay(policy,seed,scenario,folder,stem,label,record=True,speed=1.0,environment_version='contact-v1'):
     """Record an unmodified episode. Never overwrite an existing replay."""
     folder=Path(folder)
     if record:
@@ -46,7 +48,7 @@ def replay(policy,seed,scenario,folder,stem,label,record=True,speed=1.0):
         for suffix in ('_result.json','_trace.csv','.mp4'):
             if (folder/f'{stem}{suffix}').exists():
                 raise FileExistsError(f'Replay exists: {folder/stem}; choose another output/name')
-    env=make_env(scenario,'rgb_array')
+    env=make_env(scenario,'rgb_array',environment_version=environment_version)
     writer=imageio.get_writer(folder/f'{stem}.mp4',fps=25,codec='libx264',macro_block_size=1) if record else None
     last_row=None
     screen=None
@@ -123,6 +125,7 @@ def main():
     p.add_argument('--output',type=Path,default=DEMOS_DIR)
     p.add_argument('--name',help='Output filename stem')
     p.add_argument('--speed',type=float,default=1,help='Live playback speed; 0.5 = half speed')
+    p.add_argument('--environment-version',choices=ENVIRONMENT_VERSIONS,default='contact-v1')
     a=p.parse_args()
     if a.speed<=0: p.error('speed must be positive')
     torch.set_num_threads(1)
@@ -131,7 +134,7 @@ def main():
     stem=a.name or f'{a.policy}_{a.scenario}_{a.seed}'
     while True:
         try:
-            result=replay(policy,a.seed,a.scenario,a.output,stem,a.label or a.policy,a.record,a.speed)
+            result=replay(policy,a.seed,a.scenario,a.output,stem,a.label or a.policy,a.record,a.speed,a.environment_version)
             print(json.dumps(result),flush=True)
             break
         except ReplayRequested:

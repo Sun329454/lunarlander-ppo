@@ -9,12 +9,14 @@ import sys
 from lunarlander.paths import ROOT, RUNS_DIR, ARTIFACTS_DIR
 from lunarlander.randomization import DR_CONFIG
 from lunarlander.common import SCENARIOS
+from lunarlander.contact_env import ENVIRONMENT_VERSIONS
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', type=Path, default=ARTIFACTS_DIR/'wind_study_v1')
     parser.add_argument('--workers', type=int, default=6)
+    parser.add_argument('--environment-version',choices=ENVIRONMENT_VERSIONS,default='contact-v1')
     args = parser.parse_args()
     if args.workers < 1:
         parser.error('workers must be positive')
@@ -37,7 +39,8 @@ def main():
                                  model=(folder/'best_model.zip').relative_to(ROOT).as_posix()
                                  if folder.is_relative_to(ROOT) else str(folder/'best_model.zip')))
             jobs.append((seed,domain,folder,initial[seed]))
-    protocol = dict(version=1, design='paired continuation from identical pretrained weights and optimizer state',
+    protocol = dict(version=1,environment_version=args.environment_version,
+        design='paired continuation from identical pretrained weights and optimizer state',
         train_seeds=[42,43,44], initial_steps=1048576, additional_steps_per_run=1048576,
         total_steps_per_run=2097152, initialization={str(s):dict(path=p.relative_to(ROOT).as_posix(),
         sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for s,p in initial.items()},
@@ -61,6 +64,7 @@ def main():
                 '--domain',domain,'--run-dir',str(folder),'--init-model',str(path),
                 '--steps','1048576','--validation-scenarios','nominal','wind',
                 '--validation-seed-start','11000']
+            command.extend(['--environment-version',args.environment_version])
             print(f'Starting {folder.name}',flush=True)
             proc=subprocess.run(command,cwd=ROOT,stdout=out,stderr=err)
         if (folder/'stderr.log').stat().st_size==0:
