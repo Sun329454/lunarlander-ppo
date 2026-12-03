@@ -1,0 +1,76 @@
+{
+  "purpose": "physics diagnostic with unchanged existing policies; not a trained-policy performance study",
+  "scenarios": [
+    "nominal",
+    "wind",
+    "combined_20_2"
+  ],
+  "environment_versions": [
+    "contact-v1",
+    "friction-v1"
+  ],
+  "seeds": [
+    82000,
+    82001,
+    82002,
+    82003,
+    82004,
+    82005,
+    82006,
+    82007,
+    82008,
+    82009,
+    82010,
+    82011,
+    82012,
+    82013,
+    82014,
+    82015,
+    82016,
+    82017,
+    82018,
+    82019
+  ],
+  "contact_parameters": {
+    "contact-v1": {
+      "terrain_friction": 0.1,
+      "leg_friction": 0.2,
+      "leg_restitution": 0.0,
+      "contact_mode": "finite Coulomb friction; no position lock"
+    },
+    "friction-v1": {
+      "terrain_friction": 2.0,
+      "leg_friction": 2.0,
+      "leg_restitution": 0.0,
+      "contact_mode": "finite Coulomb friction; no position lock"
+    }
+  },
+  "models": {
+    "42": {
+      "path": "artifacts/wind_focus_v1/runs/focused_seed42/best_model.zip",
+      "sha256": "94f0acb2ffe094fe035d73e69772b705636c2a35e294655ad5905583bf1077cd"
+    },
+    "43": {
+      "path": "artifacts/wind_focus_v1/runs/focused_seed43/best_model.zip",
+      "sha256": "14ca3600ad874855464db72629111dedea8a2517807e0ee1efbdc1fbece961c4"
+    },
+    "44": {
+      "path": "artifacts/wind_focus_v1/runs/focused_seed44/best_model.zip",
+      "sha256": "eb75d1c4bd77019f62cb3f7a80eecf4cecf0db38d939fcf163d5e63db505e10d"
+    }
+  },
+  "demos": {
+    "training_seed": 42,
+    "episode_seed": 81000,
+    "scenarios": [
+      "nominal",
+      "wind",
+      "combined_20_2"
+    ]
+  },
+  "metrics": {
+    "contact_slip_estimate_m": "sum over frames of maximum absolute foot/ground contact tangential velocity divided by FPS; post-solver sampling estimate",
+    "post_contact_center_path_m": "body horizontal path after first ground contact; includes pivoting and flight, not a foot slip measure",
+    "first_contact_points_in_pad": "all actual manifold points at first leg/ground contact within pad horizontal bounds"
+  }
+}

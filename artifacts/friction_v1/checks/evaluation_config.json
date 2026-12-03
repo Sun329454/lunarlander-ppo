@@ -1,0 +1,53 @@
+{
+  "environment_version": "friction-v1",
+  "contact_parameters": {
+    "terrain_friction": 2.0,
+    "leg_friction": 2.0,
+    "leg_restitution": 0.0,
+    "contact_mode": "finite Coulomb friction; no position lock"
+  },
+  "episodes_per_policy_scenario": 2,
+  "seed_start": 96100,
+  "scenarios": {
+    "nominal": {},
+    "wind": {
+      "enable_wind": true,
+      "wind_power": 15.0,
+      "turbulence_power": 1.5
+    },
+    "combined_20_2": {
+      "enable_wind": true,
+      "wind_power": 20.0,
+      "turbulence_power": 2.0
+    }
+  },
+  "policies": [
+    {
+      "name": "smoke_seed42",
+      "group": "smoke",
+      "kind": "ppo",
+      "training_seed": 42,
+      "model": "C:\\Users\\sjzhx\\Documents\\Codex\\2026-12-03\\https-my-feishu-cn-wiki-enfjwzfngixqo4kfjmvcenb9n2d\\friction_training_smoke_v1\\best_model.zip",
+      "model_sha256": "d8f767e55dde3a393b366917e7443b93f376a33517a1403657bfe9ebe917bb26"
+    }
+  ],
+  "protocol_sha256": "11d2f03de89337758be68dd1f3f10054a47261f7e320b7f922c74380b9aa5447",
+  "git_commit": "2d6431248c65e6b3a0f1d889ab2e822870d81811",
+  "python": "3.13.2",
+  "deterministic_actions": true,
+  "provenance_file": "provenance.json",
+  "git_dirty": true,
+  "versions": {
+    "torch": "2.15.0",
+    "stable-baselines3": "2.9.2",
+    "gymnasium": "1.4.0",
+    "numpy": "2.2.5",
+    "Box2D": "2.3.10",
+    "pandas": "2.3.1",
+    "matplotlib": "3.10.1"
+  },
+  "source_sha256": {
+    "evaluate.py": "030ef7db4dcb147e1e05e6adabf653bc36cab4160b1ceb183611eaf90c55a899",
+    "common.py": "96ed6d7c174105a2fde8b26c8094f697a83a3df93e2c0afaebee3cd770e57ca4"
+  }
+}

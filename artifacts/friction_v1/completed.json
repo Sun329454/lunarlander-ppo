@@ -1,0 +1,5 @@
+{
+  "episodes": 360,
+  "paired_physics_check": true,
+  "policies_retrained": false
+}

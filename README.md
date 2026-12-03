@@ -1,60 +1,54 @@
 # LunarLander PPO：抗风与目标区着陆
 
-强化学习课程项目 7。使用 PPO 完成离散动作月球着陆，研究风场随机化训练与奖励目标对齐。
+强化学习课程项目 7。当前为本地开发版本 `friction-v1`，尚未上传 GitHub。
 
-## 当前方案（v2.0.0）
+## 当前环境与目标
 
-- 环境 `contact-v1`：修复多接触情况下触地标志被提前清除的问题。
-- 奖励 `goal-v1`：目标区停稳 +100，其他停稳 0，碰撞/越界 -100；其他密集奖励和发动机成本不变。
-- 成功：自然停稳、无碰撞/越界、机身中心在平台内、两腿实际接触地面；不等同于首次触地足够平缓。
-- 推荐风训练配置 `focused-v1`：25% 无风、50% 全范围随机风、25% 中强联合风。每回合采样强度，保留环境的风力变化公式。
+- 新训练、无协议评估和视频入口默认使用 `friction-v1`：在接触修复的基础上，提高地面与起落架的摩擦。
+- 地表与起落架的摩擦系数均为 **2.0**；旧地表为 0.1、旧起落架为 0.2。新参数在每次重置的第一次物理步之前生效。
+- 使用有限摩擦，保留腿部关节、发动机、碰撞失败和腾空运动。脚底不滑时，机身仍可能转动或倾倒；不会把腿焊在地面上。
+- 奖励仍为 `goal-v1`：目标区停稳 +100，其他停稳 0，碰撞/越界 −100，密集奖励与控制成本保持原样。
+- 成功仍指最终自然停稳、无碰撞/越界、中心在平台内且双腿实际接地，不等同于首次触地精准。
+- 风训练可使用 `focused-v1`：25% 无风、50% 全范围随机风、25% 中强联合风。接地期间仍停止施加风与湍流，再次腾空后恢复。
 
-全范围风力 W∈[0,20]、湍流 T∈[0,2]；中强范围 W∈[10,20]、T∈[1,2]。仅在双腿均离地时施加风与湍流，接地期间停止，再次腾空后恢复。
+## 物理改动检查
 
-## 本轮结果
+用同一批 3 个旧模型、相同地形和风种子配对检查，三个场景共 360 回合。以下是每回合接触滑移估计的均值，模型未针对高摩擦重新训练。
 
-两组从相同的 `goal-v1` 检查点继续训练，每个种子均新增 1,048,576 步；仅风场采样比例不同，奖励、学习率及选模型规则相同。各 3 个训练种子、每组每场景 300 个测试回合；含规则策略及 11 个场景，共 7,700 回合。
-
-| 目标区着陆率 | 均匀随机风继续训练 | 中强风加权继续训练 |
+| 场景 | 旧摩擦 | 高摩擦 |
 |---|---:|---:|
-| 标准环境 | 100.0% | 99.7% |
-| 组合风 15/1.5（主指标） | 62.0% | 67.0% |
-| 纯强风 20 | 49.7% | 53.3% |
-| 强组合风 20/2 | 24.3% | 32.7% |
+| 标准环境 | 0.091 m | 0.009 m |
+| 主风场 15/1.5 | 0.793 m | 0.073 m |
+| 强组合风 20/2 | 0.918 m | 0.093 m |
 
-主指标 **+5.0 个百分点**，2/3 训练种子改善，达到预设工程标准；95% 配对 bootstrap 区间为 **[-6.0, +16.0]**，尚不能宣称稳定优于均匀随机风。纯湍流 2 的成功率为 79.0%→75.3%，仍有取舍。强风区域（W≥15、T≥1.5）实际占训练步数的比例为 4.1%→7.8%。
-
-本轮对比包含两组相同的追加训练，不把相对旧实验 57% 的变化全部归因于风采样。`goal-v1` 仍是任务对齐奖励基线，整体累计回报与成功率的等价性尚未证明。
+滑移估计由实际接触点切向速度逐步积分得到；机身横移另行统计。强组合风中的再次离地次数有所增加；新环境的正式模型仍需重新训练，不能沿用旧环境的成功率结论。
 
 ## 运行
 
-Python 3.11–3.13，依赖版本见 `requirements.txt`。在项目根目录执行：
+Python 3.11–3.13，依赖见 `requirements.txt`；在项目根目录执行：
 
 ```bash
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 
-# 单次中强风继续训练；名称必须未使用
-python -m lunarlander.train --name wind_focus_seed42 --seed 42 --domain randomized --wind-distribution focused-v1 --reward-version goal-v1 --init-model artifacts/reward_study_v1/runs/goal_seed42/best_model.zip
+# 在高摩擦环境中继续训练；名称必须未使用
+python -m lunarlander.train --name friction_seed42 --seed 42 --domain randomized --wind-distribution focused-v1 --environment-version friction-v1 --reward-version goal-v1 --init-model artifacts/wind_focus_v1/runs/focused_seed42/best_model.zip
 
-# 复现完整配对实验，包括固定验证集、训练预算和独立测试
-python -m lunarlander.study_wind_focus train --output artifacts/wind_focus_reproduction --workers 3
-python -m lunarlander.study_wind_focus evaluate --study artifacts/wind_focus_reproduction --workers 6
-python -m lunarlander.study_wind_focus analyze --study artifacts/wind_focus_reproduction
-python -m scripts.make_wind_focus_demos --study artifacts/wind_focus_reproduction
+# 训练完成后，在同一个高摩擦环境评估
+python -m lunarlander.evaluate --policies friction_seed42 --environment-version friction-v1 --output artifacts/friction_test --episodes 100 --seed-start 83000
+
+# 复现物理检查及视频；使用新目录
+python -m scripts.check_friction --output artifacts/friction_recheck
+python -m scripts.make_friction_demos --study artifacts/friction_recheck
 ```
 
-模型按验证集的物理目标区成功率选择，最终测试前锁定；每次运行使用新目录。`--smoke` 仅检查流程。为兼容历史复现，未指定 `--wind-distribution` 时仍使用 `uniform`；推荐配置需显式传入 `focused-v1`。
+旧环境仍可显式指定 `contact-v1` 或 `legacy-v3`。历史实验协议固定原环境；历史实验脚本与底层兼容接口不自动改写为新环境。短程训练检查仅验证流程，不代表正式训练成绩。
 
 ## 结果与视频
 
-- 本轮：[实验协议](artifacts/wind_focus_v1/protocol.json) · [完整分析](artifacts/wind_focus_v1/analysis/report.md) · [结果图](artifacts/wind_focus_v1/analysis/wind_comparison.png) · [逐回合数据](artifacts/wind_focus_v1/evaluation/episodes.csv)。
-- 对照视频：[标准环境](artifacts/wind_focus_v1/demos/nominal/comparison.mp4) · [主风场](artifacts/wind_focus_v1/demos/wind/comparison.mp4) · [强组合风](artifacts/wind_focus_v1/demos/combined_20_2/comparison.mp4)；下载后可用 [视频入口](artifacts/wind_focus_v1/demos/index.html) 播放。固定训练种子 42、演示种子 81000，未按成败筛选。
-- 奖励优化：[结果与基线说明](artifacts/reward_study_v1/analysis_v2/report.md)；接触修复：[验证记录](artifacts/contact_fix_v1/report.md)。
-- v1/v2 等历史改动、旧实验和参考资料均保留在 [CHANGELOG](CHANGELOG.md)。
+- 高摩擦：[完整检查](artifacts/friction_v1/report.md) · [逐回合数据](artifacts/friction_v1/episodes.csv) · [协议](artifacts/friction_v1/protocol.json)。
+- 新视频：[标准环境](artifacts/friction_v1/demos/nominal/comparison.mp4) · [主风场](artifacts/friction_v1/demos/wind/comparison.mp4) · [强组合风](artifacts/friction_v1/demos/combined_20_2/comparison.mp4) · [视频入口](artifacts/friction_v1/demos/index.html)。左右为同一旧模型在原摩擦/高摩擦下的过程，固定种子 81000，未按成败筛选；视频分数为原始环境回报，训练仍使用 `goal-v1`。
+- 先前的低摩擦实验：[奖励优化](artifacts/reward_study_v1/analysis_v2/report.md) · [风优化](artifacts/wind_focus_v1/analysis/report.md)。
+- 版本记录和参考资料见 [CHANGELOG](CHANGELOG.md)。
 
-## 文件
-
-`lunarlander/` 算法、环境和分析；`scripts/` 复现与演示；`tests/` 自动检查；`artifacts/` 版本化权重、结果和视频。课程报告与 PPT 不放在仓库中。
-
-历史权重和本轮实验结果保持原样；历史材料已按当前研究范围整理，保留副本以当前校验清单为准，原执行源码指纹另列于来源记录。旧环境结果不与修复后环境直接相减。
+`lunarlander/` 算法、环境和分析；`scripts/` 复现与演示；`tests/` 自动检查；`artifacts/` 权重、结果和视频。课程报告与 PPT 不放在仓库中。

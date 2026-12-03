@@ -1,0 +1,100 @@
+{
+  "seed": 42,
+  "requested_steps": 16384,
+  "n_envs": 16,
+  "n_steps": 1024,
+  "batch_size": 64,
+  "n_epochs": 4,
+  "gamma": 0.999,
+  "gae_lambda": 0.98,
+  "learning_rate": 0.0003,
+  "clip_range": 0.2,
+  "ent_coef": 0.01,
+  "vf_coef": 0.5,
+  "max_grad_norm": 0.5,
+  "policy": "MlpPolicy",
+  "net_arch": {
+    "pi": [
+      64,
+      64
+    ],
+    "vf": [
+      64,
+      64
+    ]
+  },
+  "activation": "Tanh",
+  "env": "LunarLanderFriction-v1",
+  "contact_parameters": {
+    "terrain_friction": 2.0,
+    "leg_friction": 2.0,
+    "leg_restitution": 0.0,
+    "contact_mode": "finite Coulomb friction; no position lock"
+  },
+  "environment_version": "friction-v1",
+  "device": "cpu",
+  "domain": "randomized",
+  "reward_version": "goal-v1",
+  "terminal_reward": {
+    "target_landing": 100.0,
+    "other_stable_landing": 0.0,
+    "failure": -100.0
+  },
+  "evaluation_reward": "original reward in the same environment; unshaped",
+  "randomization": {
+    "nominal_probability": 0.25,
+    "full_range_probability": 0.5,
+    "medium_strong_probability": 0.25,
+    "wind_low": 0.0,
+    "wind_high": 20.0,
+    "turbulence_low": 0.0,
+    "turbulence_high": 2.0,
+    "focused_wind_low": 10.0,
+    "focused_wind_high": 20.0,
+    "focused_turbulence_low": 1.0,
+    "focused_turbulence_high": 2.0
+  },
+  "wind_distribution": "focused-v1",
+  "initialization": {
+    "path": "artifacts/wind_focus_v1/runs/focused_seed42/best_model.zip",
+    "sha256": "94f0acb2ffe094fe035d73e69772b705636c2a35e294655ad5905583bf1077cd",
+    "retains_optimizer": true
+  },
+  "validation_seeds": [
+    96000,
+    96001
+  ],
+  "validation_scenarios": [
+    "nominal",
+    "wind",
+    "wind_only_20"
+  ],
+  "selection": "physical-pad",
+  "selection_rule": "nominal>=0.90: (1,wind_mean,nominal,original_return); otherwise (0,nominal,wind_mean,original_return); first wins ties",
+  "validation_phase": "post_update",
+  "validation_every": 65536,
+  "normalize_observations": false,
+  "normalize_rewards": false,
+  "platform": "Windows-11-10.0.26320-SP0",
+  "python": "3.13.2",
+  "versions": {
+    "torch": "2.15.0",
+    "stable-baselines3": "2.9.2",
+    "gymnasium": "1.4.0",
+    "numpy": "2.2.5",
+    "Box2D": "2.3.10"
+  },
+  "git_commit": "2d6431248c65e6b3a0f1d889ab2e822870d81811",
+  "git_dirty": false,
+  "source_provenance": "provenance.json",
+  "source_sha256": {
+    "train.py": "1332e4037295dabe6e29aafb3c666273c1c0eeb02b639966b6575553bfcf5b4a",
+    "randomization.py": "a157fba1036a2717b2a1fdc764d72f232ee604bba37798823244b0afe03cd7c2",
+    "common.py": "96ed6d7c174105a2fde8b26c8094f697a83a3df93e2c0afaebee3cd770e57ca4",
+    "contact_env.py": "d22ccd61d5fff6770294e526374680ff94c31f6809cc940837fac19bf95e9d41",
+    "rewards.py": "68f6668d94527ccb92b43dee083a61f7486039f3ba506cb5775c1fd2d01db0c8",
+    "landing.py": "40b336bf607d634ca710ac9745de493b2a3b9ae3be78b7a45f051496d1626108",
+    "wind_focus.py": "e8c4cd8d45e335223d953ffa8f7f58fc67dddd0817d89242f6cc6d2b2ce25719"
+  },
+  "initial_model_timesteps": 458752
+}

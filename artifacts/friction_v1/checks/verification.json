@@ -1,0 +1,19 @@
+{
+  "unit_tests": 57,
+  "diagnostic_episodes": 360,
+  "short_training_steps": 16384,
+  "short_evaluation_episodes": 6,
+  "foot_slip_reduction_fraction": {
+    "combined_20_2": 0.8981982646712934,
+    "nominal": 0.897877061603432,
+    "wind": 0.9085479590675415
+  },
+  "comparison_videos": 3,
+  "video_frame_counts_and_replays_checked": true,
+  "video_layout_visually_checked": true,
+  "local_links_checked": 22,
+  "old_models_unchanged": true,
+  "old_artifacts_unchanged": true,
+  "formal_high_friction_training_completed": false,
+  "github_uploaded": false
+}
