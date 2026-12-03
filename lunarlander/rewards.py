@@ -1,6 +1,7 @@
 """Versioned terminal reward alignment, with original-return accounting."""
 import gymnasium as gym
 from .landing import landing_state
+from .contact_env import ALIGNED_ENVIRONMENTS,DEFAULT_ENVIRONMENT
 
 REWARD_VERSIONS = ('original', 'goal-v1')
 GOAL_REWARD = dict(target_landing=100.0, other_stable_landing=0.0, failure=-100.0)
@@ -15,8 +16,8 @@ class LandingReward(gym.Wrapper):
     def __init__(self, env, reward_version='goal-v1'):
         if reward_version not in REWARD_VERSIONS:
             raise ValueError(f'Unknown reward version: {reward_version}')
-        if reward_version == 'goal-v1' and getattr(env.unwrapped, 'environment_version', None) != 'contact-v1':
-            raise ValueError('goal-v1 requires the corrected contact-v1 environment')
+        if reward_version == 'goal-v1' and getattr(env.unwrapped, 'environment_version', None) not in ALIGNED_ENVIRONMENTS:
+            raise ValueError('goal-v1 requires a corrected-contact environment')
         super().__init__(env)
         self.reward_version = reward_version
         self.original_return = self.training_return = 0.0
@@ -47,7 +48,7 @@ class LandingReward(gym.Wrapper):
         return observation, reward, terminated, truncated, info
 
 
-def make_training_env(domain='nominal', environment_version='contact-v1', reward_version='goal-v1',
+def make_training_env(domain='nominal', environment_version=DEFAULT_ENVIRONMENT, reward_version='goal-v1',
                       wind_distribution='uniform'):
     from .common import make_env
     from .wind_focus import make_wind_training_env, distribution_config
@@ -57,7 +58,7 @@ def make_training_env(domain='nominal', environment_version='contact-v1', reward
     if domain != 'randomized' and wind_distribution != 'uniform':
         raise ValueError('Wind distribution requires domain=randomized')
     # Validate before allocating a Box2D world.
-    if reward_version not in REWARD_VERSIONS or (reward_version == 'goal-v1' and environment_version != 'contact-v1'):
+    if reward_version not in REWARD_VERSIONS or (reward_version == 'goal-v1' and environment_version not in ALIGNED_ENVIRONMENTS):
         raise ValueError('Invalid reward/environment combination')
     env = (make_wind_training_env(environment_version,wind_distribution) if domain == 'randomized'
            else make_env(environment_version=environment_version))

@@ -3,7 +3,20 @@ import gymnasium as gym
 from gymnasium.envs.box2d.lunar_lander import LunarLander,ContactDetector
 
 CONTACT_ENV_ID='LunarLanderContact-v1'
-ENVIRONMENT_VERSIONS=('legacy-v3','contact-v1')
+FRICTION_ENV_ID='LunarLanderFriction-v1'
+DEFAULT_ENVIRONMENT='friction-v1'
+ENVIRONMENT_VERSIONS=('legacy-v3','contact-v1','friction-v1')
+ALIGNED_ENVIRONMENTS=('contact-v1','friction-v1')
+ENVIRONMENT_IDS={'legacy-v3':'LunarLander-v3','contact-v1':CONTACT_ENV_ID,'friction-v1':FRICTION_ENV_ID}
+LANDING_FRICTION=2.0
+
+
+def contact_parameters(version):
+    if version not in ENVIRONMENT_VERSIONS:
+        raise ValueError(f'Unknown environment version: {version}')
+    return dict(terrain_friction=LANDING_FRICTION if version=='friction-v1' else .1,
+                leg_friction=LANDING_FRICTION if version=='friction-v1' else .2,
+                leg_restitution=0.,contact_mode='finite Coulomb friction; no position lock')
 
 
 class CountedContactDetector(ContactDetector):
@@ -60,4 +73,27 @@ class ContactLunarLander(LunarLander):
 
 if CONTACT_ENV_ID not in gym.registry:
     gym.register(id=CONTACT_ENV_ID,entry_point='lunarlander.contact_env:ContactLunarLander',
+                 max_episode_steps=1000,reward_threshold=200)
+
+
+class FrictionLunarLander(ContactLunarLander):
+    """Increase foot/ground friction before the first physics step of each reset.
+
+    Engines, leg joints, terrain, collision failure and wind gating are unchanged.
+    Finite friction permits impacts, pivoting and liftoff; it never welds a leg.
+    """
+    environment_version='friction-v1'
+
+    def step(self, action):
+        if getattr(self,'_friction_world',None) is not self.world:
+            for body in (self.moon,*self.legs):
+                for fixture in body.fixtures:
+                    fixture.friction=LANDING_FRICTION
+            self._friction_world=self.world
+        observation,reward,terminated,truncated,info=super().step(action)
+        return observation,reward,terminated,truncated,{**info,'contact_parameters':contact_parameters(self.environment_version)}
+
+
+if FRICTION_ENV_ID not in gym.registry:
+    gym.register(id=FRICTION_ENV_ID,entry_point='lunarlander.contact_env:FrictionLunarLander',
                  max_episode_steps=1000,reward_threshold=200)

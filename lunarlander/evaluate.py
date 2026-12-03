@@ -15,6 +15,7 @@ from .paths import ROOT, RUNS_DIR
 from .provenance import record_provenance
 from .contact_env import ENVIRONMENT_VERSIONS
 from .common import resolve_environment_version
+from .contact_env import contact_parameters
 from .measurement import measured_episode
 
 
@@ -153,7 +154,7 @@ def main():
     a.output.mkdir(parents=True,exist_ok=False)
     provenance=record_provenance(a.output)
     start=time.time()
-    config=dict(environment_version=environment_version,
+    config=dict(environment_version=environment_version,contact_parameters=contact_parameters(environment_version),
         episodes_per_policy_scenario=episodes,seed_start=seed_start,scenarios={s:SCENARIOS[s] for s in scenarios},
         policies=[{k:v for k,v in spec.items() if k!='resolved_model'} for spec in policies],
         protocol_sha256=hashlib.sha256(a.protocol.read_bytes()).hexdigest() if a.protocol else None,

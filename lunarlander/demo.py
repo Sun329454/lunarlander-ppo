@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw, ImageFont
 from stable_baselines3 import PPO
 from .common import SCENARIOS, episode, make_env, save_csv
 from .paths import RUNS_DIR, DEMOS_DIR
-from .contact_env import ENVIRONMENT_VERSIONS
+from .contact_env import ENVIRONMENT_VERSIONS,DEFAULT_ENVIRONMENT
 
 
 def font(size, chinese=False):
@@ -40,7 +40,7 @@ def frame_with_telemetry(env,row,label,scenario,seed,outcome=None,interactive=Fa
     return canvas
 
 
-def replay(policy,seed,scenario,folder,stem,label,record=True,speed=1.0,environment_version='contact-v1'):
+def replay(policy,seed,scenario,folder,stem,label,record=True,speed=1.0,environment_version=DEFAULT_ENVIRONMENT):
     """Record an unmodified episode. Never overwrite an existing replay."""
     folder=Path(folder)
     if record:
@@ -125,7 +125,7 @@ def main():
     p.add_argument('--output',type=Path,default=DEMOS_DIR)
     p.add_argument('--name',help='Output filename stem')
     p.add_argument('--speed',type=float,default=1,help='Live playback speed; 0.5 = half speed')
-    p.add_argument('--environment-version',choices=ENVIRONMENT_VERSIONS,default='contact-v1')
+    p.add_argument('--environment-version',choices=ENVIRONMENT_VERSIONS,default=DEFAULT_ENVIRONMENT)
     a=p.parse_args()
     if a.speed<=0: p.error('speed must be positive')
     torch.set_num_threads(1)

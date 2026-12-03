@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw
 from stable_baselines3 import PPO
 from .common import SCENARIOS
 from .demo import replay, font
-from .contact_env import ENVIRONMENT_VERSIONS
+from .contact_env import ENVIRONMENT_VERSIONS,DEFAULT_ENVIRONMENT
 
 
 def compose(left,right,output,title):
@@ -52,7 +52,7 @@ def main():
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--title',default='相同初始条件下的策略对比')
     parser.add_argument('--selection-note',default='Fixed demonstration seed; illustrative, not aggregate evidence.')
-    parser.add_argument('--environment-version',choices=ENVIRONMENT_VERSIONS,default='contact-v1')
+    parser.add_argument('--environment-version',choices=ENVIRONMENT_VERSIONS,default=DEFAULT_ENVIRONMENT)
     args=parser.parse_args()
     if args.output.exists(): raise FileExistsError(args.output)
     # Resolve both models before making output artifacts.

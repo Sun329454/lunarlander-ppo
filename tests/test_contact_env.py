@@ -29,7 +29,7 @@ class ContactEnvironmentChecks(unittest.TestCase):
             summarize(rows)
 
     def test_new_entry_points_and_legacy_protocols_resolve_explicitly(self):
-        self.assertEqual(common.resolve_environment_version(), 'contact-v1')
+        self.assertEqual(common.resolve_environment_version(), 'friction-v1')
         self.assertEqual(common.resolve_environment_version(protocol={}), 'legacy-v3')
         self.assertEqual(common.resolve_environment_version(protocol={'environment_version':'contact-v1'}),'contact-v1')
         with self.assertRaises(ValueError):

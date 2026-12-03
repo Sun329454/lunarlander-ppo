@@ -4,7 +4,7 @@ import csv
 import numpy as np
 import gymnasium as gym
 from gymnasium.envs.box2d.lunar_lander import heuristic
-from .contact_env import CONTACT_ENV_ID,ENVIRONMENT_VERSIONS
+from .contact_env import ENVIRONMENT_IDS,ENVIRONMENT_VERSIONS,DEFAULT_ENVIRONMENT
 
 ENV_ID = 'LunarLander-v3'
 
@@ -15,7 +15,7 @@ def resolve_environment_version(protocol=None,requested=None):
         raise ValueError(f'Unknown environment version in protocol: {recorded}')
     if protocol is not None and 'environment_version' in protocol and requested and requested!=recorded:
         raise ValueError('Requested environment version conflicts with the saved protocol')
-    version=requested or recorded or 'contact-v1'
+    version=requested or recorded or DEFAULT_ENVIRONMENT
     if version not in ENVIRONMENT_VERSIONS:
         raise ValueError(f'Unknown environment version: {version}')
     return version
@@ -35,7 +35,7 @@ def make_env(scenario='nominal', render_mode=None, *, environment_version='legac
     if environment_version not in ENVIRONMENT_VERSIONS:
         raise ValueError(f'Unknown environment version: {environment_version}')
     kwargs = SCENARIOS[scenario].copy()
-    identifier=CONTACT_ENV_ID if environment_version=='contact-v1' else ENV_ID
+    identifier=ENVIRONMENT_IDS[environment_version]
     return gym.make(identifier, continuous=False, render_mode=render_mode, **kwargs)
 
 def decide(policy, env, obs, rng):

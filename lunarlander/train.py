@@ -14,7 +14,7 @@ from stable_baselines3.common.callbacks import BaseCallback
 from stable_baselines3.common.env_util import make_vec_env
 from stable_baselines3.common.logger import configure
 from .common import ENV_ID, episode, save_csv,make_env
-from .contact_env import CONTACT_ENV_ID,ENVIRONMENT_VERSIONS
+from .contact_env import ENVIRONMENT_IDS,ENVIRONMENT_VERSIONS,ALIGNED_ENVIRONMENTS,DEFAULT_ENVIRONMENT,contact_parameters
 from .paths import RUNS_DIR
 from .provenance import record_provenance
 from .measurement import measured_episode
@@ -86,7 +86,7 @@ def main():
     p.add_argument('--name', default=None)
     p.add_argument('--domain', choices=['nominal','randomized'], default='nominal')
     p.add_argument('--wind-distribution',choices=WIND_DISTRIBUTIONS,default='uniform')
-    p.add_argument('--environment-version',choices=ENVIRONMENT_VERSIONS,default='contact-v1')
+    p.add_argument('--environment-version',choices=ENVIRONMENT_VERSIONS,default=DEFAULT_ENVIRONMENT)
     p.add_argument('--reward-version',choices=REWARD_VERSIONS,default='goal-v1',
                    help='goal-v1 is the task-aligned baseline; original is a historical control')
     p.add_argument('--selection',choices=['physical-pad','return'],default='physical-pad')
@@ -106,8 +106,8 @@ def main():
         p.error('Unknown validation scenario')
     if len(set(a.validation_scenarios)) != len(a.validation_scenarios):
         p.error('Validation scenarios must be unique')
-    if a.reward_version=='goal-v1' and a.environment_version!='contact-v1':
-        p.error('goal-v1 requires contact-v1; use --reward-version original for legacy runs')
+    if a.reward_version=='goal-v1' and a.environment_version not in ALIGNED_ENVIRONMENTS:
+        p.error('goal-v1 requires a corrected-contact environment; use --reward-version original for legacy runs')
     if a.domain!='randomized' and a.wind_distribution!='uniform':
         p.error('--wind-distribution requires --domain randomized')
     if a.selection=='physical-pad' and ('nominal' not in a.validation_scenarios or len(a.validation_scenarios)<2):
@@ -121,7 +121,7 @@ def main():
         batch_size=64, n_epochs=4, gamma=.999, gae_lambda=.98, learning_rate=.0003,
         clip_range=.2, ent_coef=a.entropy, vf_coef=.5, max_grad_norm=.5,
         policy='MlpPolicy', net_arch=dict(pi=[64,64], vf=[64,64]), activation='Tanh',
-        env=CONTACT_ENV_ID if a.environment_version=='contact-v1' else ENV_ID,
+        env=ENVIRONMENT_IDS[a.environment_version],contact_parameters=contact_parameters(a.environment_version),
         environment_version=a.environment_version,device='cpu', domain=a.domain,
         reward_version=a.reward_version, terminal_reward=GOAL_REWARD if a.reward_version=='goal-v1' else None,
         evaluation_reward='original reward in the same environment; unshaped',
