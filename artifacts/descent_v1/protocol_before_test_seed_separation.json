@@ -1,0 +1,93 @@
+{
+  "purpose": "pilot of learned stabilization/descent guidance; no inference action override",
+  "environment_version": "friction-v1",
+  "wind_distribution": "focused-v1",
+  "smoke": false,
+  "training_seeds": [
+    42,
+    43,
+    44
+  ],
+  "additional_steps_per_run": 524288,
+  "initialization": {
+    "42": {
+      "path": "artifacts/wind_focus_v1/runs/focused_seed42/best_model.zip",
+      "sha256": "94f0acb2ffe094fe035d73e69772b705636c2a35e294655ad5905583bf1077cd"
+    },
+    "43": {
+      "path": "artifacts/wind_focus_v1/runs/focused_seed43/best_model.zip",
+      "sha256": "14ca3600ad874855464db72629111dedea8a2517807e0ee1efbdc1fbece961c4"
+    },
+    "44": {
+      "path": "artifacts/wind_focus_v1/runs/focused_seed44/best_model.zip",
+      "sha256": "eb75d1c4bd77019f62cb3f7a80eecf4cecf0db38d939fcf163d5e63db505e10d"
+    }
+  },
+  "groups": {
+    "baseline": "goal-v1",
+    "guided": "descent-v1"
+  },
+  "guidance": {
+    "x_tolerance": 0.12,
+    "vx_tolerance": 0.12,
+    "omega_tolerance": 0.15,
+    "stabilization_height": 0.18,
+    "offset_height_gain": 0.55,
+    "drift_height_gain": 0.35,
+    "maximum_target_height": 0.55,
+    "vertical_gain": 0.9,
+    "maximum_descent_speed": 0.35,
+    "maximum_climb_speed": 0.12,
+    "velocity_cost": 0.4,
+    "velocity_scale": 0.35,
+    "clearance_cost": 0.15,
+    "clearance_scale": 0.2,
+    "squared_error_cap": 4.0,
+    "angle_relief": 60.0,
+    "angle_relief_cap": 0.4,
+    "angle_relief_height": 0.3
+  },
+  "validation": {
+    "seed_start": 98000,
+    "episodes": 25,
+    "every": 131072,
+    "scenarios": [
+      "nominal",
+      "wind",
+      "combined_20_2"
+    ]
+  },
+  "test": {
+    "seed_start": 99000,
+    "episodes": 100,
+    "scenarios": [
+      "nominal",
+      "wind",
+      "wind_only_20",
+      "combined_20_2"
+    ]
+  },
+  "demos": {
+    "training_seed": 42,
+    "episode_seed": 81000,
+    "scenarios": [
+      "nominal",
+      "wind",
+      "combined_20_2"
+    ]
+  },
+  "selection": "physical-pad; same pre-existing nominal>=90% rule for both groups",
+  "acceptance": {
+    "primary": "wind physical_pad_success",
+    "minimum_gain_pp": 5.0,
+    "maximum_nominal_loss_pp": 3.0,
+    "minimum_improved_training_seeds": 2,
+    "maximum_wind_timeout_increase_pp": 3.0
+  },
+  "metric_notes": {
+    "first_contact_speeds": "absolute pre-impact normalized velocity, only episodes with foot contact",
+    "first_contact_points_in_pad": "actual first foot/ground manifold points; no contact counts as failure",
+    "hover_seconds": "pre-first-contact time with .08<=y<=.6, abs(x)<=.2, abs(vx)<=.12, abs(vy)<=.05",
+    "reference": "continuous instantaneous reference, not an internal learned policy phase"
+  }
+}

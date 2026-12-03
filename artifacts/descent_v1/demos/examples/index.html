@@ -1,0 +1,4 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>改善与退步案例</title>
+<body style="font-family:Arial,SimHei,sans-serif;max-width:1220px;margin:24px auto;color:black">
+<h1>改善与退步案例</h1><p>这两例在测试后按结果挑选：固定训练种子 42，在主风场分别取改善和退步类别中编号最小的场景种子。用于解释行为差异，不能代替整体成功率。</p>
+<p>两侧环境和场景种子相同；左右均独立使用 PPO，无动作接管。完整统计包括每组每场景 300 回合。</p><h2>改善例：基线未成功，引导成功（种子 100000）</h2><video controls style="width:100%" src="improved/comparison.mp4"></video><h2>退步例：基线成功，引导未成功（种子 100019）</h2><video controls style="width:100%" src="regressed/comparison.mp4"></video></body></html>

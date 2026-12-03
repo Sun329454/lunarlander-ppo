@@ -1,0 +1,23 @@
+{
+  "git_commit": "dd52b90848f9f1bc91ee55add40271cd5178129b",
+  "git_dirty": true,
+  "git_status": "M lunarlander/compare.py\n M lunarlander/demo.py\n M lunarlander/friction_diagnostics.py\n M lunarlander/rewards.py\n M lunarlander/train.py\n M tests/test_friction_env.py\n M tests/test_rewards.py\n?? artifacts/descent_v1/\n?? lunarlander/descent.py\n?? lunarlander/study_descent.py\n?? scripts/make_descent_demos.py\n?? scripts/report_descent.py\n?? tests/test_descent.py",
+  "recorded_at_utc": "2026-12-03T06:12:40.980856+00:00",
+  "python": "3.13.2",
+  "platform": "Windows-11-10.0.26320-SP0",
+  "versions": {
+    "torch": "2.15.0",
+    "stable-baselines3": "2.9.2",
+    "gymnasium": "1.4.0",
+    "numpy": "2.2.5",
+    "Box2D": "2.3.10",
+    "pandas": "2.3.1",
+    "matplotlib": "3.10.1"
+  },
+  "source_sha256": {
+    "scripts/make_descent_demos.py": "9d1b42252e004c0287fbd972ee73c0188eeff8dc8a8990b99ce55af8844b8974",
+    "lunarlander/demo.py": "0cf551332d20690ea239577701c04c3d8f0c4e5c65096bb920704e2a8f4efe9f",
+    "lunarlander/compare.py": "d59e4d973645bb498b7c954556ad2b3a49c67316a33c45f3672e1be19e75e447",
+    "lunarlander/descent.py": "326712788f9db878eab6972555976581add77d4e4d74a84f7753fc81fdb4e1a2"
+  }
+}

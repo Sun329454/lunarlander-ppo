@@ -1,0 +1,322 @@
+[
+  {
+    "categories": {
+      "nominal": {
+        "episodes_started": 20,
+        "steps": 5491
+      },
+      "full_range": {
+        "episodes_started": 57,
+        "steps": 18279
+      },
+      "medium_strong": {
+        "episodes_started": 27,
+        "steps": 8998
+      }
+    },
+    "hard_corner": {
+      "episodes_started": 5,
+      "steps": 1811
+    }
+  },
+  {
+    "categories": {
+      "nominal": {
+        "episodes_started": 15,
+        "steps": 4112
+      },
+      "full_range": {
+        "episodes_started": 53,
+        "steps": 18880
+      },
+      "medium_strong": {
+        "episodes_started": 24,
+        "steps": 9776
+      }
+    },
+    "hard_corner": {
+      "episodes_started": 5,
+      "steps": 1934
+    }
+  },
+  {
+    "categories": {
+      "nominal": {
+        "episodes_started": 21,
+        "steps": 5872
+      },
+      "full_range": {
+        "episodes_started": 57,
+        "steps": 20050
+      },
+      "medium_strong": {
+        "episodes_started": 18,
+        "steps": 6846
+      }
+    },
+    "hard_corner": {
+      "episodes_started": 4,
+      "steps": 802
+    }
+  },
+  {
+    "categories": {
+      "nominal": {
+        "episodes_started": 16,
+        "steps": 4598
+      },
+      "full_range": {
+        "episodes_started": 45,
+        "steps": 15239
+      },
+      "medium_strong": {
+        "episodes_started": 24,
+        "steps": 12931
+      }
+    },
+    "hard_corner": {
+      "episodes_started": 12,
+      "steps": 6280
+    }
+  },
+  {
+    "categories": {
+      "nominal": {
+        "episodes_started": 23,
+        "steps": 6635
+      },
+      "full_range": {
+        "episodes_started": 45,
+        "steps": 16467
+      },
+      "medium_strong": {
+        "episodes_started": 22,
+        "steps": 9666
+      }
+    },
+    "hard_corner": {
+      "episodes_started": 10,
+      "steps": 4036
+    }
+  },
+  {
+    "categories": {
+      "nominal": {
+        "episodes_started": 24,
+        "steps": 6878
+      },
+      "full_range": {
+        "episodes_started": 46,
+        "steps": 17622
+      },
+      "medium_strong": {
+        "episodes_started": 25,
+        "steps": 8268
+      }
+    },
+    "hard_corner": {
+      "episodes_started": 9,
+      "steps": 2336
+    }
+  },
+  {
+    "categories": {
+      "nominal": {
+        "episodes_started": 20,
+        "steps": 6134
+      },
+      "full_range": {
+        "episodes_started": 47,
+        "steps": 16567
+      },
+      "medium_strong": {
+        "episodes_started": 24,
+        "steps": 10067
+      }
+    },
+    "hard_corner": {
+      "episodes_started": 7,
+      "steps": 3242
+    }
+  },
+  {
+    "categories": {
+      "nominal": {
+        "episodes_started": 23,
+        "steps": 7040
+      },
+      "full_range": {
+        "episodes_started": 47,
+        "steps": 15778
+      },
+      "medium_strong": {
+        "episodes_started": 27,
+        "steps": 9950
+      }
+    },
+    "hard_corner": {
+      "episodes_started": 9,
+      "steps": 3066
+    }
+  },
+  {
+    "categories": {
+      "nominal": {
+        "episodes_started": 25,
+        "steps": 7170
+      },
+      "full_range": {
+        "episodes_started": 45,
+        "steps": 17112
+      },
+      "medium_strong": {
+        "episodes_started": 20,
+        "steps": 8486
+      }
+    },
+    "hard_corner": {
+      "episodes_started": 7,
+      "steps": 3993
+    }
+  },
+  {
+    "categories": {
+      "nominal": {
+        "episodes_started": 30,
+        "steps": 8183
+      },
+      "full_range": {
+        "episodes_started": 53,
+        "steps": 16621
+      },
+      "medium_strong": {
+        "episodes_started": 18,
+        "steps": 7964
+      }
+    },
+    "hard_corner": {
+      "episodes_started": 4,
+      "steps": 1576
+    }
+  },
+  {
+    "categories": {
+      "nominal": {
+        "episodes_started": 29,
+        "steps": 7875
+      },
+      "full_range": {
+        "episodes_started": 45,
+        "steps": 15528
+      },
+      "medium_strong": {
+        "episodes_started": 31,
+        "steps": 9365
+      }
+    },
+    "hard_corner": {
+      "episodes_started": 8,
+      "steps": 2956
+    }
+  },
+  {
+    "categories": {
+      "nominal": {
+        "episodes_started": 20,
+        "steps": 5092
+      },
+      "full_range": {
+        "episodes_started": 54,
+        "steps": 20895
+      },
+      "medium_strong": {
+        "episodes_started": 18,
+        "steps": 6781
+      }
+    },
+    "hard_corner": {
+      "episodes_started": 10,
+      "steps": 4700
+    }
+  },
+  {
+    "categories": {
+      "nominal": {
+        "episodes_started": 25,
+        "steps": 6977
+      },
+      "full_range": {
+        "episodes_started": 41,
+        "steps": 14732
+      },
+      "medium_strong": {
+        "episodes_started": 28,
+        "steps": 11059
+      }
+    },
+    "hard_corner": {
+      "episodes_started": 14,
+      "steps": 6936
+    }
+  },
+  {
+    "categories": {
+      "nominal": {
+        "episodes_started": 34,
+        "steps": 9566
+      },
+      "full_range": {
+        "episodes_started": 52,
+        "steps": 15857
+      },
+      "medium_strong": {
+        "episodes_started": 22,
+        "steps": 7345
+      }
+    },
+    "hard_corner": {
+      "episodes_started": 10,
+      "steps": 3724
+    }
+  },
+  {
+    "categories": {
+      "nominal": {
+        "episodes_started": 30,
+        "steps": 8456
+      },
+      "full_range": {
+        "episodes_started": 41,
+        "steps": 13223
+      },
+      "medium_strong": {
+        "episodes_started": 33,
+        "steps": 11089
+      }
+    },
+    "hard_corner": {
+      "episodes_started": 19,
+      "steps": 6718
+    }
+  },
+  {
+    "categories": {
+      "nominal": {
+        "episodes_started": 33,
+        "steps": 8709
+      },
+      "full_range": {
+        "episodes_started": 42,
+        "steps": 14479
+      },
+      "medium_strong": {
+        "episodes_started": 21,
+        "steps": 9580
+      }
+    },
+    "hard_corner": {
+      "episodes_started": 8,
+      "steps": 2746
+    }
+  }
+]

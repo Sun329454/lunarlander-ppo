@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "unit_tests": 62,
+  "test_episodes": 2400,
+  "paired_training": {
+    "42": true,
+    "43": true,
+    "44": true
+  },
+  "models_frozen": true,
+  "videos": [
+    {
+      "path": "demos/combined_20_2/comparison.mp4",
+      "frames": 176,
+      "fps": 25
+    },
+    {
+      "path": "demos/nominal/comparison.mp4",
+      "frames": 204,
+      "fps": 25
+    },
+    {
+      "path": "demos/wind/comparison.mp4",
+      "frames": 206,
+      "fps": 25
+    },
+    {
+      "path": "demos/examples/improved/comparison.mp4",
+      "frames": 195,
+      "fps": 25
+    },
+    {
+      "path": "demos/examples/regressed/comparison.mp4",
+      "frames": 190,
+      "fps": 25
+    }
+  ],
+  "html_links_valid": true,
+  "default_reward": "goal-v1",
+  "uploaded": false
+}

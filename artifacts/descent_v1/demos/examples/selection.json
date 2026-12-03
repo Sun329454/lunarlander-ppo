@@ -1,0 +1,7 @@
+{
+  "note": "Post-test, outcome-selected illustrations: smallest episode seed for each direction, training seed 42, main wind. Not a random sample or aggregate performance evidence.",
+  "cases": {
+    "improved": 100000,
+    "regressed": 100019
+  }
+}

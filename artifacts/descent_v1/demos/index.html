@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>稳定后下降：对照视频</title>
+<body style="font-family:Arial,SimHei,sans-serif;max-width:1220px;margin:24px auto;color:black">
+<h1>基线 PPO 与稳定下降 PPO</h1>
+<p>左右均为高摩擦环境，使用相同初始模型继续训练、相同训练预算。固定训练种子 42、场景种子 81000，未按成败选片；单个视频不代表整体成功率。</p>
+<p>reference 是根据位置和速度计算的参考状态，并非策略内部阶段。ALIGN 表示仍需纠偏，DESCEND 表示满足下降参考条件，CONTACT 表示接地。两侧都显示同一参考公式，只有右侧训练时使用引导奖励。</p>
+<p>视频回报均为原始环境回报；训练奖励另行记录。左右同时开始，较早结束的一侧停留在最后一帧。</p>
+<h2>主风场</h2><video controls style="width:100%" src="wind/comparison.mp4"></video>
+<h2>强组合风</h2><video controls style="width:100%" src="combined_20_2/comparison.mp4"></video>
+<h2>无风</h2><video controls style="width:100%" src="nominal/comparison.mp4"></video>
+<p><a href="../evaluation/aggregate.csv">汇总数据</a> · <a href="../report.md">实验说明</a></p><p><a href="examples/index.html">另看：改善与退步案例（测试后按结果挑选）</a></p></body></html>
