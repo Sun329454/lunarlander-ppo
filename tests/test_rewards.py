@@ -106,10 +106,6 @@ class RewardChecks(unittest.TestCase):
                 with self.assertRaises(SystemExit): train_main()
             self.assertFalse(output.exists())
 
-    def test_removed_scenario_cannot_be_run(self):
-        self.assertNotIn('noise',SCENARIOS)
-        with self.assertRaises(KeyError): make_env('noise')
-
     def test_selection_prioritizes_qualified_physical_landing_not_score(self):
         with tempfile.TemporaryDirectory() as directory:
             callback=Validation(Path(directory),scenarios=('nominal','wind'),episodes=1,

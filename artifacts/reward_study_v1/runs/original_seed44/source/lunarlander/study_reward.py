@@ -1,4 +1,4 @@
-"""Paired, versioned reward experiment in contact-v1; no observation-noise tasks."""
+"""Paired, versioned reward experiment in contact-v1."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib

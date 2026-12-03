@@ -123,7 +123,8 @@
     }
   ],
   "counter_note": "SB3 num_timesteps resets on each learn call. completed.json total_steps_including_initial sums the current and immediate parent counters only; use total_lineage_steps here for full multistage training.",
-  "all_run_source_snapshots_match_training_commit": true,
   "training_commit": "1d0e1c0",
-  "later_analysis_change": "Compare integer success counts at the unchanged +5 pp threshold; no training, checkpoint, reward or test changes."
+  "later_analysis_change": "Compare integer success counts at the unchanged +5 pp threshold; no training, checkpoint, reward or test changes.",
+  "source_snapshot_status": "Release-cleaned copies; compare retained files with provenance.source_sha256 and original execution fingerprints with provenance.executed_source_sha256.",
+  "all_run_source_snapshots_match_training_commit_at_execution": true
 }
