@@ -78,6 +78,9 @@ class FrictionEnvironmentChecks(unittest.TestCase):
             original,_=measured_episode('heuristic',81000,'wind',env=b)
             for key,value in original.items():self.assertEqual(first[key],value)
             self.assertEqual(first,contact_episode('heuristic',81000,'wind',a))
+            observed=[]
+            self.assertEqual(first,contact_episode('heuristic',81000,'wind',a,on_step=lambda env,row:observed.append(row)))
+            self.assertEqual(len(observed),first['length'])
             self.assertGreaterEqual(first['contact_slip_estimate_m'],0.)
         finally:a.close(); b.close()
 

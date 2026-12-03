@@ -21,7 +21,7 @@ def contact_sample(raw):
     return dict(slip_speed=max(speeds,default=0.),points=points,friction=coefficients)
 
 
-def contact_episode(policy,seed,scenario,env):
+def contact_episode(policy,seed,scenario,env,on_step=None):
     stats=dict(first_contact_center_x_m=None,first_contact_points_in_pad=None,
         first_contact_center_in_pad=None,contact_frames=0,contact_slip_estimate_m=0.,
         peak_contact_slip_speed_m_s=0.,post_contact_center_path_m=0.,liftoff_events=0,
@@ -47,6 +47,8 @@ def contact_episode(policy,seed,scenario,env):
             stats['contact_slip_estimate_m']+=current['slip_speed']/FPS
             stats['peak_contact_slip_speed_m_s']=max(stats['peak_contact_slip_speed_m_s'],current['slip_speed'])
         was_contact=touching
+        if on_step is not None:
+            on_step(environment,row)
     result,_=measured_episode(policy,seed,scenario,env=env,on_step=sample)
     result.update(stats)
     result['first_contact_outside_then_pad']=int(result['physical_pad_success'] and stats['first_contact_points_in_pad']==0)

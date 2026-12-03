@@ -37,15 +37,29 @@ class RewardChecks(unittest.TestCase):
     def test_terminal_reward_matches_physical_goal_and_failure_precedence(self):
         cases=[({},100.,1),({'center':1.01},0.,0),({'center':1.0},100.,1),
                ({'contacts':(True,False)},0.,0),({'crashed':True},-100.,0),({'out':True},-100.,0)]
-        for settings,expected,success in cases:
-            with self.subTest(settings=settings):
-                env=LandingReward(LandingFixture(**settings)); env.reset()
-                obs,reward,done,truncated,info=env.step(0)
-                self.assertEqual(reward,expected)
-                self.assertEqual(info['physical_pad_success'],success)
-                self.assertEqual(info['physical_pad_success'],landing_state(env.unwrapped,obs,done,truncated)['physical_pad_success'])
-                self.assertEqual(info['original_reward'],100.)
-                env.close()
+        for version in ('goal-v1','descent-v1'):
+            for settings,expected,success in cases:
+                with self.subTest(settings=settings,version=version):
+                    env=LandingReward(LandingFixture(**settings),version); env.reset()
+                    obs,reward,done,truncated,info=env.step(0)
+                    self.assertEqual(reward,expected)
+                    self.assertEqual(info['physical_pad_success'],success)
+                    self.assertEqual(info['physical_pad_success'],landing_state(env.unwrapped,obs,done,truncated)['physical_pad_success'])
+                    self.assertEqual(info['original_reward'],100.)
+                    env.close()
+
+    def test_descent_stationary_hover_cannot_farm_guidance_reward(self):
+        raw=LandingFixture(terminated=False,awake=True,reward=0.)
+        raw.obs=np.array([.3,.345,0.,0.,.2,0.,0.,0.],dtype=np.float32)
+        env=LandingReward(raw,'descent-v1')
+        try:
+            for _ in range(2):
+                env.reset()
+                for _ in range(10):
+                    _,reward,_,_,info=env.step(0)
+                    self.assertLessEqual(reward,0.)
+                    self.assertLessEqual(info['training_episode_return'],0.)
+        finally:env.close()
 
     def test_timeout_does_not_receive_success_bonus(self):
         env=LandingReward(LandingFixture(terminated=False,truncated=True,reward=2.5))

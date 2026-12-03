@@ -28,12 +28,13 @@ def compose(left,right,output,title):
                 except (IndexError,StopIteration):
                     done[i]=True
             if not advanced: break
-            canvas=Image.new('RGB',(1200,636),'white')
+            height=max(frame.shape[0] for frame in final if frame is not None)
+            canvas=Image.new('RGB',(1200,height+64),'white')
             draw=ImageDraw.Draw(canvas)
             draw.text((16,10),title,font=font(26,True),fill='black')
             for i,frame in enumerate(final):
                 if frame is not None: canvas.paste(Image.fromarray(frame),(i*600,64))
-            draw.line((600,64,600,636),fill='black',width=1)
+            draw.line((600,64,600,height+64),fill='black',width=1)
             writer.append_data(np.asarray(canvas)); frames+=1
     finally:
         writer.close()

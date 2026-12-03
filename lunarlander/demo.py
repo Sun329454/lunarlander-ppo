@@ -20,9 +20,9 @@ def font(size, chinese=False):
     return ImageFont.load_default(size=size)
 
 
-def frame_with_telemetry(env,row,label,scenario,seed,outcome=None,interactive=False):
+def frame_with_telemetry(env,row,label,scenario,seed,outcome=None,interactive=False,guidance=False):
     frame=Image.fromarray(env.render())
-    canvas=Image.new('RGB',(600,572),'white')
+    canvas=Image.new('RGB',(600,620 if guidance else 572),'white')
     canvas.paste(frame,(0,40))
     draw=ImageDraw.Draw(canvas)
     version=getattr(env.unwrapped,'environment_version','legacy-v3')
@@ -36,11 +36,17 @@ def frame_with_telemetry(env,row,label,scenario,seed,outcome=None,interactive=Fa
         f"feet=({int(row['left_contact'])},{int(row['right_contact'])})",
         f"outcome={outcome}" if outcome else ('Space: pause | R: replay | Esc: exit' if interactive else 'status=RUNNING'),
     ]
+    if guidance:
+        from .descent import descent_reference
+        obs=[row[k] for k in ('x','y','vx','vy','angle','angular_velocity','left_contact','right_contact')]
+        reference=descent_reference(obs)
+        lines += [f"reference={reference['guidance_phase'].upper()}   vx={row['vx']:.3f}",
+                  f"y target={reference['target_height']:.3f}   vy target={reference['target_vy']:.3f}"]
     for i,line in enumerate(lines): draw.text((12,444+i*24),line,font=body,fill='black')
     return canvas
 
 
-def replay(policy,seed,scenario,folder,stem,label,record=True,speed=1.0,environment_version=DEFAULT_ENVIRONMENT):
+def replay(policy,seed,scenario,folder,stem,label,record=True,speed=1.0,environment_version=DEFAULT_ENVIRONMENT,guidance=False):
     """Record an unmodified episode. Never overwrite an existing replay."""
     folder=Path(folder)
     if record:
@@ -64,7 +70,7 @@ def replay(policy,seed,scenario,folder,stem,label,record=True,speed=1.0,environm
         terminal=(not env.unwrapped.lander.awake or env.unwrapped.game_over or abs(row['x'])>=1 or row['step']==1000)
         if record:
             if row['step']%2==0 or terminal:
-                writer.append_data(np.asarray(frame_with_telemetry(env,row,label,scenario,seed)))
+                writer.append_data(np.asarray(frame_with_telemetry(env,row,label,scenario,seed,guidance=guidance)))
         else:
             import pygame
             paused=False
@@ -75,14 +81,14 @@ def replay(policy,seed,scenario,folder,stem,label,record=True,speed=1.0,environm
                     if event.type==pygame.KEYDOWN:
                         if event.key==pygame.K_r: raise ReplayRequested()
                         if event.key==pygame.K_SPACE: paused=not paused
-                canvas=frame_with_telemetry(env,row,label,scenario,seed,interactive=True)
+                canvas=frame_with_telemetry(env,row,label,scenario,seed,interactive=True,guidance=guidance)
                 screen.blit(pygame.image.fromstring(canvas.tobytes(),canvas.size,'RGB'),(0,0))
                 pygame.display.flip()
                 clock.tick(30 if paused else max(1,round(50*speed)))
                 if not paused: break
     try:
         result,trace=episode(policy,seed,scenario,trace=True,env=env,on_step=display)
-        canvas=frame_with_telemetry(env,last_row,label,scenario,seed,result['outcome'])
+        canvas=frame_with_telemetry(env,last_row,label,scenario,seed,result['outcome'],guidance=guidance)
         if writer:
             canvas.save(folder/f'{stem}_final.png')
             for _ in range(25): writer.append_data(np.asarray(canvas))

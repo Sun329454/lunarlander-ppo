@@ -21,6 +21,7 @@ from .measurement import measured_episode
 from .rewards import REWARD_VERSIONS, GOAL_REWARD, make_training_env
 from .stratified import selection_key
 from .wind_focus import WIND_DISTRIBUTIONS, distribution_config
+from .descent import DESCENT_CONFIG
 
 class Validation(BaseCallback):
     def __init__(self, folder, every=65536, scenarios=('nominal',), seed_start=10000, episodes=10,
@@ -106,8 +107,8 @@ def main():
         p.error('Unknown validation scenario')
     if len(set(a.validation_scenarios)) != len(a.validation_scenarios):
         p.error('Validation scenarios must be unique')
-    if a.reward_version=='goal-v1' and a.environment_version not in ALIGNED_ENVIRONMENTS:
-        p.error('goal-v1 requires a corrected-contact environment; use --reward-version original for legacy runs')
+    if a.reward_version!='original' and a.environment_version not in ALIGNED_ENVIRONMENTS:
+        p.error('Aligned rewards require a corrected-contact environment; use --reward-version original for legacy runs')
     if a.domain!='randomized' and a.wind_distribution!='uniform':
         p.error('--wind-distribution requires --domain randomized')
     if a.selection=='physical-pad' and ('nominal' not in a.validation_scenarios or len(a.validation_scenarios)<2):
@@ -123,7 +124,8 @@ def main():
         policy='MlpPolicy', net_arch=dict(pi=[64,64], vf=[64,64]), activation='Tanh',
         env=ENVIRONMENT_IDS[a.environment_version],contact_parameters=contact_parameters(a.environment_version),
         environment_version=a.environment_version,device='cpu', domain=a.domain,
-        reward_version=a.reward_version, terminal_reward=GOAL_REWARD if a.reward_version=='goal-v1' else None,
+        reward_version=a.reward_version, terminal_reward=GOAL_REWARD if a.reward_version!='original' else None,
+        descent_guidance=DESCENT_CONFIG if a.reward_version=='descent-v1' else None,
         evaluation_reward='original reward in the same environment; unshaped',
         randomization=distribution_config(a.wind_distribution) if a.domain=='randomized' else None,
         wind_distribution=a.wind_distribution if a.domain=='randomized' else None,
@@ -141,8 +143,8 @@ def main():
     config['git_dirty']=provenance['git_dirty']
     config['source_provenance']='provenance.json'
     config['source_sha256']={Path(__file__).name:hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
-    from . import randomization, common,contact_env,rewards,landing,wind_focus
-    for module in (randomization, common,contact_env,rewards,landing,wind_focus):
+    from . import randomization, common,contact_env,rewards,landing,wind_focus,descent
+    for module in (randomization, common,contact_env,rewards,landing,wind_focus,descent):
         source=Path(module.__file__)
         config['source_sha256'][source.name]=hashlib.sha256(source.read_bytes()).hexdigest()
     factory=partial(make_training_env,domain=a.domain,environment_version=a.environment_version,
