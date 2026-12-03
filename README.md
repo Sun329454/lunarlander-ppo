@@ -1,54 +1,52 @@
 # LunarLander PPO：抗风与目标区着陆
 
-强化学习课程项目 7。当前为本地开发版本 `friction-v1`，尚未上传 GitHub。
+强化学习课程项目 7。默认采用高摩擦环境与目标对齐奖励；稳定下降引导保留为候选实验。历次版本见 [CHANGELOG](CHANGELOG.md)。
 
-## 当前环境与目标
+## 当前默认方案
 
-- 新训练、无协议评估和视频入口默认使用 `friction-v1`：在接触修复的基础上，提高地面与起落架的摩擦。
-- 地表与起落架的摩擦系数均为 **2.0**；旧地表为 0.1、旧起落架为 0.2。新参数在每次重置的第一次物理步之前生效。
-- 使用有限摩擦，保留腿部关节、发动机、碰撞失败和腾空运动。脚底不滑时，机身仍可能转动或倾倒；不会把腿焊在地面上。
-- 奖励仍为 `goal-v1`：目标区停稳 +100，其他停稳 0，碰撞/越界 −100，密集奖励与控制成本保持原样。
-- 成功仍指最终自然停稳、无碰撞/越界、中心在平台内且双腿实际接地，不等同于首次触地精准。
-- 风训练可使用 `focused-v1`：25% 无风、50% 全范围随机风、25% 中强联合风。接地期间仍停止施加风与湍流，再次腾空后恢复。
+- `friction-v1`：修复接触状态，地面与起落架摩擦均为 2.0；使用有限摩擦，保留旋转、翻倒和再次离地，不锁定脚部。
+- `goal-v1`：最终目标区停稳 +100，其他停稳 0，碰撞/越界 −100。成功要求自然停稳、中心在平台内、双腿实际接地；不等同于首次触地精准。
+- 风训练使用 `focused-v1`：25% 无风、50% 全范围随机风、25% 中强联合风。风力与力矩随时间变化，接地期间停风，腾空后恢复。
 
-## 物理改动检查
+## 新实验：稳定后下降引导
 
-用同一批 3 个旧模型、相同地形和风种子配对检查，三个场景共 360 回合。以下是每回合接触滑移估计的均值，模型未针对高摩擦重新训练。
+`descent-v1` 根据横向偏移、漂移和旋转调整目标高度与下降速度，并部分放松空中的竖直姿态要求；PPO 自己选择动作，没有额外控制器接管。
 
-| 场景 | 旧摩擦 | 高摩擦 |
+三组配对训练，每个模型在高摩擦环境新增 524,288 步；四个场景共测试 2,400 回合。下表为最终目标区停稳率，每格 300 回合。
+
+| 场景 | 基线 PPO | 稳定下降 PPO |
 |---|---:|---:|
-| 标准环境 | 0.091 m | 0.009 m |
-| 主风场 15/1.5 | 0.793 m | 0.073 m |
-| 强组合风 20/2 | 0.918 m | 0.093 m |
+| 无风 | 100.0% | 100.0% |
+| 主风场 15/1.5 | 68.7% | 71.0% |
+| 纯风 20 | 60.7% | 60.0% |
+| 强组合风 20/2 | 34.7% | 38.0% |
 
-滑移估计由实际接触点切向速度逐步积分得到；机身横移另行统计。强组合风中的再次离地次数有所增加；新环境的正式模型仍需重新训练，不能沿用旧环境的成功率结论。
+主风场提高 2.3 个百分点，配对 bootstrap 95% 区间为 −4.0 至 +8.7 个百分点，未达到预设工程门槛。按预设近地悬停判据，两组均未记录到悬停；触地速度也未全面改善。因此保留为候选，不替换默认 `goal-v1`。
+
+[完整实验](artifacts/descent_v1/report.md) · [逐回合数据](artifacts/descent_v1/evaluation/episodes.csv) · [固定种子对照视频](artifacts/descent_v1/demos/index.html) · [改善与退步案例](artifacts/descent_v1/demos/examples/index.html)
+
+固定视频未按结果筛选；案例视频在测试后各选一例改善与退步，并明确标注，不能代替整体统计。
 
 ## 运行
 
-Python 3.11–3.13，依赖见 `requirements.txt`；在项目根目录执行：
+Python 3.11–3.13，依赖见 `requirements.txt`。在项目根目录执行，输出目录必须未使用：
 
 ```bash
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 
-# 在高摩擦环境中继续训练；名称必须未使用
-python -m lunarlander.train --name friction_seed42 --seed 42 --domain randomized --wind-distribution focused-v1 --environment-version friction-v1 --reward-version goal-v1 --init-model artifacts/wind_focus_v1/runs/focused_seed42/best_model.zip
-
-# 训练完成后，在同一个高摩擦环境评估
-python -m lunarlander.evaluate --policies friction_seed42 --environment-version friction-v1 --output artifacts/friction_test --episodes 100 --seed-start 83000
-
-# 复现物理检查及视频；使用新目录
-python -m scripts.check_friction --output artifacts/friction_recheck
-python -m scripts.make_friction_demos --study artifacts/friction_recheck
+# 复现三种子、两组配对实验
+python -m lunarlander.study_descent train --study artifacts/descent_recheck --workers 6
+python -m lunarlander.study_descent evaluate --study artifacts/descent_recheck --workers 6
+python -m scripts.make_descent_demos --study artifacts/descent_recheck
+python -m scripts.make_descent_cases --study artifacts/descent_recheck
+python -m scripts.report_descent --study artifacts/descent_recheck
 ```
 
-旧环境仍可显式指定 `contact-v1` 或 `legacy-v3`。历史实验协议固定原环境；历史实验脚本与底层兼容接口不自动改写为新环境。短程训练检查仅验证流程，不代表正式训练成绩。
+单独训练仍用 `python -m lunarlander.train`；显式传入 `--reward-version descent-v1` 才启用新引导，风随机化需同时指定 `--domain randomized --wind-distribution focused-v1`。
 
-## 结果与视频
+## 历史版本
 
-- 高摩擦：[完整检查](artifacts/friction_v1/report.md) · [逐回合数据](artifacts/friction_v1/episodes.csv) · [协议](artifacts/friction_v1/protocol.json)。
-- 新视频：[标准环境](artifacts/friction_v1/demos/nominal/comparison.mp4) · [主风场](artifacts/friction_v1/demos/wind/comparison.mp4) · [强组合风](artifacts/friction_v1/demos/combined_20_2/comparison.mp4) · [视频入口](artifacts/friction_v1/demos/index.html)。左右为同一旧模型在原摩擦/高摩擦下的过程，固定种子 81000，未按成败筛选；视频分数为原始环境回报，训练仍使用 `goal-v1`。
-- 先前的低摩擦实验：[奖励优化](artifacts/reward_study_v1/analysis_v2/report.md) · [风优化](artifacts/wind_focus_v1/analysis/report.md)。
-- 版本记录和参考资料见 [CHANGELOG](CHANGELOG.md)。
+[高摩擦物理检查与视频](artifacts/friction_v1/report.md) · [奖励优化](artifacts/reward_study_v1/analysis_v2/report.md) · [风分布优化](artifacts/wind_focus_v1/analysis/report.md)。旧环境成绩不能与本轮直接比较，历史协议与数据保留。
 
-`lunarlander/` 算法、环境和分析；`scripts/` 复现与演示；`tests/` 自动检查；`artifacts/` 权重、结果和视频。课程报告与 PPT 不放在仓库中。
+`lunarlander/` 算法与环境；`scripts/` 复现与演示；`tests/` 自动检查；`artifacts/` 权重、实验证据与视频。课程报告与 PPT 不放在仓库中。
