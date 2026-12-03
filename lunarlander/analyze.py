@@ -11,6 +11,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager
 from .paths import RUNS_DIR, RESULTS_DIR, DEMOS_DIR
 from .provenance import record_provenance
+from .common import SCENARIOS
 
 LABELS={'random':'随机策略','heuristic':'规则策略','ppo_seed42':'PPO 42','ppo_seed43':'PPO 43',
         'ppo_seed44':'PPO 44','ppo_noentropy_seed42':'PPO 无熵奖励'}
@@ -43,6 +44,9 @@ def main():
         raise ValueError('Evaluation must finish before analysis')
     data=pd.read_csv(args.results/'episodes.csv')
     summary=pd.read_csv(args.results/'summary.csv')
+    # Historical inputs are immutable; current presentations use active tasks only.
+    data=data[data.scenario.isin(SCENARIOS)].copy()
+    summary=summary[summary.scenario.isin(SCENARIOS)].copy()
     if data.empty or summary.empty or data.duplicated(['policy','scenario','seed']).any():
         raise ValueError('Analysis requires non-empty, unique episode evidence')
     counts=data.groupby(['policy','scenario']).size().rename('actual_n')

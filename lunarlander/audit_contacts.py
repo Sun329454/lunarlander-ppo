@@ -19,10 +19,7 @@ from gymnasium.envs.box2d import lunar_lander
 from .common import episode, make_env, save_csv
 from .paths import ROOT
 from .provenance import record_provenance
-
-
-def ground_contacts(leg,ground):
-    return sum(bool(edge.contact.touching) and edge.other==ground for edge in leg.contacts)
+from .landing import ground_contacts
 
 
 def audit_replay(task):

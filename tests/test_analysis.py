@@ -41,7 +41,7 @@ class AnalysisChecks(unittest.TestCase):
             self.assertEqual(hashes(evidence),before)
             self.assertTrue((output/'analysis.json').exists())
             self.assertTrue((output/'figures'/'test_returns.png').exists())
-            captions=json.loads((output/'captions.json').read_text())
+            captions=json.loads((output/'captions.json').read_text(encoding='utf-8'))
             self.assertIn('3',captions['test_returns.png'])
             self.assertIn('2–3',captions['test_returns.png'])
             self.assertNotIn('100',captions['test_returns.png'])
