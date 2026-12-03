@@ -101,7 +101,7 @@ def make_protocol(smoke):
               for seed in seeds for group in ('uniform','stratified')]
     initialization={str(seed):dict(path=(RUNS_DIR/f'ppo_seed{seed}'/'final_model.zip').relative_to(ROOT).as_posix(),
         sha256=sha(RUNS_DIR/f'ppo_seed{seed}'/'final_model.zip')) for seed in seeds}
-    scenarios=['nominal','wind','wind_only_20'] if smoke else list(SCENARIOS)
+    scenarios=['nominal','wind','wind_only_20'] if smoke else [s for s in SCENARIOS if s!='noise']
     return dict(version=1,smoke=smoke,design='paired training-distribution comparison; unchanged observations/reward/physics',
         train_seeds=seeds,initialization=initialization,additional_steps_per_run=16384 if smoke else 1048576,
         distributions=dict(uniform={'nominal':.25,'combined':.75},

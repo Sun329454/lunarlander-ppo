@@ -9,6 +9,7 @@ ENV_ID = 'LunarLander-v3'
 SCENARIOS = {
     'nominal': {},
     'wind': {'enable_wind': True, 'wind_power': 15.0, 'turbulence_power': 1.5},
+    'noise': {'observation_noise': 0.03},
 }
 for _wind in (5, 10, 15, 20):
     SCENARIOS[f'wind_only_{_wind}'] = dict(enable_wind=True, wind_power=float(_wind), turbulence_power=0.0)
@@ -18,12 +19,17 @@ SCENARIOS['combined_20_2'] = dict(enable_wind=True, wind_power=20.0, turbulence_
 
 def make_env(scenario='nominal', render_mode=None):
     kwargs = SCENARIOS[scenario].copy()
+    kwargs.pop('observation_noise', None)
     return gym.make(ENV_ID, continuous=False, render_mode=render_mode, **kwargs)
 
-def decide(policy, env, obs, rng):
+def decide(policy, env, obs, rng, noise=0.):
+    # A state-independent policy must not change its action RNG stream when
+    # observation noise is enabled.
     if isinstance(policy, str) and policy == 'random':
         return int(rng.integers(4))
     measured = np.array(obs, copy=True)
+    if noise:
+        measured[:6] += rng.normal(0, noise, size=6)
     if isinstance(policy, str) and policy == 'heuristic':
         return int(heuristic(env.unwrapped, measured))
     return int(policy.predict(measured, deterministic=True)[0])
@@ -38,7 +44,7 @@ def episode(policy, seed, scenario='nominal', trace=False, env=None, on_step=Non
     airborne_after_contact, had_contact = 0, False
     for step in range(1, 1001):
         before = obs.copy()
-        action = decide(policy, env, obs, rng)
+        action = decide(policy, env, obs, rng, SCENARIOS[scenario].get('observation_noise', 0.))
         obs, reward, terminated, truncated, _ = env.step(action)
         total += float(reward)
         main += action == 2

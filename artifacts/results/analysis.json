@@ -13,6 +13,13 @@
         -20.35926739467241,
         60.786240841381314
       ]
+    },
+    "noise": {
+      "mean_difference": -2.5260312124618562,
+      "bootstrap_ci95": [
+        -15.50567215412953,
+        12.721359432993825
+      ]
     }
   },
   "three_seed_aggregate": {
@@ -27,6 +34,12 @@
       "sd_of_seed_means": 25.412894537778524,
       "mean_success_rate": 0.39666666666666667,
       "mean_pad_success": 0.15666666666666665
+    },
+    "noise": {
+      "mean_of_seed_means": 266.5509653753167,
+      "sd_of_seed_means": 5.682161441783167,
+      "mean_success_rate": 0.9866666666666667,
+      "mean_pad_success": 0.9700000000000001
     }
   }
 }

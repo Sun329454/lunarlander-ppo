@@ -21,28 +21,6 @@
     "lunarlander/analyze_p1b.py": "1c3ab0f940ac9ebf57a78fe6063710d8970c16a53d805be85762932868119a37",
     "lunarlander/analyze_wind.py": "017ad0f6f26e0271ecec4cfc49595fc0549c371a75b01c64d283c56a36ece06d",
     "lunarlander/audit_contacts.py": "261958e411c0113ed919bd2b351fd43530ca44c6a0e56c05209bc48b83e32d89",
-    "lunarlander/common.py": "538aa4cf4e5a8b30808f4f706c94829d86c42255d8b5068279e6ed4d5fdb78b3",
-    "lunarlander/compare.py": "202fc257449469bfbf083372b38ff333b7ed3c06978a683a52d22c05ffc6fb21",
-    "lunarlander/contact_env.py": "a886d86fe36ecc5ae167a985d3a5241ccae3f889b972dc27b27e114f2abd1562",
-    "lunarlander/demo.py": "8a0ec27576389b74167d142d1e00eacc81c6ed146fa786ff3ea6c462271a1471",
-    "lunarlander/diagnose.py": "e8160234600548d9486bcbfb7e3772c009e34fd631ed0e40ed9bdcee5b77ec10",
-    "lunarlander/evaluate.py": "eab9d5c7803da75af8492693df9078124bf35cbf271c10cd72467839af309ac0",
-    "lunarlander/measurement.py": "0ab7158e6bf7b8d25efd82cea85be6d5e9a3117cd358955af39a186a9d45ebef",
-    "lunarlander/paths.py": "2f779ac715bf194278867ee046693af28b65edfd0510451959a0582c9608bea8",
-    "lunarlander/provenance.py": "10e1fc5079498bd1a93fd614bb452bdb74863b143ddcf48ba3f855fa7356a8b4",
-    "lunarlander/randomization.py": "a157fba1036a2717b2a1fdc764d72f232ee604bba37798823244b0afe03cd7c2",
-    "lunarlander/stratified.py": "faf7f05884986225c11eb40d369b666f6f25a50ce4146e55d8feebd30c24b2a2",
-    "lunarlander/study_p1b.py": "f8fa149cd3c99bb7a9d4cadb8f955036f60e35362e48c01c27c56a3b3b210105",
-    "lunarlander/train.py": "5ed6a9ffd13f003889ff88d331ab1364b9e5bfbc7e31c7ff556cb02393e5803a",
-    "scripts/check_contact_fix.py": "440583c81ef5406d3de9ac0d6bf8f9457c3bfab8acdfd203abd8a4a59cb1f2c0"
-  },
-  "executed_source_sha256": {
-    "lunarlander/__init__.py": "a90a8f8e91d9187ed2d25905387e1743af261a6cf6486291d056d8854c3d33e3",
-    "lunarlander/analyze.py": "39655f609e126610a797ab2a54c891a9fd6994c586dfe2b6272d1adfc6d59852",
-    "lunarlander/analyze_diagnostics.py": "384947bcbaf5c74bb2e00bfa8cb51a38182bfe43584d26d3db67f44e6c4eaa19",
-    "lunarlander/analyze_p1b.py": "1c3ab0f940ac9ebf57a78fe6063710d8970c16a53d805be85762932868119a37",
-    "lunarlander/analyze_wind.py": "017ad0f6f26e0271ecec4cfc49595fc0549c371a75b01c64d283c56a36ece06d",
-    "lunarlander/audit_contacts.py": "261958e411c0113ed919bd2b351fd43530ca44c6a0e56c05209bc48b83e32d89",
     "lunarlander/common.py": "0a5f30b94b2a8ef0d9a684b8fb7104f336ba4fa77bbd0c9ba9dd461933d107c0",
     "lunarlander/compare.py": "202fc257449469bfbf083372b38ff333b7ed3c06978a683a52d22c05ffc6fb21",
     "lunarlander/contact_env.py": "a886d86fe36ecc5ae167a985d3a5241ccae3f889b972dc27b27e114f2abd1562",
@@ -57,14 +35,5 @@
     "lunarlander/study_p1b.py": "c326aa318b4b5ec798e768b6dde9664b7be1701e05f6c3e94ac79a31452458ef",
     "lunarlander/train.py": "5ed6a9ffd13f003889ff88d331ab1364b9e5bfbc7e31c7ff556cb02393e5803a",
     "scripts/check_contact_fix.py": "440583c81ef5406d3de9ac0d6bf8f9457c3bfab8acdfd203abd8a4a59cb1f2c0"
-  },
-  "release_source_cleanup": {
-    "version": "v2.0.0",
-    "edited_files": [
-      "lunarlander/common.py",
-      "lunarlander/evaluate.py",
-      "lunarlander/study_p1b.py"
-    ],
-    "note": "Source copies were cleaned for the release scope. source_sha256 describes retained copies; executed_source_sha256 preserves the original execution fingerprints. The two are not byte-identical."
   }
 }

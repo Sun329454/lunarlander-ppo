@@ -119,7 +119,7 @@ def main():
     test=protocol['final_test'] if protocol else {}
     episodes=a.episodes if a.episodes is not None else test.get('episodes_per_policy_scenario',100)
     seed_start=a.seed_start if a.seed_start is not None else test.get('seed_start',20000)
-    scenarios=a.scenarios or list(test.get('scenarios',{'nominal':{},'wind':{}}))
+    scenarios=a.scenarios or list(test.get('scenarios',{'nominal':{},'wind':{},'noise':{}}))
     if type(episodes) is not int or type(seed_start) is not int or episodes<1 or a.workers<1 or seed_start<0:
         p.error('Positive episodes/workers and non-negative seed start required')
     policies=protocol['policies'] if protocol else [dict(name=name,
