@@ -1,0 +1,22 @@
+{
+  "git_commit": "1d0e1c029dfb36ab78d6bfc530f43c1fa744585d",
+  "git_dirty": true,
+  "git_status": "?? artifacts/wind_focus_v1/",
+  "recorded_at_utc": "2026-12-03T03:01:01.813492+00:00",
+  "python": "3.13.2",
+  "platform": "Windows-11-10.0.26320-SP0",
+  "versions": {
+    "torch": "2.15.0",
+    "stable-baselines3": "2.9.2",
+    "gymnasium": "1.4.0",
+    "numpy": "2.2.5",
+    "Box2D": "2.3.10",
+    "pandas": "2.3.1",
+    "matplotlib": "3.10.1"
+  },
+  "source_sha256": {
+    "scripts/make_wind_focus_demos.py": "6fe4561c763efa49a4e0b277f8030aa27edc6648bc9c531b06727ab21f616331",
+    "lunarlander/compare.py": "202fc257449469bfbf083372b38ff333b7ed3c06978a683a52d22c05ffc6fb21",
+    "lunarlander/demo.py": "8a0ec27576389b74167d142d1e00eacc81c6ed146fa786ff3ea6c462271a1471"
+  }
+}

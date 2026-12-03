@@ -16,11 +16,11 @@ from stable_baselines3.common.logger import configure
 from .common import ENV_ID, episode, save_csv,make_env
 from .contact_env import CONTACT_ENV_ID,ENVIRONMENT_VERSIONS
 from .paths import RUNS_DIR
-from .randomization import DR_CONFIG, make_randomized_env
 from .provenance import record_provenance
 from .measurement import measured_episode
 from .rewards import REWARD_VERSIONS, GOAL_REWARD, make_training_env
 from .stratified import selection_key
+from .wind_focus import WIND_DISTRIBUTIONS, distribution_config
 
 class Validation(BaseCallback):
     def __init__(self, folder, every=65536, scenarios=('nominal',), seed_start=10000, episodes=10,
@@ -85,6 +85,7 @@ def main():
     p.add_argument('--entropy', type=float, default=.01)
     p.add_argument('--name', default=None)
     p.add_argument('--domain', choices=['nominal','randomized'], default='nominal')
+    p.add_argument('--wind-distribution',choices=WIND_DISTRIBUTIONS,default='uniform')
     p.add_argument('--environment-version',choices=ENVIRONMENT_VERSIONS,default='contact-v1')
     p.add_argument('--reward-version',choices=REWARD_VERSIONS,default='goal-v1',
                    help='goal-v1 is the task-aligned baseline; original is a historical control')
@@ -107,6 +108,8 @@ def main():
         p.error('Validation scenarios must be unique')
     if a.reward_version=='goal-v1' and a.environment_version!='contact-v1':
         p.error('goal-v1 requires contact-v1; use --reward-version original for legacy runs')
+    if a.domain!='randomized' and a.wind_distribution!='uniform':
+        p.error('--wind-distribution requires --domain randomized')
     if a.selection=='physical-pad' and ('nominal' not in a.validation_scenarios or len(a.validation_scenarios)<2):
         p.error('physical-pad selection requires nominal plus at least one wind scenario')
     folder=a.run_dir or RUNS_DIR/name
@@ -122,7 +125,8 @@ def main():
         environment_version=a.environment_version,device='cpu', domain=a.domain,
         reward_version=a.reward_version, terminal_reward=GOAL_REWARD if a.reward_version=='goal-v1' else None,
         evaluation_reward='original reward in the same environment; unshaped',
-        randomization=DR_CONFIG if a.domain=='randomized' else None,
+        randomization=distribution_config(a.wind_distribution) if a.domain=='randomized' else None,
+        wind_distribution=a.wind_distribution if a.domain=='randomized' else None,
         initialization=None if a.init_model is None else dict(path=a.init_model.as_posix(),
             sha256=hashlib.sha256(a.init_model.read_bytes()).hexdigest(), retains_optimizer=True),
         validation_seeds=list(range(a.validation_seed_start,a.validation_seed_start+a.validation_episodes)),
@@ -137,14 +141,15 @@ def main():
     config['git_dirty']=provenance['git_dirty']
     config['source_provenance']='provenance.json'
     config['source_sha256']={Path(__file__).name:hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
-    from . import randomization, common,contact_env,rewards,landing
-    for module in (randomization, common,contact_env,rewards,landing):
+    from . import randomization, common,contact_env,rewards,landing,wind_focus
+    for module in (randomization, common,contact_env,rewards,landing,wind_focus):
         source=Path(module.__file__)
         config['source_sha256'][source.name]=hashlib.sha256(source.read_bytes()).hexdigest()
-    factory=partial(make_training_env,domain=a.domain,environment_version=a.environment_version,reward_version=a.reward_version)
+    factory=partial(make_training_env,domain=a.domain,environment_version=a.environment_version,
+                    reward_version=a.reward_version,wind_distribution=a.wind_distribution)
     info_keys=('original_episode_return','training_episode_return','reward_version')
     if a.domain=='randomized':
-        info_keys+=('enable_wind','wind_power','turbulence_power')
+        info_keys+=('enable_wind','wind_power','turbulence_power','wind_band','hard_corner')
     env=make_vec_env(factory,
         n_envs=16,seed=a.seed,monitor_dir=str(folder/'monitor'),
         monitor_kwargs={'info_keywords':info_keys})
@@ -165,6 +170,8 @@ def main():
     start=time.time()
     model.learn(total_timesteps=a.steps,callback=cb)
     model.save(folder/'final_model')
+    if a.domain=='randomized':
+        (folder/'wind_exposure.json').write_text(json.dumps(env.env_method('get_wind_exposure'),indent=2),encoding='utf-8')
     (folder/'completed.json').write_text(json.dumps(dict(actual_steps=model.num_timesteps,
         total_steps_including_initial=config['initial_model_timesteps']+model.num_timesteps,
         n_updates=model._n_updates,

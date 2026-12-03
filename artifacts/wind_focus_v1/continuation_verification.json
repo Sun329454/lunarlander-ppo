@@ -1,0 +1,129 @@
+{
+  "passed": true,
+  "optimizer_continuation": [
+    {
+      "policy": "uniform_seed42",
+      "checkpoint": "best_model",
+      "parent_optimizer_steps": 122880,
+      "optimizer_steps": 143360,
+      "new_optimizer_steps": 20480,
+      "parent_lineage_steps": 1966080,
+      "new_training_steps": 327680,
+      "total_lineage_steps": 2293760
+    },
+    {
+      "policy": "uniform_seed42",
+      "checkpoint": "final_model",
+      "parent_optimizer_steps": 122880,
+      "optimizer_steps": 188416,
+      "new_optimizer_steps": 65536,
+      "parent_lineage_steps": 1966080,
+      "new_training_steps": 1048576,
+      "total_lineage_steps": 3014656
+    },
+    {
+      "policy": "focused_seed42",
+      "checkpoint": "best_model",
+      "parent_optimizer_steps": 122880,
+      "optimizer_steps": 151552,
+      "new_optimizer_steps": 28672,
+      "parent_lineage_steps": 1966080,
+      "new_training_steps": 458752,
+      "total_lineage_steps": 2424832
+    },
+    {
+      "policy": "focused_seed42",
+      "checkpoint": "final_model",
+      "parent_optimizer_steps": 122880,
+      "optimizer_steps": 188416,
+      "new_optimizer_steps": 65536,
+      "parent_lineage_steps": 1966080,
+      "new_training_steps": 1048576,
+      "total_lineage_steps": 3014656
+    },
+    {
+      "policy": "uniform_seed43",
+      "checkpoint": "best_model",
+      "parent_optimizer_steps": 110592,
+      "optimizer_steps": 122880,
+      "new_optimizer_steps": 12288,
+      "parent_lineage_steps": 1769472,
+      "new_training_steps": 196608,
+      "total_lineage_steps": 1966080
+    },
+    {
+      "policy": "uniform_seed43",
+      "checkpoint": "final_model",
+      "parent_optimizer_steps": 110592,
+      "optimizer_steps": 176128,
+      "new_optimizer_steps": 65536,
+      "parent_lineage_steps": 1769472,
+      "new_training_steps": 1048576,
+      "total_lineage_steps": 2818048
+    },
+    {
+      "policy": "focused_seed43",
+      "checkpoint": "best_model",
+      "parent_optimizer_steps": 110592,
+      "optimizer_steps": 126976,
+      "new_optimizer_steps": 16384,
+      "parent_lineage_steps": 1769472,
+      "new_training_steps": 262144,
+      "total_lineage_steps": 2031616
+    },
+    {
+      "policy": "focused_seed43",
+      "checkpoint": "final_model",
+      "parent_optimizer_steps": 110592,
+      "optimizer_steps": 176128,
+      "new_optimizer_steps": 65536,
+      "parent_lineage_steps": 1769472,
+      "new_training_steps": 1048576,
+      "total_lineage_steps": 2818048
+    },
+    {
+      "policy": "uniform_seed44",
+      "checkpoint": "best_model",
+      "parent_optimizer_steps": 131072,
+      "optimizer_steps": 180224,
+      "new_optimizer_steps": 49152,
+      "parent_lineage_steps": 2097152,
+      "new_training_steps": 786432,
+      "total_lineage_steps": 2883584
+    },
+    {
+      "policy": "uniform_seed44",
+      "checkpoint": "final_model",
+      "parent_optimizer_steps": 131072,
+      "optimizer_steps": 196608,
+      "new_optimizer_steps": 65536,
+      "parent_lineage_steps": 2097152,
+      "new_training_steps": 1048576,
+      "total_lineage_steps": 3145728
+    },
+    {
+      "policy": "focused_seed44",
+      "checkpoint": "best_model",
+      "parent_optimizer_steps": 131072,
+      "optimizer_steps": 180224,
+      "new_optimizer_steps": 49152,
+      "parent_lineage_steps": 2097152,
+      "new_training_steps": 786432,
+      "total_lineage_steps": 2883584
+    },
+    {
+      "policy": "focused_seed44",
+      "checkpoint": "final_model",
+      "parent_optimizer_steps": 131072,
+      "optimizer_steps": 196608,
+      "new_optimizer_steps": 65536,
+      "parent_lineage_steps": 2097152,
+      "new_training_steps": 1048576,
+      "total_lineage_steps": 3145728
+    }
+  ],
+  "counter_note": "SB3 num_timesteps resets on each learn call. completed.json total_steps_including_initial sums the current and immediate parent counters only; use total_lineage_steps here for full multistage training.",
+  "all_run_source_snapshots_match_training_commit": true,
+  "training_commit": "1d0e1c0",
+  "later_analysis_change": "Compare integer success counts at the unchanged +5 pp threshold; no training, checkpoint, reward or test changes."
+}

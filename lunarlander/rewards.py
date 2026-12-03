@@ -47,14 +47,18 @@ class LandingReward(gym.Wrapper):
         return observation, reward, terminated, truncated, info
 
 
-def make_training_env(domain='nominal', environment_version='contact-v1', reward_version='goal-v1'):
+def make_training_env(domain='nominal', environment_version='contact-v1', reward_version='goal-v1',
+                      wind_distribution='uniform'):
     from .common import make_env
-    from .randomization import make_randomized_env
+    from .wind_focus import make_wind_training_env, distribution_config
     if domain not in ('nominal', 'randomized'):
         raise ValueError(f'Unknown training domain: {domain}')
+    distribution_config(wind_distribution)
+    if domain != 'randomized' and wind_distribution != 'uniform':
+        raise ValueError('Wind distribution requires domain=randomized')
     # Validate before allocating a Box2D world.
     if reward_version not in REWARD_VERSIONS or (reward_version == 'goal-v1' and environment_version != 'contact-v1'):
         raise ValueError('Invalid reward/environment combination')
-    env = (make_randomized_env(environment_version=environment_version) if domain == 'randomized'
+    env = (make_wind_training_env(environment_version,wind_distribution) if domain == 'randomized'
            else make_env(environment_version=environment_version))
     return LandingReward(env, reward_version)

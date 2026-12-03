@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "primary_difference_pp": 5.0,
+  "paired_bootstrap_ci95_pp": [
+    -6.0,
+    16.0
+  ],
+  "nominal_difference_pp": -0.3333333333333333,
+  "positive_training_pairs": 2,
+  "performance_target_met": true,
+  "recommended_distribution": "focused-v1",
+  "baseline_reward": "goal-v1",
+  "smoke": false,
+  "episodes": 7700,
+  "episode_sha256": "b1bf332635c390a6604e2c138f0cf3e868d48e87b955457f9fd14b36a2097c34"
+}

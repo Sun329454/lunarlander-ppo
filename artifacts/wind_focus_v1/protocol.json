@@ -1,0 +1,209 @@
+{
+  "version": "wind-focus-v1",
+  "smoke": false,
+  "environment_version": "contact-v1",
+  "reward_version": "goal-v1",
+  "design": "paired continuation from frozen goal-v1 checkpoints; same optimizer and budget; only wind sampling differs",
+  "train_seeds": [
+    42,
+    43,
+    44
+  ],
+  "initialization": {
+    "42": {
+      "path": "artifacts/reward_study_v1/runs/goal_seed42/best_model.zip",
+      "sha256": "2dde4664354d2695ddc327b3051c4142074d9a32db2be91678c4591da4b581b5",
+      "parent_study": "reward_study_v1",
+      "parent_selected_additional_steps": 917504,
+      "lineage_steps": 1966080
+    },
+    "43": {
+      "path": "artifacts/reward_study_v1/runs/goal_seed43/best_model.zip",
+      "sha256": "e289c2a28bc4caaf4390e5675d7df7d5664ff5e9df6cf82838622bb66351281a",
+      "parent_study": "reward_study_v1",
+      "parent_selected_additional_steps": 720896,
+      "lineage_steps": 1769472
+    },
+    "44": {
+      "path": "artifacts/reward_study_v1/runs/goal_seed44/best_model.zip",
+      "sha256": "05a931a278318dda90c96ed2815081687f860ce438320dc12173fff8413c3ebc",
+      "parent_study": "reward_study_v1",
+      "parent_selected_additional_steps": 1048576,
+      "lineage_steps": 2097152
+    }
+  },
+  "additional_steps_per_run": 1048576,
+  "domain": "randomized",
+  "distributions": {
+    "uniform": {
+      "nominal_probability": 0.25,
+      "wind_low": 0.0,
+      "wind_high": 20.0,
+      "turbulence_low": 0.0,
+      "turbulence_high": 2.0
+    },
+    "focused": {
+      "nominal_probability": 0.25,
+      "full_range_probability": 0.5,
+      "medium_strong_probability": 0.25,
+      "wind_low": 0.0,
+      "wind_high": 20.0,
+      "turbulence_low": 0.0,
+      "turbulence_high": 2.0,
+      "focused_wind_low": 10.0,
+      "focused_wind_high": 20.0,
+      "focused_turbulence_low": 1.0,
+      "focused_turbulence_high": 2.0
+    }
+  },
+  "fixed_learning_rate": 0.0003,
+  "primary": "physical_pad_success in wind(15,1.5)",
+  "success_definition": "natural stable termination, no collision/out of bounds, center in physical pad, both actual ground contacts",
+  "validation": {
+    "seed_start": 14000,
+    "episodes": 50,
+    "scenarios": [
+      "nominal",
+      "wind",
+      "wind_only_20"
+    ],
+    "every": 65536,
+    "selection": "physical-pad",
+    "rule": "nominal>=0.90: (1,wind_mean,nominal,original_return); otherwise (0,nominal,wind_mean,original_return); first wins ties"
+  },
+  "final_test": {
+    "seed_start": 75000,
+    "episodes_per_policy_scenario": 100,
+    "scenarios": {
+      "nominal": {},
+      "wind": {
+        "enable_wind": true,
+        "wind_power": 15.0,
+        "turbulence_power": 1.5
+      },
+      "wind_only_5": {
+        "enable_wind": true,
+        "wind_power": 5.0,
+        "turbulence_power": 0.0
+      },
+      "wind_only_10": {
+        "enable_wind": true,
+        "wind_power": 10.0,
+        "turbulence_power": 0.0
+      },
+      "wind_only_15": {
+        "enable_wind": true,
+        "wind_power": 15.0,
+        "turbulence_power": 0.0
+      },
+      "wind_only_20": {
+        "enable_wind": true,
+        "wind_power": 20.0,
+        "turbulence_power": 0.0
+      },
+      "turbulence_only_0.5": {
+        "enable_wind": true,
+        "wind_power": 0.0,
+        "turbulence_power": 0.5
+      },
+      "turbulence_only_1": {
+        "enable_wind": true,
+        "wind_power": 0.0,
+        "turbulence_power": 1.0
+      },
+      "turbulence_only_1.5": {
+        "enable_wind": true,
+        "wind_power": 0.0,
+        "turbulence_power": 1.5
+      },
+      "turbulence_only_2": {
+        "enable_wind": true,
+        "wind_power": 0.0,
+        "turbulence_power": 2.0
+      },
+      "combined_20_2": {
+        "enable_wind": true,
+        "wind_power": 20.0,
+        "turbulence_power": 2.0
+      }
+    },
+    "evaluation_reward": "original, unshaped in contact-v1"
+  },
+  "demos": {
+    "training_seed": 42,
+    "episode_seed": 81000,
+    "scenarios": [
+      "nominal",
+      "wind",
+      "combined_20_2"
+    ],
+    "selection": "fixed before test; no success filtering"
+  },
+  "engineering_targets": {
+    "primary_improvement_pp": 5,
+    "nominal_drop_limit_pp": 3,
+    "positive_training_pairs_min": 2
+  },
+  "policies": [
+    {
+      "name": "uniform_seed42",
+      "group": "uniform",
+      "training_seed": 42,
+      "kind": "ppo",
+      "reward_version": "goal-v1",
+      "wind_distribution": "uniform",
+      "model": "artifacts/wind_focus_v1/runs/uniform_seed42/best_model.zip"
+    },
+    {
+      "name": "focused_seed42",
+      "group": "focused",
+      "training_seed": 42,
+      "kind": "ppo",
+      "reward_version": "goal-v1",
+      "wind_distribution": "focused-v1",
+      "model": "artifacts/wind_focus_v1/runs/focused_seed42/best_model.zip"
+    },
+    {
+      "name": "uniform_seed43",
+      "group": "uniform",
+      "training_seed": 43,
+      "kind": "ppo",
+      "reward_version": "goal-v1",
+      "wind_distribution": "uniform",
+      "model": "artifacts/wind_focus_v1/runs/uniform_seed43/best_model.zip"
+    },
+    {
+      "name": "focused_seed43",
+      "group": "focused",
+      "training_seed": 43,
+      "kind": "ppo",
+      "reward_version": "goal-v1",
+      "wind_distribution": "focused-v1",
+      "model": "artifacts/wind_focus_v1/runs/focused_seed43/best_model.zip"
+    },
+    {
+      "name": "uniform_seed44",
+      "group": "uniform",
+      "training_seed": 44,
+      "kind": "ppo",
+      "reward_version": "goal-v1",
+      "wind_distribution": "uniform",
+      "model": "artifacts/wind_focus_v1/runs/uniform_seed44/best_model.zip"
+    },
+    {
+      "name": "focused_seed44",
+      "group": "focused",
+      "training_seed": 44,
+      "kind": "ppo",
+      "reward_version": "goal-v1",
+      "wind_distribution": "focused-v1",
+      "model": "artifacts/wind_focus_v1/runs/focused_seed44/best_model.zip"
+    },
+    {
+      "name": "heuristic",
+      "group": "heuristic",
+      "kind": "heuristic",
+      "training_seed": null
+    }
+  ]
+}
