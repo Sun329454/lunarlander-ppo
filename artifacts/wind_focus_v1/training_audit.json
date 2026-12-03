@@ -1,0 +1,255 @@
+{
+  "passed": true,
+  "runs": 6,
+  "protocol_sha256": "3a5885193e6d512471f9375b3cf851bed429e1f1c46b7d0505c2bb5f49377b80",
+  "models": {
+    "uniform_seed42": "38882b8fb46ca6c997d5ea55606418ef4385c1114aa9ce7982e002e544dbe9c6",
+    "focused_seed42": "94f0acb2ffe094fe035d73e69772b705636c2a35e294655ad5905583bf1077cd",
+    "uniform_seed43": "17bcd7b926431706f22ab2016dc9b1c179692ccb359ead065ca73a8c7a30c343",
+    "focused_seed43": "14ca3600ad874855464db72629111dedea8a2517807e0ee1efbdc1fbece961c4",
+    "uniform_seed44": "c081d528ce2a8aca708e598a8a9376a1bc7009d03891b34fe77c3f9ca4aafdec",
+    "focused_seed44": "eb75d1c4bd77019f62cb3f7a80eecf4cecf0db38d939fcf163d5e63db505e10d"
+  },
+  "exposure": [
+    {
+      "policy": "uniform_seed42",
+      "group": "uniform",
+      "training_seed": 42,
+      "band": "nominal",
+      "episodes_started": 691,
+      "steps": 235414,
+      "episode_fraction": 0.25054387237128356,
+      "step_fraction": 0.22450828552246094
+    },
+    {
+      "policy": "uniform_seed42",
+      "group": "uniform",
+      "training_seed": 42,
+      "band": "full_range",
+      "episodes_started": 2067,
+      "steps": 813162,
+      "episode_fraction": 0.7494561276287165,
+      "step_fraction": 0.7754917144775391
+    },
+    {
+      "policy": "uniform_seed42",
+      "group": "uniform",
+      "training_seed": 42,
+      "band": "medium_strong",
+      "episodes_started": 0,
+      "steps": 0,
+      "episode_fraction": 0.0,
+      "step_fraction": 0.0
+    },
+    {
+      "policy": "uniform_seed42",
+      "group": "uniform",
+      "training_seed": 42,
+      "band": "hard_corner",
+      "episodes_started": 105,
+      "steps": 41363,
+      "episode_fraction": 0.03807106598984772,
+      "step_fraction": 0.03944683074951172
+    },
+    {
+      "policy": "focused_seed42",
+      "group": "focused",
+      "training_seed": 42,
+      "band": "nominal",
+      "episodes_started": 659,
+      "steps": 242865,
+      "episode_fraction": 0.25258719816021463,
+      "step_fraction": 0.2316141128540039
+    },
+    {
+      "policy": "focused_seed42",
+      "group": "focused",
+      "training_seed": 42,
+      "band": "full_range",
+      "episodes_started": 1333,
+      "steps": 555343,
+      "episode_fraction": 0.5109237255653507,
+      "step_fraction": 0.5296163558959961
+    },
+    {
+      "policy": "focused_seed42",
+      "group": "focused",
+      "training_seed": 42,
+      "band": "medium_strong",
+      "episodes_started": 617,
+      "steps": 250368,
+      "episode_fraction": 0.23648907627443466,
+      "step_fraction": 0.23876953125
+    },
+    {
+      "policy": "focused_seed42",
+      "group": "focused",
+      "training_seed": 42,
+      "band": "hard_corner",
+      "episodes_started": 206,
+      "steps": 76574,
+      "episode_fraction": 0.07895745496358758,
+      "step_fraction": 0.07302665710449219
+    },
+    {
+      "policy": "uniform_seed43",
+      "group": "uniform",
+      "training_seed": 43,
+      "band": "nominal",
+      "episodes_started": 750,
+      "steps": 228063,
+      "episode_fraction": 0.254323499491353,
+      "step_fraction": 0.2174978256225586
+    },
+    {
+      "policy": "uniform_seed43",
+      "group": "uniform",
+      "training_seed": 43,
+      "band": "full_range",
+      "episodes_started": 2199,
+      "steps": 820513,
+      "episode_fraction": 0.745676500508647,
+      "step_fraction": 0.7825021743774414
+    },
+    {
+      "policy": "uniform_seed43",
+      "group": "uniform",
+      "training_seed": 43,
+      "band": "medium_strong",
+      "episodes_started": 0,
+      "steps": 0,
+      "episode_fraction": 0.0,
+      "step_fraction": 0.0
+    },
+    {
+      "policy": "uniform_seed43",
+      "group": "uniform",
+      "training_seed": 43,
+      "band": "hard_corner",
+      "episodes_started": 122,
+      "steps": 43696,
+      "episode_fraction": 0.04136995591726009,
+      "step_fraction": 0.0416717529296875
+    },
+    {
+      "policy": "focused_seed43",
+      "group": "focused",
+      "training_seed": 43,
+      "band": "nominal",
+      "episodes_started": 712,
+      "steps": 236585,
+      "episode_fraction": 0.25464949928469244,
+      "step_fraction": 0.22562503814697266
+    },
+    {
+      "policy": "focused_seed43",
+      "group": "focused",
+      "training_seed": 43,
+      "band": "full_range",
+      "episodes_started": 1419,
+      "steps": 542842,
+      "episode_fraction": 0.5075107296137339,
+      "step_fraction": 0.5176944732666016
+    },
+    {
+      "policy": "focused_seed43",
+      "group": "focused",
+      "training_seed": 43,
+      "band": "medium_strong",
+      "episodes_started": 665,
+      "steps": 269149,
+      "episode_fraction": 0.23783977110157367,
+      "step_fraction": 0.2566804885864258
+    },
+    {
+      "policy": "focused_seed43",
+      "group": "focused",
+      "training_seed": 43,
+      "band": "hard_corner",
+      "episodes_started": 239,
+      "steps": 89840,
+      "episode_fraction": 0.08547925608011445,
+      "step_fraction": 0.0856781005859375
+    },
+    {
+      "policy": "uniform_seed44",
+      "group": "uniform",
+      "training_seed": 44,
+      "band": "nominal",
+      "episodes_started": 787,
+      "steps": 255796,
+      "episode_fraction": 0.25518806744487676,
+      "step_fraction": 0.24394607543945312
+    },
+    {
+      "policy": "uniform_seed44",
+      "group": "uniform",
+      "training_seed": 44,
+      "band": "full_range",
+      "episodes_started": 2297,
+      "steps": 792780,
+      "episode_fraction": 0.7448119325551232,
+      "step_fraction": 0.7560539245605469
+    },
+    {
+      "policy": "uniform_seed44",
+      "group": "uniform",
+      "training_seed": 44,
+      "band": "medium_strong",
+      "episodes_started": 0,
+      "steps": 0,
+      "episode_fraction": 0.0,
+      "step_fraction": 0.0
+    },
+    {
+      "policy": "uniform_seed44",
+      "group": "uniform",
+      "training_seed": 44,
+      "band": "hard_corner",
+      "episodes_started": 131,
+      "steps": 43150,
+      "episode_fraction": 0.042477302204928666,
+      "step_fraction": 0.04115104675292969
+    },
+    {
+      "policy": "focused_seed44",
+      "group": "focused",
+      "training_seed": 44,
+      "band": "nominal",
+      "episodes_started": 770,
+      "steps": 270599,
+      "episode_fraction": 0.25379037574159524,
+      "step_fraction": 0.25806331634521484
+    },
+    {
+      "policy": "focused_seed44",
+      "group": "focused",
+      "training_seed": 44,
+      "band": "full_range",
+      "episodes_started": 1525,
+      "steps": 530227,
+      "episode_fraction": 0.502636783124588,
+      "step_fraction": 0.5056638717651367
+    },
+    {
+      "policy": "focused_seed44",
+      "group": "focused",
+      "training_seed": 44,
+      "band": "medium_strong",
+      "episodes_started": 739,
+      "steps": 247750,
+      "episode_fraction": 0.24357284113381675,
+      "step_fraction": 0.23627281188964844
+    },
+    {
+      "policy": "focused_seed44",
+      "group": "focused",
+      "training_seed": 44,
+      "band": "hard_corner",
+      "episodes_started": 263,
+      "steps": 77681,
+      "episode_fraction": 0.08668424522083058,
+      "step_fraction": 0.0740823745727539
+    }
+  ]
+}

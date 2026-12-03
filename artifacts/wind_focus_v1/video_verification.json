@@ -1,0 +1,95 @@
+{
+  "passed": true,
+  "videos": [
+    {
+      "scenario": "combined_20_2",
+      "video": "control",
+      "frames": 174,
+      "fps": 25.0,
+      "size": [
+        600,
+        572
+      ]
+    },
+    {
+      "scenario": "combined_20_2",
+      "video": "dr",
+      "frames": 302,
+      "fps": 25.0,
+      "size": [
+        600,
+        572
+      ]
+    },
+    {
+      "scenario": "combined_20_2",
+      "video": "comparison",
+      "frames": 302,
+      "fps": 25.0,
+      "size": [
+        1200,
+        636
+      ]
+    },
+    {
+      "scenario": "nominal",
+      "video": "control",
+      "frames": 200,
+      "fps": 25.0,
+      "size": [
+        600,
+        572
+      ]
+    },
+    {
+      "scenario": "nominal",
+      "video": "dr",
+      "frames": 225,
+      "fps": 25.0,
+      "size": [
+        600,
+        572
+      ]
+    },
+    {
+      "scenario": "nominal",
+      "video": "comparison",
+      "frames": 225,
+      "fps": 25.0,
+      "size": [
+        1200,
+        636
+      ]
+    },
+    {
+      "scenario": "wind",
+      "video": "control",
+      "frames": 220,
+      "fps": 25.0,
+      "size": [
+        600,
+        572
+      ]
+    },
+    {
+      "scenario": "wind",
+      "video": "dr",
+      "frames": 250,
+      "fps": 25.0,
+      "size": [
+        600,
+        572
+      ]
+    },
+    {
+      "scenario": "wind",
+      "video": "comparison",
+      "frames": 250,
+      "fps": 25.0,
+      "size": [
+        1200,
+        636
+      ]
+    }
+  ]
+}

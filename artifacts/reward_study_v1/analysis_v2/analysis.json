@@ -1,0 +1,28 @@
+{
+  "primary_difference_pp": 2.6666666666666647,
+  "paired_bootstrap_ci95_pp": [
+    -7.000000000000001,
+    13.333333333333334
+  ],
+  "nominal_difference_pp": 2.3333333333333353,
+  "positive_training_pairs": 2,
+  "performance_target_met": false,
+  "baseline_reward": "goal-v1",
+  "historical_control_reward": "original",
+  "smoke": false,
+  "episodes": 7700,
+  "training_audit": {
+    "passed": true,
+    "runs": 6,
+    "protocol_sha256": "0b60b4e9aba0aa91b63ccc0bed1f506f3320ad21bcaa837c0f65bf8bfe91869f",
+    "models": {
+      "original_seed42": "8af8e7144bf448eb99b47097898571acf85c418c0e384f32a121b4c121d1f9ba",
+      "goal_seed42": "2dde4664354d2695ddc327b3051c4142074d9a32db2be91678c4591da4b581b5",
+      "original_seed43": "a3148e05fce7286d83d12a8c7b43972587c17329328b8e419083d2b2befd6bf8",
+      "goal_seed43": "e289c2a28bc4caaf4390e5675d7df7d5664ff5e9df6cf82838622bb66351281a",
+      "original_seed44": "e0f63b2d6f354ba6c1b530ae3fe336727d5d1803a490ce7175516299370ffeb2",
+      "goal_seed44": "05a931a278318dda90c96ed2815081687f860ce438320dc12173fff8413c3ebc"
+    }
+  },
+  "episode_sha256": "fd92a8ab1eb8c24bc699fcbd20ba8d98570057164e2982b3cad144ee17cdf0f3"
+}

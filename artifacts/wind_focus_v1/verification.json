@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "unit_tests_passed": 53,
+  "training_runs": 6,
+  "total_new_training_steps": 6291456,
+  "final_episodes": 7700,
+  "matched_primary_success_counts": {
+    "uniform": 186,
+    "focused": 201,
+    "episodes_per_group": 300
+  },
+  "historical_manifests": {
+    "artifacts\\checks\\SHA256SUMS.txt": 486,
+    "artifacts\\reward_study_v1\\SHA256SUMS.txt": 497
+  },
+  "local_markdown_links_verified": 21,
+  "checkpoint_selection_recomputed": true,
+  "optimizer_continuation_verified": true,
+  "demo_physical_outcomes_and_returns_replayed": true,
+  "videos_verified": 9,
+  "plot_and_video_layout_visually_checked": true,
+  "github_uploaded": false
+}

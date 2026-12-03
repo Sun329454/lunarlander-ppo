@@ -1,0 +1,7 @@
+{
+  "learning_curve.png": "每点验证回合数为 10（来自运行配置）；水平虚线为 200 分。",
+  "test_returns.png": "每组 100 个回合；误差线为回合均值的近似 95% 置信区间。",
+  "success_metrics.png": "每组 100 个回合",
+  "robustness.png": "每组 100 个回合",
+  "decision_trace.png": "位置和速度为环境缩放值，姿态角单位为弧度。"
+}

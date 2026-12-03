@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "episodes": 7700,
+  "performance_target_met": false,
+  "baseline_reward": "goal-v1"
+}

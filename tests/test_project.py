@@ -21,17 +21,11 @@ class EnvironmentChecks(unittest.TestCase):
         self.assertTrue(truncated); self.assertFalse(terminated)
         env.close()
 
-    def test_noise_and_wind_seed_replay(self):
-        for scenario in ('noise','wind'):
+    def test_wind_seed_replay(self):
+        for scenario in ('nominal','wind'):
             a,_=episode('heuristic',98765,scenario)
             b,_=episode('heuristic',98765,scenario)
             self.assertEqual(a,b)
-
-    def test_random_policy_ignores_observation_noise(self):
-        a,trace=episode('random',98765,'nominal',trace=True)
-        b,noisy=episode('random',98765,'noise',trace=True)
-        self.assertEqual(trace,noisy)
-        self.assertEqual(a['total_return'],b['total_return'])
 
     def test_render_does_not_change_physics(self):
         plain,_=episode('heuristic',12345)

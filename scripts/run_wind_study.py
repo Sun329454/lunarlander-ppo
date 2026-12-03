@@ -61,6 +61,7 @@ def main():
         folder.mkdir(parents=True)
         with (folder/'stdout.log').open('w',encoding='utf-8') as out, (folder/'stderr.log').open('w',encoding='utf-8') as err:
             command=[sys.executable,'-u','-m','lunarlander.train','--seed',str(seed),
+                '--reward-version','original','--selection','return',
                 '--domain',domain,'--run-dir',str(folder),'--init-model',str(path),
                 '--steps','1048576','--validation-scenarios','nominal','wind',
                 '--validation-seed-start','11000']

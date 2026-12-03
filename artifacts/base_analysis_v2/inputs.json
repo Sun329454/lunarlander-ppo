@@ -1,0 +1,13 @@
+{
+  "D:\\\u5927\u5b66\u8bfe\u7a0b\\\u5927\u56db\u4e0a\\\u5f3a\u5316\u5b66\u4e60\\Project7_LunarLander\\artifacts\\results\\episodes.csv": "2796bbc2c451d679f4a4aea496f9729b35ca315510bb87d835bb7d7576528940",
+  "D:\\\u5927\u5b66\u8bfe\u7a0b\\\u5927\u56db\u4e0a\\\u5f3a\u5316\u5b66\u4e60\\Project7_LunarLander\\artifacts\\results\\summary.csv": "dbf602d868c31bfa18fd4f94dab597aa8d84b6b601df6aa98e5c739972165682",
+  "D:\\\u5927\u5b66\u8bfe\u7a0b\\\u5927\u56db\u4e0a\\\u5f3a\u5316\u5b66\u4e60\\Project7_LunarLander\\artifacts\\runs\\ppo_seed42\\validation.csv": "995c1625a92a07bace2ac1362a61867fcb30c48eb0424e762fcc01f1454baa75",
+  "D:\\\u5927\u5b66\u8bfe\u7a0b\\\u5927\u56db\u4e0a\\\u5f3a\u5316\u5b66\u4e60\\Project7_LunarLander\\artifacts\\runs\\ppo_seed42\\config.json": "d889eedc04549ffd132ffa39129c0e41fc7c9538b0729fdd3a4b35af6ea0fae1",
+  "D:\\\u5927\u5b66\u8bfe\u7a0b\\\u5927\u56db\u4e0a\\\u5f3a\u5316\u5b66\u4e60\\Project7_LunarLander\\artifacts\\runs\\ppo_seed43\\validation.csv": "9f1c600ce5d068a2a8dc74cd136e3487bf88441eca714f5e7e521a1118311c4d",
+  "D:\\\u5927\u5b66\u8bfe\u7a0b\\\u5927\u56db\u4e0a\\\u5f3a\u5316\u5b66\u4e60\\Project7_LunarLander\\artifacts\\runs\\ppo_seed43\\config.json": "e31317338d95c1505c3114292039e5f4424e50616ed8ccc7ba1ff9578fcf0ced",
+  "D:\\\u5927\u5b66\u8bfe\u7a0b\\\u5927\u56db\u4e0a\\\u5f3a\u5316\u5b66\u4e60\\Project7_LunarLander\\artifacts\\runs\\ppo_seed44\\validation.csv": "82a0756747919152cf01fdbd2753ad68ff33c88f1209abc42d1da872f0d30b6b",
+  "D:\\\u5927\u5b66\u8bfe\u7a0b\\\u5927\u56db\u4e0a\\\u5f3a\u5316\u5b66\u4e60\\Project7_LunarLander\\artifacts\\runs\\ppo_seed44\\config.json": "756b7d31798b122e4972d7bdba276d8c2eb593930ecc0706cee1c0b9d7d76803",
+  "D:\\\u5927\u5b66\u8bfe\u7a0b\\\u5927\u56db\u4e0a\\\u5f3a\u5316\u5b66\u4e60\\Project7_LunarLander\\artifacts\\runs\\ppo_noentropy_seed42\\validation.csv": "f4b9db14da23eb18c465b7750c3e7cb23b8689eb2d7fefdca63dfe6c506e862c",
+  "D:\\\u5927\u5b66\u8bfe\u7a0b\\\u5927\u56db\u4e0a\\\u5f3a\u5316\u5b66\u4e60\\Project7_LunarLander\\artifacts\\runs\\ppo_noentropy_seed42\\config.json": "22a30809fd047b2aabdc98dd87b7db2fba2dd299f970a4ac6e66e2174535ed10",
+  "D:\\\u5927\u5b66\u8bfe\u7a0b\\\u5927\u56db\u4e0a\\\u5f3a\u5316\u5b66\u4e60\\Project7_LunarLander\\artifacts\\demos\\ppo_seed42_nominal_30000_trace.csv": "c0904e6047ddd70fae8f3062bfa809ceaa28f07e44f35762c2dc169974601a36"
+}

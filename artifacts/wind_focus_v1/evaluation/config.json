@@ -1,0 +1,145 @@
+{
+  "environment_version": "contact-v1",
+  "episodes_per_policy_scenario": 100,
+  "seed_start": 75000,
+  "scenarios": {
+    "nominal": {},
+    "wind": {
+      "enable_wind": true,
+      "wind_power": 15.0,
+      "turbulence_power": 1.5
+    },
+    "wind_only_5": {
+      "enable_wind": true,
+      "wind_power": 5.0,
+      "turbulence_power": 0.0
+    },
+    "wind_only_10": {
+      "enable_wind": true,
+      "wind_power": 10.0,
+      "turbulence_power": 0.0
+    },
+    "wind_only_15": {
+      "enable_wind": true,
+      "wind_power": 15.0,
+      "turbulence_power": 0.0
+    },
+    "wind_only_20": {
+      "enable_wind": true,
+      "wind_power": 20.0,
+      "turbulence_power": 0.0
+    },
+    "turbulence_only_0.5": {
+      "enable_wind": true,
+      "wind_power": 0.0,
+      "turbulence_power": 0.5
+    },
+    "turbulence_only_1": {
+      "enable_wind": true,
+      "wind_power": 0.0,
+      "turbulence_power": 1.0
+    },
+    "turbulence_only_1.5": {
+      "enable_wind": true,
+      "wind_power": 0.0,
+      "turbulence_power": 1.5
+    },
+    "turbulence_only_2": {
+      "enable_wind": true,
+      "wind_power": 0.0,
+      "turbulence_power": 2.0
+    },
+    "combined_20_2": {
+      "enable_wind": true,
+      "wind_power": 20.0,
+      "turbulence_power": 2.0
+    }
+  },
+  "policies": [
+    {
+      "name": "uniform_seed42",
+      "group": "uniform",
+      "training_seed": 42,
+      "kind": "ppo",
+      "reward_version": "goal-v1",
+      "wind_distribution": "uniform",
+      "model": "artifacts/wind_focus_v1/runs/uniform_seed42/best_model.zip",
+      "model_sha256": "38882b8fb46ca6c997d5ea55606418ef4385c1114aa9ce7982e002e544dbe9c6"
+    },
+    {
+      "name": "focused_seed42",
+      "group": "focused",
+      "training_seed": 42,
+      "kind": "ppo",
+      "reward_version": "goal-v1",
+      "wind_distribution": "focused-v1",
+      "model": "artifacts/wind_focus_v1/runs/focused_seed42/best_model.zip",
+      "model_sha256": "94f0acb2ffe094fe035d73e69772b705636c2a35e294655ad5905583bf1077cd"
+    },
+    {
+      "name": "uniform_seed43",
+      "group": "uniform",
+      "training_seed": 43,
+      "kind": "ppo",
+      "reward_version": "goal-v1",
+      "wind_distribution": "uniform",
+      "model": "artifacts/wind_focus_v1/runs/uniform_seed43/best_model.zip",
+      "model_sha256": "17bcd7b926431706f22ab2016dc9b1c179692ccb359ead065ca73a8c7a30c343"
+    },
+    {
+      "name": "focused_seed43",
+      "group": "focused",
+      "training_seed": 43,
+      "kind": "ppo",
+      "reward_version": "goal-v1",
+      "wind_distribution": "focused-v1",
+      "model": "artifacts/wind_focus_v1/runs/focused_seed43/best_model.zip",
+      "model_sha256": "14ca3600ad874855464db72629111dedea8a2517807e0ee1efbdc1fbece961c4"
+    },
+    {
+      "name": "uniform_seed44",
+      "group": "uniform",
+      "training_seed": 44,
+      "kind": "ppo",
+      "reward_version": "goal-v1",
+      "wind_distribution": "uniform",
+      "model": "artifacts/wind_focus_v1/runs/uniform_seed44/best_model.zip",
+      "model_sha256": "c081d528ce2a8aca708e598a8a9376a1bc7009d03891b34fe77c3f9ca4aafdec"
+    },
+    {
+      "name": "focused_seed44",
+      "group": "focused",
+      "training_seed": 44,
+      "kind": "ppo",
+      "reward_version": "goal-v1",
+      "wind_distribution": "focused-v1",
+      "model": "artifacts/wind_focus_v1/runs/focused_seed44/best_model.zip",
+      "model_sha256": "eb75d1c4bd77019f62cb3f7a80eecf4cecf0db38d939fcf163d5e63db505e10d"
+    },
+    {
+      "name": "heuristic",
+      "group": "heuristic",
+      "kind": "heuristic",
+      "training_seed": null
+    }
+  ],
+  "protocol_sha256": "3a5885193e6d512471f9375b3cf851bed429e1f1c46b7d0505c2bb5f49377b80",
+  "git_commit": "1d0e1c029dfb36ab78d6bfc530f43c1fa744585d",
+  "python": "3.13.2",
+  "deterministic_actions": true,
+  "provenance_file": "provenance.json",
+  "git_dirty": true,
+  "versions": {
+    "torch": "2.15.0",
+    "stable-baselines3": "2.9.2",
+    "gymnasium": "1.4.0",
+    "numpy": "2.2.5",
+    "Box2D": "2.3.10",
+    "pandas": "2.3.1",
+    "matplotlib": "3.10.1"
+  },
+  "source_sha256": {
+    "evaluate.py": "e7a57df7c9e205d25f3b8a5822b221cb346cd93bcf2c2c4c820142f490e764c2",
+    "common.py": "538aa4cf4e5a8b30808f4f706c94829d86c42255d8b5068279e6ed4d5fdb78b3"
+  }
+}
