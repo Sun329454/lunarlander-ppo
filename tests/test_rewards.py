@@ -61,6 +61,21 @@ class RewardChecks(unittest.TestCase):
                     self.assertLessEqual(info['training_episode_return'],0.)
         finally:env.close()
 
+    def test_attitude_cost_applies_only_near_ground_in_flight(self):
+        raw = LandingFixture(terminated=False, awake=True, reward=2.)
+        env = LandingReward(raw, 'attitude-v1')
+        env.reset()
+        raw.obs[1], raw.obs[4] = .1, .5
+        self.assertLess(env.step(0)[1], 2.)
+        raw.obs[1] = .5
+        self.assertEqual(env.step(0)[1], 2.)
+        raw.obs[1], raw.obs[6] = .1, 1.
+        self.assertEqual(env.step(0)[1], 2.)
+        raw.obs[6] = 0.
+        raw.terminated, raw.game_over = True, True
+        self.assertEqual(env.step(0)[1], -100.)
+        env.close()
+
     def test_timeout_does_not_receive_success_bonus(self):
         env=LandingReward(LandingFixture(terminated=False,truncated=True,reward=2.5))
         env.reset(); _,reward,_,_,info=env.step(0)

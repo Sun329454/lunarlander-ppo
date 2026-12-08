@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "paired_settings": {
+    "42": true,
+    "43": true,
+    "44": true
+  },
+  "models": {
+    "baseline_seed42": {
+      "path": "artifacts/attitude_v1/runs/baseline_seed42/best_model.zip",
+      "sha256": "eb6189bf243c13e491ae2c3d538c5c03445bbadddd94582adced831ef0e532da",
+      "training_seed": 42,
+      "group": "baseline",
+      "selected_step": 262144
+    },
+    "guided_seed42": {
+      "path": "artifacts/attitude_v1/runs/guided_seed42/best_model.zip",
+      "sha256": "ed713f9279d297c36993c3044fa61bf759ea972d6cf58bb1b5a09fa52845c9b6",
+      "training_seed": 42,
+      "group": "guided",
+      "selected_step": 131072
+    },
+    "baseline_seed43": {
+      "path": "artifacts/attitude_v1/runs/baseline_seed43/best_model.zip",
+      "sha256": "938273ee221b26eb3a985e541b7c1dd1b0898c8c8b1d507563ef1cbd95812a2c",
+      "training_seed": 43,
+      "group": "baseline",
+      "selected_step": 262144
+    },
+    "guided_seed43": {
+      "path": "artifacts/attitude_v1/runs/guided_seed43/best_model.zip",
+      "sha256": "08eb4bffdd97e278e8dd8203e1cad2ef7ca3646f43d28062f9a881b3d96e5ffa",
+      "training_seed": 43,
+      "group": "guided",
+      "selected_step": 262144
+    },
+    "baseline_seed44": {
+      "path": "artifacts/attitude_v1/runs/baseline_seed44/best_model.zip",
+      "sha256": "eab8ba0e6bb037d6c49bebb87179e90c85ed17d7d50952963ee9030aaeedcbff",
+      "training_seed": 44,
+      "group": "baseline",
+      "selected_step": 131072
+    },
+    "guided_seed44": {
+      "path": "artifacts/attitude_v1/runs/guided_seed44/best_model.zip",
+      "sha256": "42e3bf139d2516c07135b2311d0605d3db3987f82200c0b7e42a35e95537d6db",
+      "training_seed": 44,
+      "group": "guided",
+      "selected_step": 262144
+    }
+  }
+}

@@ -15,6 +15,7 @@ from stable_baselines3 import PPO
 from .paths import ROOT
 from .common import make_env, save_csv
 from .descent import DESCENT_CONFIG, descent_reference
+from .rewards import ATTITUDE_CONFIG
 from .friction_diagnostics import contact_episode
 from .provenance import record_provenance
 from .study_reward import read_json, write_json, sha
@@ -25,21 +26,24 @@ def train(args):
     root=args.study.resolve()
     if root.exists(): raise FileExistsError(root)
     seeds=[42,43,44] if not args.smoke else [42]
-    steps=524288 if not args.smoke else 16384
+    attitude=args.candidate=='attitude-v1'
+    steps=(262144 if attitude else 524288) if not args.smoke else 16384
+    primary_scene='combined_20_2' if attitude else 'wind'
     initial={str(s):dict(path=f'artifacts/wind_focus_v1/runs/focused_seed{s}/best_model.zip') for s in seeds}
     for item in initial.values(): item['sha256']=sha(ROOT/item['path'])
-    p=dict(purpose='pilot of learned stabilization/descent guidance; no inference action override',
+    p=dict(purpose=f'paired pilot of {args.candidate}; no inference action override',
         environment_version='friction-v1',wind_distribution='focused-v1',smoke=args.smoke,
         training_seeds=seeds,additional_steps_per_run=steps,initialization=initial,
-        groups={'baseline':'goal-v1','guided':'descent-v1'},guidance=DESCENT_CONFIG,
-        validation=dict(seed_start=98000,episodes=25 if not args.smoke else 2,
+        groups={'baseline':'goal-v1','guided':args.candidate},
+        guidance=ATTITUDE_CONFIG if attitude else DESCENT_CONFIG,
+        validation=dict(seed_start=118000 if attitude else 98000,episodes=25 if not args.smoke else 2,
                         every=131072 if not args.smoke else 16384,
                         scenarios=['nominal','wind','combined_20_2']),
-        test=dict(seed_start=100000 if not args.smoke else 99000,episodes=100 if not args.smoke else 2,
+        test=dict(seed_start=(120000 if attitude else 100000) if not args.smoke else (119000 if attitude else 99000),episodes=100 if not args.smoke else 2,
                   scenarios=['nominal','wind','wind_only_20','combined_20_2']),
         demos=dict(training_seed=42,episode_seed=81000,scenarios=['nominal','wind','combined_20_2']),
         selection='physical-pad; same pre-existing nominal>=90% rule for both groups',
-        acceptance=dict(primary='wind physical_pad_success',minimum_gain_pp=5.,maximum_nominal_loss_pp=3.,
+        acceptance=dict(primary=f'{primary_scene} physical_pad_success',minimum_gain_pp=5.,maximum_nominal_loss_pp=3.,
                         minimum_improved_training_seeds=2,maximum_wind_timeout_increase_pp=3.),
         metric_notes=dict(first_contact_speeds='absolute pre-impact normalized velocity, only episodes with foot contact',
             first_contact_points_in_pad='actual first foot/ground manifold points; no contact counts as failure',
@@ -168,7 +172,8 @@ def evaluate(args):
     per_seed=data.groupby(['scenario','group','training_seed'])[metrics].mean().reset_index()
     aggregate.to_csv(output/'aggregate.csv',index=False,encoding='utf-8-sig')
     per_seed.to_csv(output/'per_seed.csv',index=False,encoding='utf-8-sig')
-    wind=data[data.scenario=='wind'].pivot(index='training_seed',columns=['group','seed'],values='physical_pad_success')
+    primary_scene=p['acceptance']['primary'].split()[0]
+    wind=data[data.scenario==primary_scene].pivot(index='training_seed',columns=['group','seed'],values='physical_pad_success')
     baseline=wind['baseline'].to_numpy(); guided=wind['guided'].to_numpy(); differences=guided-baseline
     rng=np.random.default_rng(20731); boot=[]
     for _ in range(10000):
@@ -178,11 +183,11 @@ def evaluate(args):
     table=aggregate.set_index(['scenario','group'])
     delta=lambda scene,metric:float(table.loc[(scene,'guided'),metric]-table.loc[(scene,'baseline'),metric])
     per_training=differences.mean(axis=1)*100
-    a=p['acceptance']; primary=delta('wind','physical_pad_success')*100
+    a=p['acceptance']; primary=delta(primary_scene,'physical_pad_success')*100
     passed=(primary>=a['minimum_gain_pp']-1e-10 and delta('nominal','physical_pad_success')*100>=-a['maximum_nominal_loss_pp']-1e-10
         and int((per_training>0).sum())>=a['minimum_improved_training_seeds']
-        and delta('wind','timeout')*100<=a['maximum_wind_timeout_increase_pp']+1e-10 and not p['smoke'])
-    result=dict(episodes=len(data),primary_delta_pp=primary,paired_bootstrap_95_pp=ci,
+        and delta(primary_scene,'timeout')*100<=a['maximum_wind_timeout_increase_pp']+1e-10 and not p['smoke'])
+    result=dict(episodes=len(data),primary_scenario=primary_scene,primary_delta_pp=primary,paired_bootstrap_95_pp=ci,
         per_training_seed_delta_pp=dict(zip(map(str,p['training_seeds']),per_training.tolist())),
         engineering_criterion_passed=bool(passed),smoke=p['smoke'],promoted_to_default=False,
         limitation='Pilot with three training seeds; terminal target remains final physical-pad rest, not first-touch success')
@@ -197,6 +202,7 @@ def evaluate(args):
 def main():
     parser=argparse.ArgumentParser(); parser.add_argument('command',choices=['train','evaluate'])
     parser.add_argument('--study',type=Path,required=True); parser.add_argument('--workers',type=int,default=6)
+    parser.add_argument('--candidate',choices=['descent-v1','attitude-v1'],default='descent-v1')
     parser.add_argument('--smoke',action='store_true'); args=parser.parse_args()
     if args.workers<1: parser.error('workers must be positive')
     {'train':train,'evaluate':evaluate}[args.command](args)

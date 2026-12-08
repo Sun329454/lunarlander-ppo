@@ -4,8 +4,20 @@ from .landing import landing_state
 from .contact_env import ALIGNED_ENVIRONMENTS,DEFAULT_ENVIRONMENT
 from .descent import descent_reference, descent_cost, angle_relief_potential
 
-REWARD_VERSIONS = ('original', 'goal-v1', 'descent-v1')
+REWARD_VERSIONS = ('original', 'goal-v1', 'descent-v1', 'attitude-v1')
+ATTITUDE_CONFIG = dict(max_height=0.30, angle_scale=0.35, max_cost=0.50)
 GOAL_REWARD = dict(target_landing=100.0, other_stable_landing=0.0, failure=-100.0)
+
+
+def attitude_cost(observation):
+    """Bounded tilt penalty during low-altitude flight."""
+    _, height, _, _, angle, _, left, right = observation
+    if left or right:
+        return 0.
+    c = ATTITUDE_CONFIG
+    height_weight = max(0., 1. - max(0., float(height)) / c['max_height'])
+    relative_angle = min(1., abs(float(angle)) / c['angle_scale'])
+    return c['max_cost'] * height_weight * relative_angle**2
 
 
 class LandingReward(gym.Wrapper):
@@ -43,6 +55,8 @@ class LandingReward(gym.Wrapper):
                 reward += correction
             self.previous_relief = relief
             info = {**info, **descent_reference(observation), 'descent_correction': correction}
+        if self.reward_version == 'attitude-v1' and not terminated:
+            reward -= attitude_cost(observation)
         if terminated or truncated:
             state = landing_state(self.env.unwrapped, observation, terminated, truncated)
             info = {**info, **state}

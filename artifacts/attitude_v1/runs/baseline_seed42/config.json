@@ -1,0 +1,126 @@
+{
+  "seed": 42,
+  "requested_steps": 262144,
+  "n_envs": 16,
+  "n_steps": 1024,
+  "batch_size": 64,
+  "n_epochs": 4,
+  "gamma": 0.999,
+  "gae_lambda": 0.98,
+  "learning_rate": 0.0003,
+  "clip_range": 0.2,
+  "ent_coef": 0.01,
+  "vf_coef": 0.5,
+  "max_grad_norm": 0.5,
+  "policy": "MlpPolicy",
+  "net_arch": {
+    "pi": [
+      64,
+      64
+    ],
+    "vf": [
+      64,
+      64
+    ]
+  },
+  "activation": "Tanh",
+  "env": "LunarLanderFriction-v1",
+  "contact_parameters": {
+    "terrain_friction": 2.0,
+    "leg_friction": 2.0,
+    "leg_restitution": 0.0,
+    "contact_mode": "finite Coulomb friction; no position lock"
+  },
+  "environment_version": "friction-v1",
+  "device": "cpu",
+  "domain": "randomized",
+  "reward_version": "goal-v1",
+  "terminal_reward": {
+    "target_landing": 100.0,
+    "other_stable_landing": 0.0,
+    "failure": -100.0
+  },
+  "attitude_guidance": null,
+  "descent_guidance": null,
+  "evaluation_reward": "original reward in the same environment; unshaped",
+  "randomization": {
+    "nominal_probability": 0.25,
+    "full_range_probability": 0.5,
+    "medium_strong_probability": 0.25,
+    "wind_low": 0.0,
+    "wind_high": 20.0,
+    "turbulence_low": 0.0,
+    "turbulence_high": 2.0,
+    "focused_wind_low": 10.0,
+    "focused_wind_high": 20.0,
+    "focused_turbulence_low": 1.0,
+    "focused_turbulence_high": 2.0
+  },
+  "wind_distribution": "focused-v1",
+  "initialization": {
+    "path": "/Users/cathy/Documents/\u5927\u56db\u4e0a/RL/lunarlander-ppo/artifacts/wind_focus_v1/runs/focused_seed42/best_model.zip",
+    "sha256": "94f0acb2ffe094fe035d73e69772b705636c2a35e294655ad5905583bf1077cd",
+    "retains_optimizer": true
+  },
+  "validation_seeds": [
+    118000,
+    118001,
+    118002,
+    118003,
+    118004,
+    118005,
+    118006,
+    118007,
+    118008,
+    118009,
+    118010,
+    118011,
+    118012,
+    118013,
+    118014,
+    118015,
+    118016,
+    118017,
+    118018,
+    118019,
+    118020,
+    118021,
+    118022,
+    118023,
+    118024
+  ],
+  "validation_scenarios": [
+    "nominal",
+    "wind",
+    "combined_20_2"
+  ],
+  "selection": "physical-pad",
+  "selection_rule": "nominal>=0.90: (1,wind_mean,nominal,original_return); otherwise (0,nominal,wind_mean,original_return); first wins ties",
+  "validation_phase": "post_update",
+  "validation_every": 131072,
+  "normalize_observations": false,
+  "normalize_rewards": false,
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "python": "3.11.15",
+  "versions": {
+    "torch": "2.15.0",
+    "stable-baselines3": "2.9.2",
+    "gymnasium": "1.4.0",
+    "numpy": "2.2.5",
+    "Box2D": "2.3.10"
+  },
+  "git_commit": "f656ed1d95ca5a1109f70d4b1bfac98e0df227c0",
+  "git_dirty": true,
+  "source_provenance": "provenance.json",
+  "source_sha256": {
+    "train.py": "8b59f02b1fb4b904abbe7ae5a21cabcaa1179dcf901aa3120edbbd1b03387716",
+    "randomization.py": "a157fba1036a2717b2a1fdc764d72f232ee604bba37798823244b0afe03cd7c2",
+    "common.py": "96ed6d7c174105a2fde8b26c8094f697a83a3df93e2c0afaebee3cd770e57ca4",
+    "contact_env.py": "d22ccd61d5fff6770294e526374680ff94c31f6809cc940837fac19bf95e9d41",
+    "rewards.py": "656c87489cd7718b3797f8f0a3090d5264753cedebb008a18d869127a59a619e",
+    "landing.py": "40b336bf607d634ca710ac9745de493b2a3b9ae3be78b7a45f051496d1626108",
+    "wind_focus.py": "e8c4cd8d45e335223d953ffa8f7f58fc67dddd0817d89242f6cc6d2b2ce25719",
+    "descent.py": "326712788f9db878eab6972555976581add77d4e4d74a84f7753fc81fdb4e1a2"
+  },
+  "initial_model_timesteps": 458752
+}
