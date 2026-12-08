@@ -76,6 +76,29 @@ class RewardChecks(unittest.TestCase):
         self.assertEqual(env.step(0)[1], -100.)
         env.close()
 
+    def test_lateral_cost_is_bounded_and_only_applies_outside_pad_in_low_flight(self):
+        raw = LandingFixture(terminated=False, awake=True, reward=2.)
+        raw.helipad_x1, raw.helipad_x2 = 9., 11.
+        env = LandingReward(raw, 'lateral-v1')
+        env.reset()
+        raw.obs[1] = .1
+        raw.obs[0] = .05  # The fixture's platform spans [-.1, .1] in observation units.
+        self.assertEqual(env.step(0)[1], 2.)
+        raw.obs[0] = .4
+        low = env.step(0)[1]
+        self.assertGreaterEqual(low, 1.)
+        self.assertLess(low, 2.)
+        raw.obs[0] = -.4
+        self.assertEqual(env.step(0)[1], low)
+        raw.obs[1] = .5
+        self.assertEqual(env.step(0)[1], 2.)
+        raw.obs[1], raw.obs[6] = .1, 1.
+        self.assertEqual(env.step(0)[1], 2.)
+        raw.obs[6] = 0.
+        raw.terminated, raw.game_over = True, True
+        self.assertEqual(env.step(0)[1], -100.)
+        env.close()
+
     def test_timeout_does_not_receive_success_bonus(self):
         env=LandingReward(LandingFixture(terminated=False,truncated=True,reward=2.5))
         env.reset(); _,reward,_,_,info=env.step(0)

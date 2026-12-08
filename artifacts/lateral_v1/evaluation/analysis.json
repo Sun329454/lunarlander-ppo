@@ -1,0 +1,18 @@
+{
+  "episodes": 2400,
+  "primary_scenario": "combined_20_2",
+  "primary_delta_pp": -1.9999999999999962,
+  "paired_bootstrap_95_pp": [
+    -9.333333333333334,
+    5.666666666666666
+  ],
+  "per_training_seed_delta_pp": {
+    "42": -2.0,
+    "43": 1.0,
+    "44": -5.0
+  },
+  "engineering_criterion_passed": false,
+  "smoke": false,
+  "promoted_to_default": false,
+  "limitation": "Pilot with three training seeds; terminal target remains final physical-pad rest, not first-touch success"
+}

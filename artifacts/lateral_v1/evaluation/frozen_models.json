@@ -1,0 +1,44 @@
+{
+  "baseline_seed42": {
+    "path": "artifacts/lateral_v1/runs/baseline_seed42/best_model.zip",
+    "sha256": "e1fe75b9faa1b396b635882430d713416da699323d8d853c4aeac9208129ac96",
+    "training_seed": 42,
+    "group": "baseline",
+    "selected_step": 262144
+  },
+  "guided_seed42": {
+    "path": "artifacts/lateral_v1/runs/guided_seed42/best_model.zip",
+    "sha256": "e854cc4d6c291a42546ff2e92274f5b4a352195ccea506cfd2c546cc20dd982d",
+    "training_seed": 42,
+    "group": "guided",
+    "selected_step": 262144
+  },
+  "baseline_seed43": {
+    "path": "artifacts/lateral_v1/runs/baseline_seed43/best_model.zip",
+    "sha256": "a7b149d57cc9b2fea13fc36449b8f1de5a19611215c025786930d9d49cb75619",
+    "training_seed": 43,
+    "group": "baseline",
+    "selected_step": 131072
+  },
+  "guided_seed43": {
+    "path": "artifacts/lateral_v1/runs/guided_seed43/best_model.zip",
+    "sha256": "55d8f2d29b73ee780f8e9f586093c898345da79836942d1a84cf601edc950c5d",
+    "training_seed": 43,
+    "group": "guided",
+    "selected_step": 262144
+  },
+  "baseline_seed44": {
+    "path": "artifacts/lateral_v1/runs/baseline_seed44/best_model.zip",
+    "sha256": "b69794969dca7147acd9a555984b03405fd4c59f3a0ba9e52b518074a152bfe4",
+    "training_seed": 44,
+    "group": "baseline",
+    "selected_step": 262144
+  },
+  "guided_seed44": {
+    "path": "artifacts/lateral_v1/runs/guided_seed44/best_model.zip",
+    "sha256": "f9cb7c67242aa19a42bc32b9e44ea8a453cadc860e757db26b24220854ca81ee",
+    "training_seed": 44,
+    "group": "guided",
+    "selected_step": 262144
+  }
+}

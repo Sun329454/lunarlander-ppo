@@ -1,11 +1,13 @@
 """Versioned terminal reward alignment, with original-return accounting."""
 import gymnasium as gym
+from gymnasium.envs.box2d.lunar_lander import SCALE, VIEWPORT_W
 from .landing import landing_state
 from .contact_env import ALIGNED_ENVIRONMENTS,DEFAULT_ENVIRONMENT
 from .descent import descent_reference, descent_cost, angle_relief_potential
 
-REWARD_VERSIONS = ('original', 'goal-v1', 'descent-v1', 'attitude-v1')
+REWARD_VERSIONS = ('original', 'goal-v1', 'descent-v1', 'attitude-v1', 'lateral-v1')
 ATTITUDE_CONFIG = dict(max_height=0.30, angle_scale=0.35, max_cost=0.50)
+LATERAL_CONFIG = dict(max_height=0.45, excess_scale=0.15, max_cost=1.0)
 GOAL_REWARD = dict(target_landing=100.0, other_stable_landing=0.0, failure=-100.0)
 
 
@@ -18,6 +20,23 @@ def attitude_cost(observation):
     height_weight = max(0., 1. - max(0., float(height)) / c['max_height'])
     relative_angle = min(1., abs(float(angle)) / c['angle_scale'])
     return c['max_cost'] * height_weight * relative_angle**2
+
+
+def pad_bounds_normalized(raw):
+    half_width = VIEWPORT_W / SCALE / 2
+    return (raw.helipad_x1 / half_width - 1, raw.helipad_x2 / half_width - 1)
+
+
+def lateral_cost(observation, bounds):
+    """Charge only for low-altitude flight beyond the platform's lateral bounds."""
+    x, height, *_, left, right = map(float, observation)
+    if left or right:
+        return 0.
+    lower, upper = bounds
+    excess = max(0., lower - x, x - upper)
+    c = LATERAL_CONFIG
+    height_weight = max(0., 1. - max(0., height) / c['max_height'])
+    return c['max_cost'] * height_weight * min(1., excess / c['excess_scale'])**2
 
 
 class LandingReward(gym.Wrapper):
@@ -57,6 +76,8 @@ class LandingReward(gym.Wrapper):
             info = {**info, **descent_reference(observation), 'descent_correction': correction}
         if self.reward_version == 'attitude-v1' and not terminated:
             reward -= attitude_cost(observation)
+        if self.reward_version == 'lateral-v1' and not terminated:
+            reward -= lateral_cost(observation, pad_bounds_normalized(self.env.unwrapped))
         if terminated or truncated:
             state = landing_state(self.env.unwrapped, observation, terminated, truncated)
             info = {**info, **state}

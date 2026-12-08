@@ -15,7 +15,7 @@ from stable_baselines3 import PPO
 from .paths import ROOT
 from .common import make_env, save_csv
 from .descent import DESCENT_CONFIG, descent_reference
-from .rewards import ATTITUDE_CONFIG
+from .rewards import ATTITUDE_CONFIG, LATERAL_CONFIG, pad_bounds_normalized
 from .friction_diagnostics import contact_episode
 from .provenance import record_provenance
 from .study_reward import read_json, write_json, sha
@@ -26,21 +26,27 @@ def train(args):
     root=args.study.resolve()
     if root.exists(): raise FileExistsError(root)
     seeds=[42,43,44] if not args.smoke else [42]
-    attitude=args.candidate=='attitude-v1'
-    steps=(262144 if attitude else 524288) if not args.smoke else 16384
-    primary_scene='combined_20_2' if attitude else 'wind'
+    settings = {
+        'descent-v1': (524288, 'wind', DESCENT_CONFIG, 98000, 100000, 99000),
+        'attitude-v1': (262144, 'combined_20_2', ATTITUDE_CONFIG, 118000, 120000, 119000),
+        'lateral-v1': (262144, 'combined_20_2', LATERAL_CONFIG, 138000, 140000, 139000),
+    }
+    steps, primary_scene, guidance, validation_start, test_start, smoke_start = settings[args.candidate]
+    if args.smoke:
+        steps, test_start = 16384, smoke_start
     initial={str(s):dict(path=f'artifacts/wind_focus_v1/runs/focused_seed{s}/best_model.zip') for s in seeds}
     for item in initial.values(): item['sha256']=sha(ROOT/item['path'])
     p=dict(purpose=f'paired pilot of {args.candidate}; no inference action override',
         environment_version='friction-v1',wind_distribution='focused-v1',smoke=args.smoke,
         training_seeds=seeds,additional_steps_per_run=steps,initialization=initial,
         groups={'baseline':'goal-v1','guided':args.candidate},
-        guidance=ATTITUDE_CONFIG if attitude else DESCENT_CONFIG,
-        validation=dict(seed_start=118000 if attitude else 98000,episodes=25 if not args.smoke else 2,
+        guidance=guidance,
+        validation=dict(seed_start=validation_start,episodes=25 if not args.smoke else 2,
                         every=131072 if not args.smoke else 16384,
                         scenarios=['nominal','wind','combined_20_2']),
-        test=dict(seed_start=(120000 if attitude else 100000) if not args.smoke else (119000 if attitude else 99000),episodes=100 if not args.smoke else 2,
-                  scenarios=['nominal','wind','wind_only_20','combined_20_2']),
+        test=dict(seed_start=test_start,episodes=100 if not args.smoke else 2,
+                  scenarios=['nominal','wind','wind_only_20','combined_20_2'],
+                  **({'approach_heights': [0.30, 0.15]} if args.candidate=='lateral-v1' else {})),
         demos=dict(training_seed=42,episode_seed=81000,scenarios=['nominal','wind','combined_20_2']),
         selection='physical-pad; same pre-existing nominal>=90% rule for both groups',
         acceptance=dict(primary=f'{primary_scene} physical_pad_success',minimum_gain_pp=5.,maximum_nominal_loss_pp=3.,
@@ -87,6 +93,8 @@ def audit(root):
             if done['actual_steps']!=p['additional_steps_per_run']: raise ValueError('Step mismatch')
             if c['reward_version']!=reward or c['initialization']['sha256']!=p['initialization'][str(seed)]['sha256']:
                 raise ValueError('Reward or initial model mismatch')
+            if reward == 'lateral-v1' and c.get('lateral_guidance') != p['guidance']:
+                raise ValueError('Lateral reward parameters differ from the protocol')
             history=pd.read_csv(folder/'validation.csv'); entries=[]
             v=p['validation']
             expected={(s,n) for s in v['scenarios'] for n in range(v['seed_start'],v['seed_start']+v['episodes'])}
@@ -118,17 +126,30 @@ def evaluate_one(task):
     path=ROOT/spec['path']
     if sha(path)!=spec['sha256']: raise ValueError('Frozen model changed')
     policy=PPO.load(path,device='cpu'); rows=[]
+    approach_heights = test.get('approach_heights', ())
     for scene in test['scenarios']:
         env=make_env(scene,environment_version=version)
         try:
             for seed in range(test['seed_start'],test['seed_start']+test['episodes']):
                 telemetry=dict(hover_steps=0,precontact_steps=0,alignment_steps=0,velocity_error_sum=0.)
                 contacted=False
+                prior_height = None
+                crossings = {}
                 def observe(environment,row):
-                    nonlocal contacted
+                    nonlocal contacted, prior_height
                     obs=[row[k] for k in ('x','y','vx','vy','angle','angular_velocity','left_contact','right_contact')]
                     contacted=contacted or bool(obs[6] or obs[7])
                     if contacted: return
+                    for height in approach_heights:
+                        if (height not in crossings and prior_height is not None
+                                and prior_height > height >= obs[1]):
+                            lower, upper = pad_bounds_normalized(environment.unwrapped)
+                            error = obs[0] - (lower + upper) / 2
+                            crossings[height] = (
+                                abs(error), int(error * obs[2] > 0),
+                                int(not lower <= obs[0] <= upper), row['step'],
+                            )
+                    prior_height = obs[1]
                     ref=descent_reference(obs)
                     telemetry['precontact_steps']+=1
                     telemetry['alignment_steps']+=int(ref['guidance_phase']=='align')
@@ -143,6 +164,17 @@ def evaluate_one(task):
                     first_contact_abs_angle=abs(record['first_contact_angle']) if record['first_contact_angle'] is not None else None,
                     had_foot_contact=int(record['first_contact_step'] is not None),
                     first_touch_on_pad=int(record['first_contact_points_in_pad']==1))
+                for height in approach_heights:
+                    suffix = f'{round(100 * height):02d}'
+                    error, outward, outside, _ = crossings.get(height, (None,) * 4)
+                    record.update({f'crossed_{suffix}': int(height in crossings),
+                                   f'x_error_{suffix}': error, f'outward_{suffix}': outward,
+                                   f'outside_{suffix}': outside})
+                if approach_heights:
+                    high, low = approach_heights
+                    paired = high in crossings and low in crossings and crossings[high][3] < crossings[low][3]
+                    record['paired_crossings'] = int(paired)
+                    record['x_error_grew'] = int(crossings[low][0] > crossings[high][0]) if paired else None
                 rows.append(record)
         finally: env.close()
     return rows
@@ -168,6 +200,10 @@ def evaluate(args):
     metrics=['physical_pad_success','first_touch_on_pad','crashed','timeout','length','fuel_penalty',
         'hover_seconds','alignment_seconds','mean_reference_vy_error','first_contact_abs_vx',
         'first_contact_abs_vy','first_contact_abs_angle','had_foot_contact','liftoff_events','contact_slip_estimate_m']
+    if p['test'].get('approach_heights'):
+        metrics.extend(['crossed_30', 'x_error_30', 'outward_30', 'outside_30',
+                        'crossed_15', 'x_error_15', 'outward_15', 'outside_15',
+                        'paired_crossings', 'x_error_grew'])
     aggregate=data.groupby(['scenario','group'])[metrics].mean().reset_index()
     per_seed=data.groupby(['scenario','group','training_seed'])[metrics].mean().reset_index()
     aggregate.to_csv(output/'aggregate.csv',index=False,encoding='utf-8-sig')
@@ -202,7 +238,7 @@ def evaluate(args):
 def main():
     parser=argparse.ArgumentParser(); parser.add_argument('command',choices=['train','evaluate'])
     parser.add_argument('--study',type=Path,required=True); parser.add_argument('--workers',type=int,default=6)
-    parser.add_argument('--candidate',choices=['descent-v1','attitude-v1'],default='descent-v1')
+    parser.add_argument('--candidate',choices=['descent-v1','attitude-v1','lateral-v1'],default='descent-v1')
     parser.add_argument('--smoke',action='store_true'); args=parser.parse_args()
     if args.workers<1: parser.error('workers must be positive')
     {'train':train,'evaluate':evaluate}[args.command](args)
