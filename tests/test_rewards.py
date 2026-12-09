@@ -99,6 +99,30 @@ class RewardChecks(unittest.TestCase):
         self.assertEqual(env.step(0)[1], -100.)
         env.close()
 
+    def test_outward_cost_distinguishes_velocity_direction_inside_pad(self):
+        raw = LandingFixture(terminated=False, awake=True, reward=2.)
+        raw.helipad_x1, raw.helipad_x2 = 8., 12.
+        env = LandingReward(raw, 'outward-v1')
+        env.reset()
+        raw.obs[0], raw.obs[1], raw.obs[2] = .15, .15, .25
+        outbound = env.step(0)[1]
+        self.assertGreater(outbound, 1.)
+        self.assertLess(outbound, 2.)
+        raw.obs[0], raw.obs[2] = -.15, -.25
+        self.assertAlmostEqual(env.step(0)[1], outbound)
+        raw.obs[2] = .25
+        self.assertEqual(env.step(0)[1], 2.)
+        raw.obs[0] = .05
+        self.assertEqual(env.step(0)[1], 2.)
+        raw.obs[0], raw.obs[1] = .15, .5
+        self.assertEqual(env.step(0)[1], 2.)
+        raw.obs[1], raw.obs[6] = .15, 1.
+        self.assertEqual(env.step(0)[1], 2.)
+        raw.obs[6] = 0.
+        raw.terminated, raw.game_over = True, True
+        self.assertEqual(env.step(0)[1], -100.)
+        env.close()
+
     def test_timeout_does_not_receive_success_bonus(self):
         env=LandingReward(LandingFixture(terminated=False,truncated=True,reward=2.5))
         env.reset(); _,reward,_,_,info=env.step(0)

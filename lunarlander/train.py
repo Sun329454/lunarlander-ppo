@@ -18,7 +18,7 @@ from .contact_env import ENVIRONMENT_IDS,ENVIRONMENT_VERSIONS,ALIGNED_ENVIRONMEN
 from .paths import RUNS_DIR
 from .provenance import record_provenance
 from .measurement import measured_episode
-from .rewards import ATTITUDE_CONFIG, LATERAL_CONFIG, REWARD_VERSIONS, GOAL_REWARD, make_training_env
+from .rewards import ATTITUDE_CONFIG, LATERAL_CONFIG, OUTWARD_CONFIG, REWARD_VERSIONS, GOAL_REWARD, make_training_env
 from .stratified import selection_key
 from .wind_focus import WIND_DISTRIBUTIONS, distribution_config
 from .descent import DESCENT_CONFIG
@@ -125,6 +125,7 @@ def main():
         env=ENVIRONMENT_IDS[a.environment_version],contact_parameters=contact_parameters(a.environment_version),
         environment_version=a.environment_version,device='cpu', domain=a.domain,
         reward_version=a.reward_version, terminal_reward=GOAL_REWARD if a.reward_version!='original' else None,
+        outward_guidance=OUTWARD_CONFIG if a.reward_version=='outward-v1' else None,
         lateral_guidance=LATERAL_CONFIG if a.reward_version=='lateral-v1' else None,
         attitude_guidance=ATTITUDE_CONFIG if a.reward_version=='attitude-v1' else None,
         descent_guidance=DESCENT_CONFIG if a.reward_version=='descent-v1' else None,

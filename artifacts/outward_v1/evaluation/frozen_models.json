@@ -1,0 +1,44 @@
+{
+  "baseline_seed42": {
+    "path": "artifacts/outward_v1/runs/baseline_seed42/best_model.zip",
+    "sha256": "c97821404effd38556b3f91af404c11ad1800f9954a5bfdd2022a5d1aedda60e",
+    "training_seed": 42,
+    "group": "baseline",
+    "selected_step": 262144
+  },
+  "guided_seed42": {
+    "path": "artifacts/outward_v1/runs/guided_seed42/best_model.zip",
+    "sha256": "bdea3b8ef8042fd265772506568bbfbb2a40efa83db3e64a7c27fcf9ca2a4e88",
+    "training_seed": 42,
+    "group": "guided",
+    "selected_step": 262144
+  },
+  "baseline_seed43": {
+    "path": "artifacts/outward_v1/runs/baseline_seed43/best_model.zip",
+    "sha256": "a4fec9a859d772c9b0a5819c831d580e2c6b6e3cb4c0de2234121b934cbe1a5b",
+    "training_seed": 43,
+    "group": "baseline",
+    "selected_step": 131072
+  },
+  "guided_seed43": {
+    "path": "artifacts/outward_v1/runs/guided_seed43/best_model.zip",
+    "sha256": "c9ead9a0d056c084cc944a87169987e8dfea7834cea43115e96ad60f6a6cdfc6",
+    "training_seed": 43,
+    "group": "guided",
+    "selected_step": 131072
+  },
+  "baseline_seed44": {
+    "path": "artifacts/outward_v1/runs/baseline_seed44/best_model.zip",
+    "sha256": "4524e89f9d0237a5c9f8cd87b33778ec992bb1d98dc356d1dd1836260e16491e",
+    "training_seed": 44,
+    "group": "baseline",
+    "selected_step": 131072
+  },
+  "guided_seed44": {
+    "path": "artifacts/outward_v1/runs/guided_seed44/best_model.zip",
+    "sha256": "fdce18a4eef9755d28e9f4fc699f382c76b83d5686317a7c9445296043a2491d",
+    "training_seed": 44,
+    "group": "guided",
+    "selected_step": 262144
+  }
+}

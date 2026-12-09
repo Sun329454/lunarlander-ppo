@@ -15,7 +15,8 @@ from stable_baselines3 import PPO
 from .paths import ROOT
 from .common import make_env, save_csv
 from .descent import DESCENT_CONFIG, descent_reference
-from .rewards import ATTITUDE_CONFIG, LATERAL_CONFIG, pad_bounds_normalized
+from .rewards import (ATTITUDE_CONFIG, LATERAL_CONFIG, OUTWARD_CONFIG,
+                      outward_components, pad_bounds_normalized)
 from .friction_diagnostics import contact_episode
 from .provenance import record_provenance
 from .study_reward import read_json, write_json, sha
@@ -30,6 +31,7 @@ def train(args):
         'descent-v1': (524288, 'wind', DESCENT_CONFIG, 98000, 100000, 99000),
         'attitude-v1': (262144, 'combined_20_2', ATTITUDE_CONFIG, 118000, 120000, 119000),
         'lateral-v1': (262144, 'combined_20_2', LATERAL_CONFIG, 138000, 140000, 139000),
+        'outward-v1': (262144, 'combined_20_2', OUTWARD_CONFIG, 158000, 160000, 159000),
     }
     steps, primary_scene, guidance, validation_start, test_start, smoke_start = settings[args.candidate]
     if args.smoke:
@@ -46,7 +48,7 @@ def train(args):
                         scenarios=['nominal','wind','combined_20_2']),
         test=dict(seed_start=test_start,episodes=100 if not args.smoke else 2,
                   scenarios=['nominal','wind','wind_only_20','combined_20_2'],
-                  **({'approach_heights': [0.30, 0.15]} if args.candidate=='lateral-v1' else {})),
+                  **({'approach_heights': [0.30, 0.15]} if args.candidate in ('lateral-v1', 'outward-v1') else {})),
         demos=dict(training_seed=42,episode_seed=81000,scenarios=['nominal','wind','combined_20_2']),
         selection='physical-pad; same pre-existing nominal>=90% rule for both groups',
         acceptance=dict(primary=f'{primary_scene} physical_pad_success',minimum_gain_pp=5.,maximum_nominal_loss_pp=3.,
@@ -95,6 +97,8 @@ def audit(root):
                 raise ValueError('Reward or initial model mismatch')
             if reward == 'lateral-v1' and c.get('lateral_guidance') != p['guidance']:
                 raise ValueError('Lateral reward parameters differ from the protocol')
+            if reward == 'outward-v1' and c.get('outward_guidance') != p['guidance']:
+                raise ValueError('Outward reward parameters differ from the protocol')
             history=pd.read_csv(folder/'validation.csv'); entries=[]
             v=p['validation']
             expected={(s,n) for s in v['scenarios'] for n in range(v['seed_start'],v['seed_start']+v['episodes'])}
@@ -145,9 +149,11 @@ def evaluate_one(task):
                                 and prior_height > height >= obs[1]):
                             lower, upper = pad_bounds_normalized(environment.unwrapped)
                             error = obs[0] - (lower + upper) / 2
+                            edge, speed = outward_components(obs[0], obs[2], (lower, upper))
                             crossings[height] = (
                                 abs(error), int(error * obs[2] > 0),
                                 int(not lower <= obs[0] <= upper), row['step'],
+                                int(edge > 0 and speed > 0), speed if edge > 0 else 0.,
                             )
                     prior_height = obs[1]
                     ref=descent_reference(obs)
@@ -166,10 +172,11 @@ def evaluate_one(task):
                     first_touch_on_pad=int(record['first_contact_points_in_pad']==1))
                 for height in approach_heights:
                     suffix = f'{round(100 * height):02d}'
-                    error, outward, outside, _ = crossings.get(height, (None,) * 4)
+                    error, outward, outside, _, edge_outward, edge_speed = crossings.get(height, (None,) * 6)
                     record.update({f'crossed_{suffix}': int(height in crossings),
                                    f'x_error_{suffix}': error, f'outward_{suffix}': outward,
-                                   f'outside_{suffix}': outside})
+                                   f'outside_{suffix}': outside, f'edge_outward_{suffix}': edge_outward,
+                                   f'edge_outward_speed_{suffix}': edge_speed})
                 if approach_heights:
                     high, low = approach_heights
                     paired = high in crossings and low in crossings and crossings[high][3] < crossings[low][3]
@@ -203,7 +210,9 @@ def evaluate(args):
     if p['test'].get('approach_heights'):
         metrics.extend(['crossed_30', 'x_error_30', 'outward_30', 'outside_30',
                         'crossed_15', 'x_error_15', 'outward_15', 'outside_15',
-                        'paired_crossings', 'x_error_grew'])
+                        'paired_crossings', 'x_error_grew',
+                        'edge_outward_30', 'edge_outward_speed_30',
+                        'edge_outward_15', 'edge_outward_speed_15'])
     aggregate=data.groupby(['scenario','group'])[metrics].mean().reset_index()
     per_seed=data.groupby(['scenario','group','training_seed'])[metrics].mean().reset_index()
     aggregate.to_csv(output/'aggregate.csv',index=False,encoding='utf-8-sig')
@@ -238,7 +247,7 @@ def evaluate(args):
 def main():
     parser=argparse.ArgumentParser(); parser.add_argument('command',choices=['train','evaluate'])
     parser.add_argument('--study',type=Path,required=True); parser.add_argument('--workers',type=int,default=6)
-    parser.add_argument('--candidate',choices=['descent-v1','attitude-v1','lateral-v1'],default='descent-v1')
+    parser.add_argument('--candidate',choices=['descent-v1','attitude-v1','lateral-v1','outward-v1'],default='descent-v1')
     parser.add_argument('--smoke',action='store_true'); args=parser.parse_args()
     if args.workers<1: parser.error('workers must be positive')
     {'train':train,'evaluate':evaluate}[args.command](args)

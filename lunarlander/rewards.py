@@ -5,9 +5,10 @@ from .landing import landing_state
 from .contact_env import ALIGNED_ENVIRONMENTS,DEFAULT_ENVIRONMENT
 from .descent import descent_reference, descent_cost, angle_relief_potential
 
-REWARD_VERSIONS = ('original', 'goal-v1', 'descent-v1', 'attitude-v1', 'lateral-v1')
+REWARD_VERSIONS = ('original', 'goal-v1', 'descent-v1', 'attitude-v1', 'lateral-v1', 'outward-v1')
 ATTITUDE_CONFIG = dict(max_height=0.30, angle_scale=0.35, max_cost=0.50)
 LATERAL_CONFIG = dict(max_height=0.45, excess_scale=0.15, max_cost=1.0)
+OUTWARD_CONFIG = dict(max_height=0.45, edge_start_fraction=0.5, speed_scale=0.35, max_cost=1.0)
 GOAL_REWARD = dict(target_landing=100.0, other_stable_landing=0.0, failure=-100.0)
 
 
@@ -37,6 +38,28 @@ def lateral_cost(observation, bounds):
     c = LATERAL_CONFIG
     height_weight = max(0., 1. - max(0., height) / c['max_height'])
     return c['max_cost'] * height_weight * min(1., excess / c['excess_scale'])**2
+
+
+def outward_components(x, vx, bounds):
+    """Return boundary weight and positive outward speed in observation units."""
+    lower, upper = bounds
+    half_width = (upper - lower) / 2
+    offset = x - (lower + upper) / 2
+    fraction = OUTWARD_CONFIG['edge_start_fraction']
+    edge_weight = max(0., min(1., (abs(offset) / half_width - fraction) / (1. - fraction)))
+    outward_speed = max(0., vx if offset >= 0. else -vx)
+    return edge_weight, outward_speed
+
+
+def outward_cost(observation, bounds):
+    """Penalize flying outward near either edge, including just inside the pad."""
+    x, height, vx, _, _, _, left, right = map(float, observation)
+    if left or right:
+        return 0.
+    edge_weight, outward_speed = outward_components(x, vx, bounds)
+    c = OUTWARD_CONFIG
+    height_weight = max(0., 1. - max(0., height) / c['max_height'])
+    return c['max_cost'] * height_weight * edge_weight * min(1., outward_speed / c['speed_scale'])**2
 
 
 class LandingReward(gym.Wrapper):
@@ -78,6 +101,8 @@ class LandingReward(gym.Wrapper):
             reward -= attitude_cost(observation)
         if self.reward_version == 'lateral-v1' and not terminated:
             reward -= lateral_cost(observation, pad_bounds_normalized(self.env.unwrapped))
+        if self.reward_version == 'outward-v1' and not terminated:
+            reward -= outward_cost(observation, pad_bounds_normalized(self.env.unwrapped))
         if terminated or truncated:
             state = landing_state(self.env.unwrapped, observation, terminated, truncated)
             info = {**info, **state}
