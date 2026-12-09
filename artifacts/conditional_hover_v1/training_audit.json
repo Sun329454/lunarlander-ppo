@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "paired_settings": {
+    "42": true,
+    "43": true,
+    "44": true
+  },
+  "models": {
+    "baseline_seed42": {
+      "path": "artifacts/conditional_hover_v1/runs/baseline_seed42/best_model.zip",
+      "sha256": "bd7446e1c5c1f82ba081802afbbebaf97a6721663bb8b34dbf615531dccd62e0",
+      "training_seed": 42,
+      "group": "baseline",
+      "selected_step": 262144
+    },
+    "guided_seed42": {
+      "path": "artifacts/conditional_hover_v1/runs/guided_seed42/best_model.zip",
+      "sha256": "e7fc55cf48afdf0f4f0447561e84e2c65453e98a2d54ec1a7edb390992e970fe",
+      "training_seed": 42,
+      "group": "guided",
+      "selected_step": 131072
+    },
+    "baseline_seed43": {
+      "path": "artifacts/conditional_hover_v1/runs/baseline_seed43/best_model.zip",
+      "sha256": "01a0eac1ce615728fc38c762176ccee8213e9a28af1b47a31b4b7880ccfb867c",
+      "training_seed": 43,
+      "group": "baseline",
+      "selected_step": 131072
+    },
+    "guided_seed43": {
+      "path": "artifacts/conditional_hover_v1/runs/guided_seed43/best_model.zip",
+      "sha256": "1b724b2565fb5453e4a4d41a53fbf72b4deef136bcba365600790a27de4f60b6",
+      "training_seed": 43,
+      "group": "guided",
+      "selected_step": 262144
+    },
+    "baseline_seed44": {
+      "path": "artifacts/conditional_hover_v1/runs/baseline_seed44/best_model.zip",
+      "sha256": "917b8a7f7b915e7fc83b0e2c923f55bf066dc274a3d00f2321ca02290b6e4fe0",
+      "training_seed": 44,
+      "group": "baseline",
+      "selected_step": 131072
+    },
+    "guided_seed44": {
+      "path": "artifacts/conditional_hover_v1/runs/guided_seed44/best_model.zip",
+      "sha256": "33df759318974db4f97ce957f1d409221c45544b6cbc065346b2396412ed7377",
+      "training_seed": 44,
+      "group": "guided",
+      "selected_step": 131072
+    }
+  }
+}

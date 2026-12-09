@@ -21,22 +21,26 @@ from .measurement import measured_episode
 from .rewards import ATTITUDE_CONFIG, LATERAL_CONFIG, OUTWARD_CONFIG, REWARD_VERSIONS, GOAL_REWARD, make_training_env
 from .stratified import selection_key
 from .wind_focus import WIND_DISTRIBUTIONS, distribution_config
+from .hover import GROUPS as HOVER_GROUPS, HoverWindow
 from .descent import DESCENT_CONFIG
 
 class Validation(BaseCallback):
     def __init__(self, folder, every=65536, scenarios=('nominal',), seed_start=10000, episodes=10,
-                 environment_version='legacy-v3', selection='return'):
+                 environment_version='legacy-v3', selection='return', hover_window=False):
         super().__init__()
         self.folder, self.every, self.next_eval = folder, every, every
         self.history, self.best, self.started = [], None, time.time()
         self.scenarios, self.seed_start, self.episodes = scenarios, seed_start, episodes
         self.environment_version=environment_version
         self.selection=selection
+        self.hover_window=hover_window
 
     def evaluate(self):
         values=[]
         for scenario in self.scenarios:
             env=make_env(scenario,environment_version=self.environment_version)
+            if self.hover_window:
+                env=HoverWindow(env)
             try:
                 values.extend(measured_episode(self.model,seed,scenario,env=env)[0]
                     for seed in range(self.seed_start,self.seed_start+self.episodes))
@@ -128,7 +132,7 @@ def main():
         outward_guidance=OUTWARD_CONFIG if a.reward_version=='outward-v1' else None,
         lateral_guidance=LATERAL_CONFIG if a.reward_version=='lateral-v1' else None,
         attitude_guidance=ATTITUDE_CONFIG if a.reward_version=='attitude-v1' else None,
-        descent_guidance=DESCENT_CONFIG if a.reward_version=='descent-v1' else None,
+        descent_guidance=DESCENT_CONFIG if a.reward_version in ('descent-v1', *HOVER_GROUPS) else None,
         evaluation_reward='original reward in the same environment; unshaped',
         randomization=distribution_config(a.wind_distribution) if a.domain=='randomized' else None,
         wind_distribution=a.wind_distribution if a.domain=='randomized' else None,
@@ -171,7 +175,8 @@ def main():
         config['initial_model_timesteps']=0
     (folder/'config.json').write_text(json.dumps(config, indent=2), encoding='utf-8')
     model.set_logger(configure(str(folder),['csv']))
-    cb=Validation(folder,a.validation_every,a.validation_scenarios,a.validation_seed_start,a.validation_episodes,a.environment_version,a.selection)
+    cb=Validation(folder,a.validation_every,a.validation_scenarios,a.validation_seed_start,a.validation_episodes,a.environment_version,a.selection,
+                  hover_window=a.reward_version in HOVER_GROUPS)
     start=time.time()
     model.learn(total_timesteps=a.steps,callback=cb)
     model.save(folder/'final_model')

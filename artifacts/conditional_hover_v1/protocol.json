@@ -1,0 +1,91 @@
+{
+  "purpose": "paired pilot of hover-v1; no inference action override",
+  "environment_version": "friction-v1",
+  "wind_distribution": "focused-v1",
+  "smoke": false,
+  "training_seeds": [
+    42,
+    43,
+    44
+  ],
+  "additional_steps_per_run": 262144,
+  "initialization": {
+    "42": {
+      "path": "/Users/cathy/Documents/大四上/RL/lunarlander-ppo/artifacts/conditional_hover_v1/initial_seed42.zip",
+      "source": "/Users/cathy/Documents/大四上/RL/lunarlander-ppo/artifacts/descent_v1/runs/guided_seed42/best_model.zip",
+      "source_sha256": "e829c478467f6e7ce1f20f98d427efabc237614c4ce3205364da3dd6816564e3",
+      "sha256": "512b1537b0df86e1e11ebb003608e64a2b11e0e5b983a1fe64da52a85ca3fa5b"
+    },
+    "43": {
+      "path": "/Users/cathy/Documents/大四上/RL/lunarlander-ppo/artifacts/conditional_hover_v1/initial_seed43.zip",
+      "source": "/Users/cathy/Documents/大四上/RL/lunarlander-ppo/artifacts/descent_v1/runs/guided_seed43/best_model.zip",
+      "source_sha256": "f0e35b1b3a42450d0bde35e99c8072bddf51ce047753039a27c7fa6ffb19db67",
+      "sha256": "fadf0c5b4e0836e94243e88882741bbf2f5868cb6770c87e44eec73a0742895d"
+    },
+    "44": {
+      "path": "/Users/cathy/Documents/大四上/RL/lunarlander-ppo/artifacts/conditional_hover_v1/initial_seed44.zip",
+      "source": "/Users/cathy/Documents/大四上/RL/lunarlander-ppo/artifacts/descent_v1/runs/guided_seed44/best_model.zip",
+      "source_sha256": "6589c8d82cc069dbbf9c09f70d0121dffbd7385c890a6118028f739405403c44",
+      "sha256": "a2721a212c5bd313a7fcbf4d422d08b6faf307d26a4c0c2af1f4ea265d22e90b"
+    }
+  },
+  "groups": {
+    "baseline": "hover-control-v1",
+    "guided": "hover-v1"
+  },
+  "guidance": {
+    "low": 0.15,
+    "high": 0.45,
+    "outward": 0.12,
+    "edge": 0.5,
+    "floor": -0.03,
+    "steps": 10
+  },
+  "validation": {
+    "seed_start": 218000,
+    "episodes": 25,
+    "every": 131072,
+    "scenarios": [
+      "nominal",
+      "wind",
+      "combined_20_2"
+    ]
+  },
+  "test": {
+    "seed_start": 220000,
+    "episodes": 100,
+    "scenarios": [
+      "nominal",
+      "wind",
+      "wind_only_20",
+      "combined_20_2"
+    ],
+    "approach_heights": [
+      0.3,
+      0.15
+    ]
+  },
+  "demos": {
+    "training_seed": 42,
+    "episode_seed": 81000,
+    "scenarios": [
+      "nominal",
+      "wind",
+      "combined_20_2"
+    ]
+  },
+  "selection": "physical-pad; same pre-existing nominal>=90% rule for both groups",
+  "acceptance": {
+    "primary": "combined_20_2 physical_pad_success",
+    "minimum_gain_pp": 5.0,
+    "maximum_nominal_loss_pp": 3.0,
+    "minimum_improved_training_seeds": 2,
+    "maximum_wind_timeout_increase_pp": 3.0
+  },
+  "metric_notes": {
+    "first_contact_speeds": "absolute pre-impact normalized velocity, only episodes with foot contact",
+    "first_contact_points_in_pad": "actual first foot/ground manifold points; no contact counts as failure",
+    "hover_seconds": "pre-first-contact time with .08<=y<=.6, abs(x)<=.2, abs(vx)<=.12, abs(vy)<=.05",
+    "reference": "continuous instantaneous reference, not an internal learned policy phase"
+  }
+}

@@ -12,6 +12,7 @@ import numpy as np
 import pandas as pd
 import torch
 from stable_baselines3 import PPO
+from .hover import CONFIG as HOVER_CONFIG, HoverWindow, expand_checkpoint
 from .paths import ROOT
 from .common import make_env, save_csv
 from .descent import DESCENT_CONFIG, descent_reference
@@ -31,24 +32,35 @@ def train(args):
         'descent-v1': (524288, 'wind', DESCENT_CONFIG, 98000, 100000, 99000),
         'attitude-v1': (262144, 'combined_20_2', ATTITUDE_CONFIG, 118000, 120000, 119000),
         'lateral-v1': (262144, 'combined_20_2', LATERAL_CONFIG, 138000, 140000, 139000),
+        'hover-v1': (262144, 'combined_20_2', HOVER_CONFIG, 218000, 220000, 219000),
         'outward-v1': (262144, 'combined_20_2', OUTWARD_CONFIG, 158000, 160000, 159000),
     }
     steps, primary_scene, guidance, validation_start, test_start, smoke_start = settings[args.candidate]
     if args.smoke:
         steps, test_start = 16384, smoke_start
     initial={str(s):dict(path=f'artifacts/wind_focus_v1/runs/focused_seed{s}/best_model.zip') for s in seeds}
+    root.mkdir(parents=True)
+    if args.candidate == 'hover-v1':
+        from .hover_diagnostic import diagnose
+        for seed in seeds:
+            source=ROOT/f'artifacts/descent_v1/runs/guided_seed{seed}/best_model.zip'
+            target=root/f'initial_seed{seed}.zip'
+            env=HoverWindow(make_env(environment_version='friction-v1'))
+            expand_checkpoint(source,target,env)
+            env.close()
+            initial[str(seed)]=dict(path=str(target), source=str(source), source_sha256=sha(source))
     for item in initial.values(): item['sha256']=sha(ROOT/item['path'])
     p=dict(purpose=f'paired pilot of {args.candidate}; no inference action override',
         environment_version='friction-v1',wind_distribution='focused-v1',smoke=args.smoke,
         training_seeds=seeds,additional_steps_per_run=steps,initialization=initial,
-        groups={'baseline':'goal-v1','guided':args.candidate},
+        groups={'baseline':'hover-control-v1' if args.candidate=='hover-v1' else 'goal-v1','guided':args.candidate},
         guidance=guidance,
         validation=dict(seed_start=validation_start,episodes=25 if not args.smoke else 2,
                         every=131072 if not args.smoke else 16384,
                         scenarios=['nominal','wind','combined_20_2']),
         test=dict(seed_start=test_start,episodes=100 if not args.smoke else 2,
                   scenarios=['nominal','wind','wind_only_20','combined_20_2'],
-                  **({'approach_heights': [0.30, 0.15]} if args.candidate in ('lateral-v1', 'outward-v1') else {})),
+                  **({'approach_heights': [0.30, 0.15]} if args.candidate in ('lateral-v1', 'outward-v1', 'hover-v1') else {})),
         demos=dict(training_seed=42,episode_seed=81000,scenarios=['nominal','wind','combined_20_2']),
         selection='physical-pad; same pre-existing nominal>=90% rule for both groups',
         acceptance=dict(primary=f'{primary_scene} physical_pad_success',minimum_gain_pp=5.,maximum_nominal_loss_pp=3.,
@@ -57,8 +69,10 @@ def train(args):
             first_contact_points_in_pad='actual first foot/ground manifold points; no contact counts as failure',
             hover_seconds='pre-first-contact time with .08<=y<=.6, abs(x)<=.2, abs(vx)<=.12, abs(vy)<=.05',
             reference='continuous instantaneous reference, not an internal learned policy phase'))
-    root.mkdir(parents=True); write_json(root/'protocol.json',p)
+    write_json(root/'protocol.json',p)
     record_provenance(root)
+    if args.candidate=='hover-v1':
+        diagnose(root,initial)
     tasks=[(group,seed) for seed in seeds for group in p['groups']]
     def one(task):
         group,seed=task; folder=root/'runs'/f'{group}_seed{seed}'; folder.mkdir(parents=True)
@@ -133,6 +147,8 @@ def evaluate_one(task):
     approach_heights = test.get('approach_heights', ())
     for scene in test['scenarios']:
         env=make_env(scene,environment_version=version)
+        if policy.observation_space.shape == (10,):
+            env=HoverWindow(env)
         try:
             for seed in range(test['seed_start'],test['seed_start']+test['episodes']):
                 telemetry=dict(hover_steps=0,precontact_steps=0,alignment_steps=0,velocity_error_sum=0.)
@@ -162,6 +178,8 @@ def evaluate_one(task):
                     telemetry['velocity_error_sum']+=abs(obs[3]-ref['target_vy'])
                     telemetry['hover_steps']+=int(.08<=obs[1]<=.6 and abs(obs[0])<=.2 and abs(obs[2])<=.12 and abs(obs[3])<=.05)
                 record=contact_episode(policy,seed,scene,env,on_step=observe)
+                if isinstance(env,HoverWindow):
+                    record.update(env.stats)
                 record.update(group=spec['group'],training_seed=spec['training_seed'],
                     hover_seconds=telemetry['hover_steps']/50.,alignment_seconds=telemetry['alignment_steps']/50.,
                     mean_reference_vy_error=telemetry['velocity_error_sum']/max(1,telemetry['precontact_steps']),
@@ -247,7 +265,7 @@ def evaluate(args):
 def main():
     parser=argparse.ArgumentParser(); parser.add_argument('command',choices=['train','evaluate'])
     parser.add_argument('--study',type=Path,required=True); parser.add_argument('--workers',type=int,default=6)
-    parser.add_argument('--candidate',choices=['descent-v1','attitude-v1','lateral-v1','outward-v1'],default='descent-v1')
+    parser.add_argument('--candidate',choices=['descent-v1','attitude-v1','lateral-v1','outward-v1','hover-v1'],default='descent-v1')
     parser.add_argument('--smoke',action='store_true'); args=parser.parse_args()
     if args.workers<1: parser.error('workers must be positive')
     {'train':train,'evaluate':evaluate}[args.command](args)

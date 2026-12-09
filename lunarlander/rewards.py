@@ -5,7 +5,9 @@ from .landing import landing_state
 from .contact_env import ALIGNED_ENVIRONMENTS,DEFAULT_ENVIRONMENT
 from .descent import descent_reference, descent_cost, angle_relief_potential
 
-REWARD_VERSIONS = ('original', 'goal-v1', 'descent-v1', 'attitude-v1', 'lateral-v1', 'outward-v1')
+from .hover import GROUPS as HOVER_GROUPS, HoverWindow
+
+REWARD_VERSIONS = ('original', 'goal-v1', 'descent-v1', 'attitude-v1', 'lateral-v1', 'outward-v1') + HOVER_GROUPS
 ATTITUDE_CONFIG = dict(max_height=0.30, angle_scale=0.35, max_cost=0.50)
 LATERAL_CONFIG = dict(max_height=0.45, excess_scale=0.15, max_cost=1.0)
 OUTWARD_CONFIG = dict(max_height=0.45, edge_start_fraction=0.5, speed_scale=0.35, max_cost=1.0)
@@ -135,4 +137,8 @@ def make_training_env(domain='nominal', environment_version=DEFAULT_ENVIRONMENT,
         raise ValueError('Invalid reward/environment combination')
     env = (make_wind_training_env(environment_version,wind_distribution) if domain == 'randomized'
            else make_env(environment_version=environment_version))
+    if reward_version in HOVER_GROUPS:
+        env = HoverWindow(LandingReward(env, "descent-v1"), change_reward=reward_version=="hover-v1",
+                              reward_version=reward_version)
+        return env
     return LandingReward(env, reward_version)
