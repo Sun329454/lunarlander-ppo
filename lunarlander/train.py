@@ -26,19 +26,21 @@ from .descent import DESCENT_CONFIG
 
 class Validation(BaseCallback):
     def __init__(self, folder, every=65536, scenarios=('nominal',), seed_start=10000, episodes=10,
-                 environment_version='legacy-v3', selection='return', hover_window=False):
+                 environment_version='legacy-v3', selection='return', hover_window=False, evaluation_factory=None):
         super().__init__()
         self.folder, self.every, self.next_eval = folder, every, every
         self.history, self.best, self.started = [], None, time.time()
         self.scenarios, self.seed_start, self.episodes = scenarios, seed_start, episodes
         self.environment_version=environment_version
         self.selection=selection
+        self.evaluation_factory=evaluation_factory
         self.hover_window=hover_window
 
     def evaluate(self):
         values=[]
         for scenario in self.scenarios:
-            env=make_env(scenario,environment_version=self.environment_version)
+            env=(self.evaluation_factory(scenario) if self.evaluation_factory else
+                 make_env(scenario,environment_version=self.environment_version))
             if self.hover_window:
                 env=HoverWindow(env)
             try:

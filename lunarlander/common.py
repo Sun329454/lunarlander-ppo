@@ -59,8 +59,8 @@ def episode(policy, seed, scenario='nominal', trace=False, env=None, on_step=Non
         action = decide(policy, env, obs, rng)
         obs, reward, terminated, truncated, _ = env.step(action)
         total += float(reward)
-        main += action == 2
-        side += action in (1, 3)
+        main += action in (2, 4, 5)
+        side += action in (1, 3, 4, 5)
         if contact_step is None and (obs[6] or obs[7]):
             contact_step, contact_vy = step, float(before[3])
             contact_vx, contact_angle = float(before[2]), float(before[4])

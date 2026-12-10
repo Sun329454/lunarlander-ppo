@@ -1,0 +1,47 @@
+{
+  "arms": {
+    "short": [
+      10,
+      false,
+      false
+    ],
+    "uniform": [
+      10,
+      "uniform",
+      false
+    ],
+    "conditional": [
+      10,
+      true,
+      false
+    ]
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "steps": 262144,
+  "validation": [
+    258000,
+    258024
+  ],
+  "test": [
+    260000,
+    260099
+  ],
+  "scenes": [
+    "nominal",
+    "wind",
+    "wind_only_20",
+    "combined_20_2"
+  ],
+  "init": {
+    "42": "e7fc55cf48afdf0f4f0447561e84e2c65453e98a2d54ec1a7edb390992e970fe",
+    "43": "1b724b2565fb5453e4a4d41a53fbf72b4deef136bcba365600790a27de4f60b6",
+    "44": "33df759318974db4f97ce957f1d409221c45544b6cbc065346b2396412ed7377"
+  },
+  "primary": "combined_20_2 physical_pad_success; conditional vs uniform for timing; each vs short for adoption",
+  "acceptance": "gain >=5 pp, >=2 seeds improved, nominal loss <=3 pp, strong timeout increase <=3 pp",
+  "shared_cost": "pre-contact descending; clip((.15-y)/.15) times [0.30 capped squared theta/.35 + 0.15 capped squared omega/.30]; conditional additionally applies position and outward-speed weights"
+}

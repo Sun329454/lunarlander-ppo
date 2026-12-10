@@ -10,9 +10,10 @@ CONFIG = dict(low=.15, high=.45, outward=.12, edge=.5, floor=-.03, steps=10)
 
 class HoverWindow(gym.Wrapper):
     """Expose the same phase and remaining time in both experimental arms."""
-    def __init__(self, env, change_reward=False, reward_version=None):
+    def __init__(self, env, change_reward=False, reward_version=None, window_steps=CONFIG['steps']):
         super().__init__(env)
         self.change_reward = change_reward
+        self.window_steps = window_steps
         self.reward_version = reward_version
         box = env.observation_space
         self.observation_space = gym.spaces.Box(
@@ -39,7 +40,7 @@ class HoverWindow(gym.Wrapper):
             if (abs(d) > width or (abs(d) >= width * CONFIG['edge'] and u > CONFIG['outward'])):
                 ref = descent_reference(obs)['target_vy']
                 if ref < CONFIG['floor']:
-                    self.phase, self.remaining = 1, CONFIG['steps']
+                    self.phase, self.remaining = 1, self.window_steps
                     self.stats.update(trigger_step=self.steps, entry_y=float(y), entry_d=abs(d),
                                       entry_u=float(u), entry_vy=float(obs[3]), entry_ref=ref)
         if reason:
@@ -47,7 +48,7 @@ class HoverWindow(gym.Wrapper):
                 self.stats.update(exit_reason=reason, window_steps=self.steps-self.stats['trigger_step'],
                                   exit_y=float(y), exit_d=abs(d), exit_u=float(u))
             self.phase, self.remaining = 2, 0
-        return np.concatenate((obs, [self.phase, self.remaining / CONFIG['steps']])).astype(np.float32)
+        return np.concatenate((obs, [self.phase, self.remaining / self.window_steps])).astype(np.float32)
 
     def reset(self, **kwargs):
         obs, info = self.env.reset(**kwargs)
