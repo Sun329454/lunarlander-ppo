@@ -1,0 +1,96 @@
+{
+  "grid": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      10,
+      0
+    ],
+    [
+      10,
+      1
+    ],
+    [
+      10,
+      2
+    ],
+    [
+      15,
+      0
+    ],
+    [
+      15,
+      1
+    ],
+    [
+      15,
+      2
+    ],
+    [
+      20,
+      0
+    ],
+    [
+      20,
+      1
+    ],
+    [
+      20,
+      2
+    ]
+  ],
+  "source": "frozen D0, same normal-descent prefix; unchanged uniform reward",
+  "source_hashes": {
+    "42": "ab22dca51e34ecc97b6d7d0ef10ba002f9e6b7f94cd17b65e08f246543adad12",
+    "43": "f05c04d18e4acb94c8d786b9c9b7c1619b7789885dddecd81c70f6298b0dcd5e",
+    "44": "720f1ea89221f4efc17d37c718bee2b09a31359fc2313a5e89afc1433a55b447"
+  },
+  "representation_fit": [
+    370000,
+    370011
+  ],
+  "validation": [
+    374000,
+    374011
+  ],
+  "test": [
+    380000,
+    380099
+  ],
+  "gains": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "selection": "highest validation equal-grid success; smaller gain on tie",
+  "adopt": "NF vs D0 >=3pp, >=2 seeds positive, nominal and 20/2 losses <=3pp; timeout rise <=3pp",
+  "upstream": "aerorobotics/neural-fly@0ed50246b1f1db194e8f0726749351636d3501bf",
+  "variants": [
+    "D0",
+    "constant",
+    "prediction",
+    "composite"
+  ]
+}
