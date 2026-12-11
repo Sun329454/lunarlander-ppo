@@ -1,64 +1,47 @@
 # LunarLander PPO：抗风与目标区着陆
 
-强化学习课程项目 7。默认采用高摩擦环境与目标对齐奖励；稳定下降引导保留为候选实验。历次版本见 [CHANGELOG](CHANGELOG.md)。
+强化学习课程项目 7。训练基线为 `goal-v1 + friction-v1 + focused-v1`；本版采用自行实现的 **仅横向力在线补偿（axis-adaptive-v1）**，作为冻结 PPO 的可选推理模块。历次版本见 [CHANGELOG](CHANGELOG.md)。
 
-## 当前默认方案
+## 当前方案
 
-- `friction-v1`：修复接触状态，地面与起落架摩擦均为 2.0；使用有限摩擦，保留旋转、翻倒和再次离地，不锁定脚部。
-- `goal-v1`：最终目标区停稳 +100，其他停稳 0，碰撞/越界 −100。成功要求自然停稳、中心在平台内、双腿实际接地；不等同于首次触地精准。
-- 风训练使用 `focused-v1`：25% 无风、50% 全范围随机风、25% 中强联合风。风力与力矩随时间变化，接地期间停风，腾空后恢复。
+- **目标对齐**：目标区自然停稳 +100，其他停稳 0，碰撞或越界 −100。成功要求机身中心在平台内、双腿真实接地；超时不算成功。
+- **物理与训练**：地面和腿部摩擦系数均为 2.0；训练按 25% 无风、50% 全范围随机风、25% 中强联合风采样，保持四个离散动作。
+- **在线补偿**：由动作与实际运动的偏差估计扰动，经 EMA 平滑、限幅后修正 PPO 输入，首次触地后关闭。不调用官方 Neural-Fly 网络，不读取实时风力真值。只关闭额外转矩补偿，PPO 仍使用真实角度、角速度控制姿态。
 
-## 新实验：稳定后下降引导
+## 验证结果
 
-`descent-v1` 根据横向偏移、漂移和旋转调整目标高度与下降速度，并部分放松空中的竖直姿态要求；PPO 自己选择动作，没有额外控制器接管。
+先用 5,400 回合验证选参，再做 24,000 回合独立测试；每个模型在 15 种风况各测 100 回合，同模型、同环境种子配对。
 
-三组配对训练，每个模型在高摩擦环境新增 524,288 步；四个场景共测试 2,400 回合。下表为最终目标区停稳率，每格 300 回合。
+| 模型组 | 原双通道补偿 | 仅横向力补偿 | 差值及 95% 配对区间 |
+|---|---:|---:|---|
+| 原有 3 个模型 | 85.62% | 87.00% | +1.38 个百分点，[+0.33,+2.49] |
+| 从头训练 5 个模型 | 69.20% | 74.81% | +5.61 个百分点，[+2.51,+8.43] |
 
-| 场景 | 基线 PPO | 稳定下降 PPO |
-|---|---:|---:|
-| 无风 | 100.0% | 100.0% |
-| 主风场 15/1.5 | 68.7% | 71.0% |
-| 纯风 20 | 60.7% | 60.0% |
-| 强组合风 20/2 | 34.7% | 38.0% |
+两批均通过预设门槛，8 个训练种子的平均表现均改善。最强组合风 20/2 下，原模型 −1.33、新模型 +5.20 个百分点，收益不覆盖所有风况。两批训练历史不同，不能横向比较绝对成绩；5 个新模型各训练 2,097,152 步，其中两个无风验证仅 80%，未剔除较弱种子。
 
-主风场提高 2.3 个百分点，配对 bootstrap 95% 区间为 −4.0 至 +8.7 个百分点，未达到预设工程门槛。按预设近地悬停判据，两组均未记录到悬停；触地速度也未全面改善。因此保留为候选，不替换默认 `goal-v1`。
+[完整结果与复现数据](artifacts/axis_adaptive_v1/report.md) · [固定种子对照视频](artifacts/axis_adaptive_v1/demo/comparison.mp4) · [最初补偿对照](artifacts/adaptive_v1/report.md) · [触地诊断](artifacts/touchdown_diagnostic_v1/report.md)
 
-[完整实验](artifacts/descent_v1/report.md) · [逐回合数据](artifacts/descent_v1/evaluation/episodes.csv) · [固定种子对照视频](artifacts/descent_v1/demos/index.html) · [改善与退步案例](artifacts/descent_v1/demos/examples/index.html)
-
-固定视频未按结果筛选；案例视频在测试后各选一例改善与退步，并明确标注，不能代替整体统计。
-
-## 强风失败诊断与近地姿态候选
-
-对既有回合按真实首次触点和最终结局交叉统计，并保留逐步轨迹及两个配对案例。另完成三训练种子的近地姿态奖励对照。强组合风目标区停稳率为 46.0% → 44.0%，未达到预设采用门槛，默认仍为 goal-v1。[诊断、对照与复现](artifacts/attitude_v1/report.md)
-
-## 近地横向偏差候选
-
-根据强组合风回放，测试近地腾空时的额外横向偏差成本。三种子配对实验中，主风场最终停稳率为 70.3% → 74.0%，强组合风为 41.0% → 39.0%。候选未达到预设采用门槛，默认保留 goal-v1。[实验结果与复现](artifacts/lateral_v1/report.md)
-
-## 近地向外速度候选
-
-对接近平台边界、且正向外漂的低空状态增加奖励成本。强组合风下，首次触点入台率为 48.7% → 54.7%，最终目标区停稳率两组均为 39.3%。候选未达到预设采用门槛。[实验结果与复现](artifacts/outward_v1/report.md)
+延长悬停、六动作、触地前预判未获稳定收益；接地后停止点火仅有局部收益，未达到预设采用门槛，均未并入本次发布。结论保留在改动记录，完整实验留在本地。
 
 ## 运行
 
-Python 3.11–3.13，依赖见 `requirements.txt`。在项目根目录执行，输出目录必须未使用：
+Python 3.11–3.13，在项目根目录执行：
 
 ```bash
 python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v
+python -m unittest discover -s tests -q
 
-# 复现三种子、两组配对实验
-python -m lunarlander.study_descent train --study artifacts/descent_recheck --workers 6
-python -m lunarlander.study_descent evaluate --study artifacts/descent_recheck --workers 6
-python -m scripts.make_descent_demos --study artifacts/descent_recheck
-python -m scripts.make_descent_cases --study artifacts/descent_recheck
-python -m scripts.report_descent --study artifacts/descent_recheck
+# 从头训练；省略这些参数时，训练入口默认使用无风环境
+python -m lunarlander.train --domain randomized --wind-distribution focused-v1 --reward-version goal-v1
+
+# 用已有权重重录对照视频；输出目录须不存在
+python -m scripts.make_axis_demo --study artifacts/axis_adaptive_v1 --output artifacts/demo_recheck
+
+# 重新验证选参，再独立测试两批模型；不需要重新训练 PPO
+python -m lunarlander.study_axis_adaptive validate --output artifacts/axis_recheck --workers 4
+python -m lunarlander.study_axis_adaptive test --output artifacts/axis_recheck --workers 4
+python -m lunarlander.study_axis_adaptive fresh --output artifacts/axis_recheck --workers 4
+python -m scripts.report_axis_adaptive --study artifacts/axis_recheck
 ```
 
-单独训练仍用 `python -m lunarlander.train`；显式传入 `--reward-version descent-v1` 才启用新引导，风随机化需同时指定 `--domain randomized --wind-distribution focused-v1`。
-
-## 历史版本
-
-[高摩擦物理检查与视频](artifacts/friction_v1/report.md) · [奖励优化](artifacts/reward_study_v1/analysis_v2/report.md) · [风分布优化](artifacts/wind_focus_v1/analysis/report.md)。旧环境成绩不能与本轮直接比较，历史协议与数据保留。
-
-`lunarlander/` 算法与环境；`scripts/` 复现与演示；`tests/` 自动检查；`artifacts/` 权重、实验证据与视频。课程报告与 PPT 不放在仓库中。
+补偿只改变推理输入，不改变奖励或 PPO 权重。新模型使用 8 维观测，旧模型使用 15 维观测并保留原前段/窗口策略。`artifacts/` 提供权重、逐回合数据、协议和视频；源码与测试分别在 `lunarlander/`、`scripts/`、`tests/`。仓库不包含课程报告和 PPT。

@@ -18,3 +18,15 @@ Thumbs.db
 /artifacts/results/slides_data.json
 
 # Trained model ZIPs, CSV evidence, figures and videos are intentionally tracked.
+
+# Unadopted Dec 11 candidates remain local; conclusions are in CHANGELOG.md.
+/artifacts/hover_confirm_v1/
+/artifacts/landing_finish_v1/
+/lunarlander/study_hover_confirm.py
+/scripts/report_hover_confirm.py
+/lunarlander/landing_finish.py
+/lunarlander/study_landing_finish.py
+/scripts/report_landing_finish.py
+/scripts/make_finish_demos.py
+/tests/test_landing_finish.py
+/tests/test_finish_decision.py
