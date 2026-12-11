@@ -1,0 +1,11 @@
+{
+  "model": 202,
+  "estimator_sha256": "f9805892d612780aebd1dd07feb87487336803f736335a7a26170494e088f365",
+  "training_windows": 1200,
+  "validation_windows": 600,
+  "parents": {
+    "06_attitude": "2fc91276861fdbbc57ac2db463e97df583921a77d6b23603bf3bfde7fdd80dd4",
+    "07_window": "cab0562b5d0ad26b60e1f141d7157641fdff76ce2fe34c777bdf39aff3840236"
+  },
+  "seed_local": true
+}

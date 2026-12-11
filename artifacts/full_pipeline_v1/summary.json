@@ -1,0 +1,67 @@
+{
+  "primary": {
+    "candidate": "force_only",
+    "baseline": "dual",
+    "delta_pp": 1.1733333333333333,
+    "ci_pp": [
+      -0.6266666666666668,
+      3.1199999999999997
+    ],
+    "ci_level": 0.95,
+    "by_model_pp": {
+      "201": 3.4000000000000004,
+      "202": 0.33333333333333337,
+      "203": 3.4666666666666663,
+      "204": -0.46666666666666673,
+      "205": -0.8666666666666666
+    },
+    "positive_seeds": 3,
+    "nominal_pp": 0.2,
+    "strong_pp": 0.8,
+    "timeout_pp": -0.2,
+    "recovered": 257,
+    "regressed": 169,
+    "recovered_prior_timeouts": 55,
+    "passed": false
+  },
+  "secondary": {
+    "candidate": "force_only",
+    "baseline": "none",
+    "delta_pp": 4.68,
+    "ci_pp": [
+      2.9733333333333336,
+      6.626666666666665
+    ],
+    "ci_level": 0.95,
+    "by_model_pp": {
+      "201": 4.3999999999999995,
+      "202": 2.666666666666667,
+      "203": 7.2666666666666675,
+      "204": 3.8,
+      "205": 5.266666666666667
+    },
+    "positive_seeds": 5,
+    "nominal_pp": 0.6,
+    "strong_pp": 5.800000000000001,
+    "timeout_pp": -0.7466666666666667,
+    "recovered": 475,
+    "regressed": 124,
+    "recovered_prior_timeouts": 119,
+    "passed": true
+  },
+  "episodes": 36000,
+  "training_steps": 23592960,
+  "cohorts": {
+    "full": {
+      "dual": 0.8412,
+      "force_only": 0.8529333333333333,
+      "none": 0.8061333333333334
+    },
+    "historical": {
+      "dual": 0.8657777777777778,
+      "force_only": 0.8817777777777778,
+      "none": 0.8102222222222222
+    }
+  },
+  "smoke": false
+}

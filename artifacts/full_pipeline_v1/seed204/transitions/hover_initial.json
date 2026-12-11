@@ -1,0 +1,6 @@
+{
+  "source": "artifacts/full_pipeline_v1/seed204/04_descent/best_model.zip",
+  "source_sha": "a5924ab46e8f2bd6b29d970718387c8f41c7c6d9f512a1cb5f9e30ccf2639c5b",
+  "expanded_sha": "adbe979dbd1dc5e1861eaeba71042e68441cc83a4a25f267ee5e3583c59e934d",
+  "transformation": "Zero-pad input weights and Adam moments; retain all old parameters"
+}

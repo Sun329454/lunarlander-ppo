@@ -1,0 +1,155 @@
+{
+  "version": "full-pipeline-recheck-v1",
+  "smoke": false,
+  "study": "artifacts/full_pipeline_v1",
+  "base_protocol_sha": "4ad955758e793f6c796de7e9f3e9af036f941ef618b0eb57ef645715dbf0f3c3",
+  "models": [
+    201,
+    202,
+    203,
+    204,
+    205
+  ],
+  "compensation": {
+    "gain": 1.0,
+    "alpha": 0.1,
+    "tracking_gain": 0.25,
+    "warmup": 3,
+    "fade_height": 0.15
+  },
+  "candidates": {
+    "baseline": {
+      "lookahead": 0.0,
+      "settle": false,
+      "speed": 0.02,
+      "omega": 0.03,
+      "angle": 0.2,
+      "dwell": 5,
+      "margin": 0.02
+    },
+    "predict": {
+      "lookahead": 0.08,
+      "settle": false,
+      "speed": 0.02,
+      "omega": 0.03,
+      "angle": 0.2,
+      "dwell": 5,
+      "margin": 0.02
+    },
+    "settle": {
+      "lookahead": 0.0,
+      "settle": true,
+      "speed": 0.05,
+      "omega": 0.06,
+      "angle": 0.26,
+      "dwell": 5,
+      "margin": 0.02
+    },
+    "combined": {
+      "lookahead": 0.08,
+      "settle": true,
+      "speed": 0.05,
+      "omega": 0.06,
+      "angle": 0.26,
+      "dwell": 5,
+      "margin": 0.02
+    }
+  },
+  "grid": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      10,
+      0
+    ],
+    [
+      10,
+      1
+    ],
+    [
+      10,
+      2
+    ],
+    [
+      15,
+      0
+    ],
+    [
+      15,
+      1
+    ],
+    [
+      15,
+      2
+    ],
+    [
+      20,
+      0
+    ],
+    [
+      20,
+      1
+    ],
+    [
+      20,
+      2
+    ]
+  ],
+  "validation": {
+    "start": 735000,
+    "count": 20
+  },
+  "test": {
+    "start": 740000,
+    "count": 100
+  },
+  "selection": "Parameters fixed from previous experiment. Validation only determines guard eligibility; never tune or choose parameters on final test.",
+  "eligibility": "Each candidate must keep nominal and 20/2 within 3pp of baseline and timeout rise within 3pp on validation.",
+  "adoption": {
+    "priority": [
+      "combined",
+      "settle",
+      "predict"
+    ],
+    "minimum_gain_pp": 1.0,
+    "positive_seeds_min": 3,
+    "family_comparisons": 3,
+    "bootstrap_draws": 20000,
+    "adjusted_ci_percent": 98.33333333333333,
+    "nominal_drop_limit_pp": 1.0,
+    "strong_drop_limit_pp": 3.0,
+    "timeout_rise_limit_pp": 1.0
+  },
+  "interpretation": "New complete-pipeline models plus independently refitted per-seed observers; reassesses conditional usefulness. Does not retrospectively label earlier results effective.",
+  "excluded": "Longer hover and six-action policies require matched extra training; they are not inference toggles and are not tested here.",
+  "demo": {
+    "model": 201,
+    "seed": 740000,
+    "grid": [
+      20,
+      2
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "source": "artifacts/full_pipeline_v1/seed204/06_attitude/best_model.zip",
+  "source_sha": "394d0f531ca58ee30ab1b8c7c2805a995bc7c3ffacdde11683811465f0aaaace",
+  "expanded_sha": "c363ffa5504566165d9178fd304992ddd6ba56e658f40204eea2b43ea4ccf053",
+  "transformation": "Zero-pad input weights and Adam moments; retain all old parameters"
+}

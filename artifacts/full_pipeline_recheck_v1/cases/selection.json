@@ -1,0 +1,74 @@
+{
+  "posthoc": true,
+  "selection": "First by model, wind, turb, seed within each declared outcome category; both gain and regression shown.",
+  "purpose": "Mechanism illustration only; does not change the preregistered decision or fixed-seed demos.",
+  "data_sha256": "93fb27e8d3ba8845993de2229221080b07a150828a5737f4355a44e923309267",
+  "source_sha256": "5bc7178493a6116f5e48cf7ad21e555902cb310006d7fe799a8acc2059014aea",
+  "cases": [
+    {
+      "category": "recovered_timeout",
+      "eligible_cases": 74,
+      "model": 201,
+      "wind": 5,
+      "turb": 2,
+      "seed": 740017,
+      "results": {
+        "baseline": {
+          "success": 0,
+          "timeout": 1,
+          "steps": 1000,
+          "fuel": 39.720000000000134,
+          "first_step": 221,
+          "settle_steps": 0,
+          "gate_entries": 0,
+          "gate_releases": 0,
+          "changed": 16
+        },
+        "settle": {
+          "success": 1,
+          "timeout": 0,
+          "steps": 277,
+          "fuel": 37.890000000000065,
+          "first_step": 221,
+          "settle_steps": 33,
+          "gate_entries": 1,
+          "gate_releases": 0,
+          "changed": 40
+        }
+      }
+    },
+    {
+      "category": "regressed",
+      "eligible_cases": 2,
+      "model": 204,
+      "wind": 15,
+      "turb": 2,
+      "seed": 740077,
+      "results": {
+        "baseline": {
+          "success": 1,
+          "timeout": 0,
+          "steps": 291,
+          "fuel": 41.100000000000065,
+          "first_step": 224,
+          "settle_steps": 0,
+          "gate_entries": 0,
+          "gate_releases": 0,
+          "changed": 28
+        },
+        "settle": {
+          "success": 0,
+          "timeout": 1,
+          "steps": 1000,
+          "fuel": 46.920000000000286,
+          "first_step": 224,
+          "settle_steps": 343,
+          "gate_entries": 20,
+          "gate_releases": 19,
+          "changed": 371
+        }
+      }
+    }
+  ],
+  "all_match_locked_test_and_headless": true
+}

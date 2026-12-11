@@ -1,0 +1,11 @@
+{
+  "locked_before_final_test": true,
+  "protocol_sha256": "a80a0af0011881610764adf165d881f83a5bd0e719f57c9fcb466a6d4c1262cd",
+  "source_sha256": {
+    "scripts/report_full_pipeline.py": "6e9c871aaa245c85d46a2f82c73988200b8e4e9b77cf1972c11d7a1ad383937b",
+    "scripts/audit_full_pipeline.py": "92c742df1448032092e60f68f1af07d3cea1ce67baaf5fcf0775cc4e31201192",
+    "scripts/make_full_pipeline_demos.py": "b0091872e8893c2bd7dac4a6bbe6f94c25709917b663fedfad391a2581e7b0fd",
+    "tests/test_full_pipeline.py": "3b450eac81ca42eb6ecc2b81d76550750719207a664f7a9631ca144858992500",
+    "tests/test_full_pipeline_report.py": "26bfe41a3b223e4bd336e8ce24e82b25e63c3e76127c495ba1747d8212359ad5"
+  }
+}

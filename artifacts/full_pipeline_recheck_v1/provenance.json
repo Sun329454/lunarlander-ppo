@@ -1,0 +1,21 @@
+{
+  "git_commit": "a04bce3aa3e14bad57e5395f60c541c1e970e2e8",
+  "git_dirty": true,
+  "git_status": "?? artifacts/full_pipeline_smoke_v1/\n?? artifacts/full_pipeline_v1/\n?? full_pipeline_init.log\n?? full_pipeline_smoke_init.log\n?? lunarlander/study_full_pipeline.py\n?? lunarlander/study_full_recheck.py\n?? tests/test_full_pipeline.py",
+  "recorded_at_utc": "2026-12-11T14:29:49.460407+00:00",
+  "python": "3.13.2",
+  "platform": "Windows-11-10.0.26320-SP0",
+  "versions": {
+    "torch": "2.15.0",
+    "stable-baselines3": "2.9.2",
+    "gymnasium": "1.4.0",
+    "numpy": "2.2.5",
+    "Box2D": "2.3.10",
+    "pandas": "2.3.1",
+    "matplotlib": "3.10.1"
+  },
+  "source_sha256": {
+    "lunarlander/study_full_recheck.py": "348b20fc11686f898cabc20ee020ffd0c1aa6685e3ce4a392b7797dc9447d6dc",
+    "lunarlander/landing_finish.py": "25e87ca3ec563d837cfa7687bd14114d953183fe394801d3e6cca9ab09beb503"
+  }
+}

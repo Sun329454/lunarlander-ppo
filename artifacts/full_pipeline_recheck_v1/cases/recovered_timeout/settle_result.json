@@ -1,0 +1,14 @@
+{
+  "result": {
+    "success": 1,
+    "timeout": 0,
+    "steps": 277,
+    "fuel": 37.890000000000065,
+    "first_step": 221,
+    "settle_steps": 33,
+    "gate_entries": 1,
+    "gate_releases": 0,
+    "changed": 40
+  },
+  "rendered_matches_headless": true
+}

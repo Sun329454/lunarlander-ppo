@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "training_steps": 23592960,
+  "independent_training_seeds": [
+    201,
+    202,
+    203,
+    204,
+    205
+  ],
+  "main_test_episodes": 36000,
+  "candidate_validation_episodes": 6000,
+  "candidate_test_episodes": 30000,
+  "repository_tests_passed": 107,
+  "repository_test_log_sha256": "cd362a7848d8079c09b60bc076179835ff613ff119d899cd31c0acf3ba981fd0",
+  "fixed_seed_paired_videos": 4,
+  "outcome_selected_paired_cases": 2,
+  "checkpoints_observers_sources_and_test_hashes_verified": true,
+  "analysis_snapshot_status": "Original locked sources preserved; one documented audit-display correction; statistical decision code unchanged.",
+  "candidate_recommendation": "baseline",
+  "historical_artifacts_unchanged": 7026,
+  "implementation_sha256": {
+    ".gitignore": "faf792b25c558c229263779d77458ed5748d7f963cb1fbe40b6e0ca976e1fe0f",
+    "README.md": "bb2d24f41f36b382eae96f778defdf55f53b52c329c29b164d3202713e743ea9",
+    "CHANGELOG.md": "9df4aae42d0d28f351fcb7052f581948caa3ffa25a45619359715ddc083d29c3",
+    "lunarlander/landing_finish.py": "25e87ca3ec563d837cfa7687bd14114d953183fe394801d3e6cca9ab09beb503",
+    "lunarlander/study_full_pipeline.py": "62e12d0017c0da636d61628b885bcf4a9e2df76073a53840736f7b743c9e04e7",
+    "lunarlander/study_full_recheck.py": "348b20fc11686f898cabc20ee020ffd0c1aa6685e3ce4a392b7797dc9447d6dc",
+    "scripts/audit_full_pipeline.py": "d4c78fb8d52ca1ae48d276e42191a0520bfe63b873e033809d5694323bf0a3f9",
+    "scripts/full_pipeline_status.py": "9a06edadca7292c67100dfe43a9a8a21af0b7887c11ee7d300a68614c6154dab",
+    "scripts/make_full_pipeline_demos.py": "b0091872e8893c2bd7dac4a6bbe6f94c25709917b663fedfad391a2581e7b0fd",
+    "scripts/make_full_pipeline_cases.py": "5bc7178493a6116f5e48cf7ad21e555902cb310006d7fe799a8acc2059014aea",
+    "scripts/report_full_pipeline.py": "6e9c871aaa245c85d46a2f82c73988200b8e4e9b77cf1972c11d7a1ad383937b",
+    "tests/test_full_pipeline.py": "3b450eac81ca42eb6ecc2b81d76550750719207a664f7a9631ca144858992500",
+    "tests/test_full_pipeline_report.py": "26bfe41a3b223e4bd336e8ce24e82b25e63c3e76127c495ba1747d8212359ad5",
+    "tests/test_landing_finish.py": "a0a5eb9871fec6a466c6d6b0b7406d2ddfd239497ce9caf5a85fa04421f1405f"
+  },
+  "git_published": false
+}
