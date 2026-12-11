@@ -1,0 +1,32 @@
+{
+  "profile_version": "control-update-v2-20261212",
+  "profile_sha256": "5de0f3c359f383fc983e3e87ff265e39c9309713c6a51fc0aea842d1fa5ddf3f",
+  "model": 201,
+  "seed": 740017,
+  "wind": 5.0,
+  "turbulence": 2.0,
+  "arm": "settle",
+  "shutdown_enabled": true,
+  "finish": {
+    "lookahead": 0.0,
+    "settle": true,
+    "speed": 0.05,
+    "omega": 0.06,
+    "angle": 0.26,
+    "dwell": 5,
+    "margin": 0.02
+  },
+  "result": {
+    "success": 1,
+    "timeout": 0,
+    "steps": 277,
+    "fuel": 37.890000000000065,
+    "first_step": 221,
+    "settle_steps": 33,
+    "gate_entries": 1,
+    "gate_releases": 0,
+    "changed": 40
+  },
+  "rendered_matches_headless": true,
+  "matches_locked_test": true
+}

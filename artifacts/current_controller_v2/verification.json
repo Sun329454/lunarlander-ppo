@@ -1,0 +1,119 @@
+{
+  "passed": true,
+  "default_shutdown_enabled": true,
+  "pre_touch_prediction_enabled": false,
+  "original_experiment_recommendation": "baseline",
+  "adoption_reason": "Explicit choice on 2026-12-12; original experimental threshold result retained.",
+  "exact_tested_finish_configuration": true,
+  "old_experiment_manifest_counts": {
+    "full_pipeline_v1": 2923,
+    "full_pipeline_recheck_v1": 645
+  },
+  "repository_tests_passed": 110,
+  "rendered_headless_matches": 3,
+  "locked_test_case_matches": 2,
+  "source_sha256": {
+    "lunarlander/current.py": "cda3922aa0116360980d61b3d697bf969fd4b72514a04ea4277f6d18b7b028d4",
+    "lunarlander/__main__.py": "8af96fcd1198fbcaba734c29c1758fc15ad41c09b1170ce753cfb5ff7e94a5d5",
+    "configs/current_controller.json": "5de0f3c359f383fc983e3e87ff265e39c9309713c6a51fc0aea842d1fa5ddf3f",
+    "tests/test_current_controller.py": "ee7fddfb469c0010d76c88a468ea5f18fad105956604993d2b63f48f2e2c8e37"
+  },
+  "replays": {
+    "nominal": {
+      "profile_version": "control-update-v2-20261212",
+      "profile_sha256": "5de0f3c359f383fc983e3e87ff265e39c9309713c6a51fc0aea842d1fa5ddf3f",
+      "model": 201,
+      "seed": 730000,
+      "wind": 0.0,
+      "turbulence": 0.0,
+      "arm": "settle",
+      "shutdown_enabled": true,
+      "finish": {
+        "lookahead": 0.0,
+        "settle": true,
+        "speed": 0.05,
+        "omega": 0.06,
+        "angle": 0.26,
+        "dwell": 5,
+        "margin": 0.02
+      },
+      "result": {
+        "success": 1,
+        "timeout": 0,
+        "steps": 277,
+        "fuel": 46.07999999999993,
+        "first_step": 243,
+        "settle_steps": 24,
+        "gate_entries": 1,
+        "gate_releases": 0,
+        "changed": 3
+      },
+      "rendered_matches_headless": true,
+      "matches_locked_test": null
+    },
+    "recovery_enabled": {
+      "profile_version": "control-update-v2-20261212",
+      "profile_sha256": "5de0f3c359f383fc983e3e87ff265e39c9309713c6a51fc0aea842d1fa5ddf3f",
+      "model": 201,
+      "seed": 740017,
+      "wind": 5.0,
+      "turbulence": 2.0,
+      "arm": "settle",
+      "shutdown_enabled": true,
+      "finish": {
+        "lookahead": 0.0,
+        "settle": true,
+        "speed": 0.05,
+        "omega": 0.06,
+        "angle": 0.26,
+        "dwell": 5,
+        "margin": 0.02
+      },
+      "result": {
+        "success": 1,
+        "timeout": 0,
+        "steps": 277,
+        "fuel": 37.890000000000065,
+        "first_step": 221,
+        "settle_steps": 33,
+        "gate_entries": 1,
+        "gate_releases": 0,
+        "changed": 40
+      },
+      "rendered_matches_headless": true,
+      "matches_locked_test": true
+    },
+    "recovery_disabled": {
+      "profile_version": "control-update-v2-20261212",
+      "profile_sha256": "5de0f3c359f383fc983e3e87ff265e39c9309713c6a51fc0aea842d1fa5ddf3f",
+      "model": 201,
+      "seed": 740017,
+      "wind": 5.0,
+      "turbulence": 2.0,
+      "arm": "baseline",
+      "shutdown_enabled": false,
+      "finish": {
+        "lookahead": 0.0,
+        "settle": false,
+        "speed": 0.02,
+        "omega": 0.03,
+        "angle": 0.2,
+        "dwell": 5,
+        "margin": 0.02
+      },
+      "result": {
+        "success": 0,
+        "timeout": 1,
+        "steps": 1000,
+        "fuel": 39.720000000000134,
+        "first_step": 221,
+        "settle_steps": 0,
+        "gate_entries": 0,
+        "gate_releases": 0,
+        "changed": 16
+      },
+      "rendered_matches_headless": true,
+      "matches_locked_test": true
+    }
+  }
+}
