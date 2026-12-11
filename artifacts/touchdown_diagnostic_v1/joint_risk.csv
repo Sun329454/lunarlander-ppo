@@ -1,0 +1,9 @@
+cohort,fast,tilted,n,successes,failures,failure_rate
+fresh,False,False,67,50,17,0.2537313432835821
+fresh,False,True,28,21,7,0.25
+fresh,True,False,84,63,21,0.25
+fresh,True,True,77,32,45,0.5844155844155844
+historical,False,False,64,60,4,0.0625
+historical,False,True,32,18,14,0.4375
+historical,True,False,39,31,8,0.20512820512820512
+historical,True,True,57,31,26,0.45614035087719296

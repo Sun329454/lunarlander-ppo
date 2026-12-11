@@ -1,0 +1,44 @@
+[
+  {
+    "category": "body_collision",
+    "cohort": "fresh",
+    "model": 104,
+    "arm": "candidate",
+    "seed": 630011,
+    "selection": "Post-hoc diagnostic example nearest within-category median precontact state (IQR scaled); not representative efficacy evidence.",
+    "constraints": "First foot contact inside; body collision starts with center inside, stable-outside starts with center outside, timeout ends with two feet and center inside.",
+    "first_step": 303,
+    "steps": 317,
+    "success": 0,
+    "timeout": 0,
+    "fuel": 56.759999999999934
+  },
+  {
+    "category": "stable_outside",
+    "cohort": "fresh",
+    "model": 105,
+    "arm": "candidate",
+    "seed": 630072,
+    "selection": "Post-hoc diagnostic example nearest within-category median precontact state (IQR scaled); not representative efficacy evidence.",
+    "constraints": "First foot contact inside; body collision starts with center inside, stable-outside starts with center outside, timeout ends with two feet and center inside.",
+    "first_step": 213,
+    "steps": 288,
+    "success": 0,
+    "timeout": 0,
+    "fuel": 41.85000000000011
+  },
+  {
+    "category": "timeout",
+    "cohort": "fresh",
+    "model": 104,
+    "arm": "candidate",
+    "seed": 630087,
+    "selection": "Post-hoc diagnostic example nearest within-category median precontact state (IQR scaled); not representative efficacy evidence.",
+    "constraints": "First foot contact inside; body collision starts with center inside, stable-outside starts with center outside, timeout ends with two feet and center inside.",
+    "first_step": 167,
+    "steps": 1000,
+    "success": 0,
+    "timeout": 1,
+    "fuel": 31.32000000000012
+  }
+]

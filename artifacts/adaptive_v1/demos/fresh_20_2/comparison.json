@@ -1,0 +1,37 @@
+{
+  "cohort": "fresh",
+  "model": 101,
+  "seed": 560000,
+  "grid": [
+    20,
+    2
+  ],
+  "selected": {
+    "name": "ema-a0.1-g1-t0.25",
+    "kind": "ema",
+    "config": {
+      "gain": 1.0,
+      "alpha": 0.1,
+      "tracking_gain": 0.25,
+      "warmup": 3,
+      "fade_height": 0.15
+    }
+  },
+  "model_sha": "5fa4c54db04f60538c0509442f11d74e1c7af4fc1036303285a6571cbae7d79e",
+  "results": [
+    {
+      "success": 1,
+      "timeout": 0,
+      "fuel": 44.40000000000001,
+      "steps": 304
+    },
+    {
+      "success": 1,
+      "timeout": 0,
+      "fuel": 43.95000000000001,
+      "steps": 324
+    }
+  ],
+  "selection": "fixed before final testing; no outcome filtering",
+  "rendered_matches_headless": true
+}

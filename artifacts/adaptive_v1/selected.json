@@ -1,0 +1,28 @@
+{
+  "selected": {
+    "name": "ema-a0.1-g1-t0.25",
+    "kind": "ema",
+    "config": {
+      "gain": 1.0,
+      "alpha": 0.1,
+      "tracking_gain": 0.25,
+      "warmup": 3,
+      "fade_height": 0.15
+    }
+  },
+  "validation_sha": "505e411f56d54c238e46963e3d5743fb7388559f2abf9558a5175e8f2a169d23",
+  "protocol_sha": "895b93adf0e75b90be83312ec1d79baea26c667aa386b71365fad4712dcb368c",
+  "eligible": [
+    "constant",
+    "ema-a0.1-g0.5-t0.25",
+    "ema-a0.1-g1-t0",
+    "ema-a0.1-g1-t0.25",
+    "ema-a0.1-g2-t0",
+    "ema-a0.1-g2-t0.25",
+    "ema-a0.25-g0.5-t0",
+    "ema-a0.25-g0.5-t0.25",
+    "ema-a0.25-g1-t0",
+    "ema-a0.25-g1-t0.25",
+    "ema-a0.25-g2-t0.25"
+  ]
+}

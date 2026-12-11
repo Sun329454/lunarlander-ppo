@@ -1,0 +1,49 @@
+{
+  "replays": [
+    {
+      "cohort": "historical",
+      "model": 42,
+      "seed": 560000,
+      "arm": "D0",
+      "matches": true
+    },
+    {
+      "cohort": "historical",
+      "model": 42,
+      "seed": 560000,
+      "arm": "constant",
+      "matches": true
+    },
+    {
+      "cohort": "historical",
+      "model": 42,
+      "seed": 560000,
+      "arm": "selected",
+      "matches": true
+    },
+    {
+      "cohort": "fresh",
+      "model": 101,
+      "seed": 600000,
+      "arm": "D0",
+      "matches": true
+    },
+    {
+      "cohort": "fresh",
+      "model": 101,
+      "seed": 600000,
+      "arm": "constant",
+      "matches": true
+    },
+    {
+      "cohort": "fresh",
+      "model": 101,
+      "seed": 600000,
+      "arm": "selected",
+      "matches": true
+    }
+  ],
+  "old_study_execution_guard": true,
+  "current_api_sha256": "59fc86132fecc07f73087fa03ed10d2c6c198ba34a24ac4b88c6b1bbf0ad98e4",
+  "purpose": "Path API expanded after test; six default-path replays match immutable recorded results; execution snapshots retained."
+}

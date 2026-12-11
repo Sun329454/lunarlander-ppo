@@ -1,0 +1,35 @@
+{
+  "plan": {
+    "model": 42,
+    "seed": 620000,
+    "grid": [
+      20,
+      2
+    ],
+    "selection": "fixed before test; never filter by outcome"
+  },
+  "selected": {
+    "name": "force_only",
+    "config": {
+      "torque_alpha": 0.1,
+      "torque_gain": 0.0
+    }
+  },
+  "results": [
+    {
+      "success": 1,
+      "timeout": 0,
+      "fuel": 42.480000000000004,
+      "steps": 263
+    },
+    {
+      "success": 1,
+      "timeout": 0,
+      "fuel": 43.55999999999999,
+      "steps": 258
+    }
+  ],
+  "rendered_matches_headless": true,
+  "source_sha256": "81cd2121d31a98dd4c16b4f99bd75daec62abc58d18c489e4601ffb0564bc7f3",
+  "playback": "25 fps; 50 Hz physics sampled every 2 steps; completed side holds last frame"
+}

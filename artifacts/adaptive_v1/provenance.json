@@ -1,0 +1,30 @@
+{
+  "git_commit": "24138e7810a3187a1f6fb804c45a2f1965b69c3f",
+  "git_dirty": true,
+  "git_status": "M lunarlander/study_hover_factorial.py\n M lunarlander/study_probe.py\n?? artifacts/fresh_ppo_v1/\n?? lunarlander/adaptive.py\n?? lunarlander/study_adaptive.py\n?? lunarlander/study_fresh.py\n?? tests/test_adaptive.py",
+  "recorded_at_utc": "2026-12-10T16:16:58.236137+00:00",
+  "python": "3.13.2",
+  "platform": "Windows-11-10.0.26320-SP0",
+  "versions": {
+    "torch": "2.15.0",
+    "stable-baselines3": "2.9.2",
+    "gymnasium": "1.4.0",
+    "numpy": "2.2.5",
+    "Box2D": "2.3.10",
+    "pandas": "2.3.1",
+    "matplotlib": "3.10.1"
+  },
+  "source_sha256": {
+    "lunarlander/adaptive.py": "c722ac1f42a51492709c3caa94be04dbf277d13c6de20855c8d5cfda72093f0d",
+    "lunarlander/study_adaptive.py": "64bc71d8817a928619609ab183ac197be970196c9400aef170caf96d8fd303df",
+    "lunarlander/study_probe.py": "41324cb746a0b269b40863ba2460b8d63562344a1e1007f2e4dc2a78efc2cf27",
+    "lunarlander/study_hover_factorial.py": "c771c3b74104477d76346c3bf80b2d102fcce6dd413b597b1616f9f5361c5aaf",
+    "lunarlander/contact_env.py": "d22ccd61d5fff6770294e526374680ff94c31f6809cc940837fac19bf95e9d41",
+    "lunarlander/landing.py": "40b336bf607d634ca710ac9745de493b2a3b9ae3be78b7a45f051496d1626108",
+    "lunarlander/rewards.py": "b0be13caadc8bb8692cb02d57bfbece0745dba9a51a98e5ec24616510890f4b2",
+    "lunarlander/descent.py": "326712788f9db878eab6972555976581add77d4e4d74a84f7753fc81fdb4e1a2",
+    "lunarlander/wind_focus.py": "e8c4cd8d45e335223d953ffa8f7f58fc67dddd0817d89242f6cc6d2b2ce25719",
+    "lunarlander/hover.py": "35ab1fd47eaa5f8d9a4507348ec1d907cdd6a4fe9e732ef69b622c784894d5d9",
+    "lunarlander/friction_diagnostics.py": "cc86ee7cb5e30d2255e7ecc59d6b3274e8c42276879300c1f7e0f5829762e629"
+  }
+}

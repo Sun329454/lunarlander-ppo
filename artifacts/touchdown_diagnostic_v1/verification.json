@@ -1,0 +1,15 @@
+{
+  "previous_manifest_files_unchanged": 627,
+  "replayed_episodes": 1600,
+  "replay_invariance": {
+    "status": "passed",
+    "episodes": 1600,
+    "checked": "Exact outcomes, first contact, fuel, length and precontact measurements match locked test rows."
+  },
+  "new_tests": 5,
+  "tests_passed": true,
+  "videos_match_headless": 3,
+  "plots_and_video_frames_visually_inspected": true,
+  "local_links": "passed",
+  "changes": "Diagnostic instrumentation and reports only; no policy, reward, environment or compensation change."
+}
