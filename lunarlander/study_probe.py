@@ -53,8 +53,8 @@ def features(s,a):
     return np.outer(np.eye(4)[a],x).ravel()
 
 class Probe(gym.Wrapper):
-    def __init__(self,mode,prefix,window=None,fit=None,grid=None,telemetry=False):
-        env=gym.make(FRICTION_ENV_ID,continuous=False,**({} if grid is None else
+    def __init__(self,mode,prefix,window=None,fit=None,grid=None,telemetry=False,render_mode=None):
+        env=gym.make(FRICTION_ENV_ID,continuous=False,render_mode=render_mode,**({} if grid is None else
                      dict(enable_wind=bool(any(grid)),wind_power=grid[0],turbulence_power=grid[1])))
         if grid is None:
             env=FocusedWind(env)
