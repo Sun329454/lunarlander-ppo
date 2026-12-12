@@ -1,64 +1,36 @@
 # LunarLander PPO：抗风与目标区着陆
 
-强化学习课程项目 7。默认采用高摩擦环境与目标对齐奖励；稳定下降引导保留为候选实验。历次版本见 [CHANGELOG](CHANGELOG.md)。
+强化学习课程项目 7。当前方案：**完整 PPO 策略＋自行实现的在线扰动补偿（仅横向力）＋稳定接地后停止点火**。使用高摩擦环境 `friction-v1`；成功指自然停稳、中心在平台内且双脚真实接地，超时算失败。
 
-## 当前默认方案
+## 当前结果：同一套模型、同一套测试种子
 
-- `friction-v1`：修复接触状态，地面与起落架摩擦均为 2.0；使用有限摩擦，保留旋转、翻倒和再次离地，不锁定脚部。
-- `goal-v1`：最终目标区停稳 +100，其他停稳 0，碰撞/越界 −100。成功要求自然停稳、中心在平台内、双腿实际接地；不等同于首次触地精准。
-- 风训练使用 `focused-v1`：25% 无风、50% 全范围随机风、25% 中强联合风。风力与力矩随时间变化，接地期间停风，腾空后恢复。
+使用已有完整训练模型 **201–205**，本轮不重训 PPO。11 个方案共用环境种子 **840000–840099**、15 个风况；每方案 7,500 回合，共 **82,500 回合**。平均值为 15 风况等权平均。
 
-## 新实验：稳定后下降引导
+| 方案 | 平均成功率 | 无风 | 横风 20/0 | 强组合风 20/2 |
+|---|---:|---:|---:|---:|
+| 基础策略 D0：关闭补偿与停火 | 80.87% | 99.20% | 65.60% | 41.20% |
+| 同学原版 Neural-Fly 复合更新 | 81.47% | 99.80% | 65.20% | 40.60% |
+| 自行实现补偿：仅横向力 | 85.32% | 100.00% | 77.40% | 45.40% |
+| **当前：仅横向力＋接地停火** | **86.23%** | **100.00%** | **79.20%** | **46.40%** |
 
-`descent-v1` 根据横向偏移、漂移和旋转调整目标高度与下降速度，并部分放松空中的竖直姿态要求；PPO 自己选择动作，没有额外控制器接管。
+当前组合比 D0 提高 **5.36 个百分点**，五个模型均改善。停火单独增加 **0.91 个百分点**，超时率 2.53%→1.51%，救回 69 个原超时回合、新增 1 个失败。仍低于旧 +1 个百分点工程门槛，按明确采用决定启用。关闭额外转矩的单独优势尚不确定；触地前预判未加入。100% 仅指本批无风样本，强组合风仍是短板。
 
-三组配对训练，每个模型在高摩擦环境新增 524,288 步；四个场景共测试 2,400 回合。下表为最终目标区停稳率，每格 300 回合。
+[全部 11 方案与统计口径](artifacts/control_benchmark_v3/report.md) · [结论](artifacts/control_benchmark_v3/findings.md) · [15 风况图](artifacts/control_benchmark_v3/wind_grid.png) · [逐回合数据](artifacts/control_benchmark_v3/test.csv) · [展示视频](artifacts/current_controller_v3/README.md)
 
-| 场景 | 基线 PPO | 稳定下降 PPO |
-|---|---:|---:|
-| 无风 | 100.0% | 100.0% |
-| 主风场 15/1.5 | 68.7% | 71.0% |
-| 纯风 20 | 60.7% | 60.0% |
-| 强组合风 20/2 | 34.7% | 38.0% |
+## 两项改动
 
-主风场提高 2.3 个百分点，配对 bootstrap 95% 区间为 −4.0 至 +8.7 个百分点，未达到预设工程门槛。按预设近地悬停判据，两组均未记录到悬停；触地速度也未全面改善。因此保留为候选，不替换默认 `goal-v1`。
+- **在线扰动补偿**：在同学的补偿框架上，用动作后运动残差＋EMA 替代官方网络；扰动估计与纠偏反馈分开，积累 3 步后启用，近地逐渐减弱倾角修正，首次触地后关闭。保持仅横向力配置，PPO 仍观察真实姿态和角速度。这是替代补偿方法，并非完整重写 Neural-Fly。
+- **稳定接地停火**：双脚接地、在平台安全范围内，速度、倾斜和旋转持续满足阈值 5 帧后不点火；失稳则交还 PPO。参数见 [当前配置](configs/current_controller.json)，不锁脚、不强制判成功。
 
-[完整实验](artifacts/descent_v1/report.md) · [逐回合数据](artifacts/descent_v1/evaluation/episodes.csv) · [固定种子对照视频](artifacts/descent_v1/demos/index.html) · [改善与退步案例](artifacts/descent_v1/demos/examples/index.html)
+## 运行与复现
 
-固定视频未按结果筛选；案例视频在测试后各选一例改善与退步，并明确标注，不能代替整体统计。
-
-## 强风失败诊断与近地姿态候选
-
-对既有回合按真实首次触点和最终结局交叉统计，并保留逐步轨迹及两个配对案例。另完成三训练种子的近地姿态奖励对照。强组合风目标区停稳率为 46.0% → 44.0%，未达到预设采用门槛，默认仍为 goal-v1。[诊断、对照与复现](artifacts/attitude_v1/report.md)
-
-## 近地横向偏差候选
-
-根据强组合风回放，测试近地腾空时的额外横向偏差成本。三种子配对实验中，主风场最终停稳率为 70.3% → 74.0%，强组合风为 41.0% → 39.0%。候选未达到预设采用门槛，默认保留 goal-v1。[实验结果与复现](artifacts/lateral_v1/report.md)
-
-## 近地向外速度候选
-
-对接近平台边界、且正向外漂的低空状态增加奖励成本。强组合风下，首次触点入台率为 48.7% → 54.7%，最终目标区停稳率两组均为 39.3%。候选未达到预设采用门槛。[实验结果与复现](artifacts/outward_v1/report.md)
-
-## 运行
-
-Python 3.11–3.13，依赖见 `requirements.txt`。在项目根目录执行，输出目录必须未使用：
+Python 3.11–3.13；在项目根目录执行，输出目录需尚未存在：
 
 ```bash
 python -m pip install -r requirements.txt
+python -m lunarlander --output artifacts/my_replay --model 201 --seed 840000 --wind 20 --turbulence 2 --video
+# 同模型同环境关闭停火：增加 --no-settle
 python -m unittest discover -s tests -v
-
-# 复现三种子、两组配对实验
-python -m lunarlander.study_descent train --study artifacts/descent_recheck --workers 6
-python -m lunarlander.study_descent evaluate --study artifacts/descent_recheck --workers 6
-python -m scripts.make_descent_demos --study artifacts/descent_recheck
-python -m scripts.make_descent_cases --study artifacts/descent_recheck
-python -m scripts.report_descent --study artifacts/descent_recheck
 ```
 
-单独训练仍用 `python -m lunarlander.train`；显式传入 `--reward-version descent-v1` 才启用新引导，风随机化需同时指定 `--domain randomized --wind-distribution focused-v1`。
-
-## 历史版本
-
-[高摩擦物理检查与视频](artifacts/friction_v1/report.md) · [奖励优化](artifacts/reward_study_v1/analysis_v2/report.md) · [风分布优化](artifacts/wind_focus_v1/analysis/report.md)。旧环境成绩不能与本轮直接比较，历史协议与数据保留。
-
-`lunarlander/` 算法与环境；`scripts/` 复现与演示；`tests/` 自动检查；`artifacts/` 权重、实验证据与视频。课程报告与 PPT 不放在仓库中。
+[统一比较复现步骤](development/CONTROL_BENCHMARK.md) · [五模型完整训练程序](lunarlander/study_full_pipeline.py) · [历次改动](CHANGELOG.md)。旧测试数据作为训练与溯源证据保留，不与本轮百分比拼接；当前结果以 `control_benchmark_v3` 为准。仓库不包含课程报告、PPT 或观测噪声测试。
