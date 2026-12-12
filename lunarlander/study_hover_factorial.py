@@ -49,26 +49,19 @@ class FinalAttitude(gym.Wrapper):
 
     def reset(self, **kwargs):
         self.contacted = False
-        self.attitude_total = 0.
         return self.env.reset(**kwargs)
 
     def step(self, action):
         obs,r,t,tr,info = self.env.step(action)
         x,y,vx,vy,theta,omega,left,right = obs[:8]
         self.contacted |= bool(left or right)
-        cost = 0.
         if not (self.contacted or t or tr) and vy < 0:
             gate = ramp((.15-y)/.15)
             if self.conditional:
                 lo,hi = pad_bounds_normalized(self.unwrapped)
                 d = x-(lo+hi)/2
                 gate *= ramp((hi-lo-abs(d))/((hi-lo)/2)) * ramp((.12-np.sign(d)*vx)/.12)
-            cost = float(gate*(.30*min(1.,(theta/.35)**2)+.15*min(1.,(omega/.30)**2)))
-            r -= cost
-        self.attitude_total += cost
-        info = {**info, 'attitude_cost': cost, 'attitude_episode_cost': self.attitude_total}
-        if 'training_episode_return' in info:
-            info['training_episode_return'] -= self.attitude_total
+            r -= gate*(.30*min(1.,(theta/.35)**2)+.15*min(1.,(omega/.30)**2))
         return obs,r,t,tr,info
 
 

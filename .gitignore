@@ -18,26 +18,3 @@ Thumbs.db
 /artifacts/results/slides_data.json
 
 # Trained model ZIPs, CSV evidence, figures and videos are intentionally tracked.
-
-# Unadopted Dec 11 candidates remain local; conclusions are in CHANGELOG.md.
-/artifacts/hover_confirm_v1/
-/artifacts/landing_finish_v1/
-/lunarlander/study_hover_confirm.py
-/scripts/report_hover_confirm.py
-/lunarlander/study_landing_finish.py
-/scripts/report_landing_finish.py
-/scripts/make_finish_demos.py
-/tests/test_finish_decision.py
-
-# Complete-pipeline smoke runs are local workflow checks, not performance evidence.
-/artifacts/full_pipeline_smoke_v1/
-/artifacts/full_pipeline_recheck_smoke_v1/
-/full_pipeline_init.log
-/full_pipeline_smoke_init.log
-
-# Withdrawn Dec 11 evidence stays in the prior commit and local archive.
-/artifacts/adaptive_v1/
-/artifacts/axis_adaptive_v1/
-/artifacts/fresh_ppo_v1/
-/artifacts/touchdown_diagnostic_v1/
-/development/DEC11_REVIEW.md

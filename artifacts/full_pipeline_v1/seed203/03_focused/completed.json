@@ -1,8 +1,0 @@
-{
-  "actual_steps": 1048576,
-  "total_steps_including_initial": 1900544,
-  "n_updates": 720,
-  "best_sha256": "013aa336e878646af92a3d7ce4b690cc4d7e74265b0306cc6e7f468842ed2fde",
-  "final_sha256": "013aa336e878646af92a3d7ce4b690cc4d7e74265b0306cc6e7f468842ed2fde",
-  "elapsed_seconds": 599.1768629550934
-}

@@ -1,74 +1,64 @@
 # LunarLander PPO：抗风与目标区着陆
 
-强化学习课程项目 7。当前默认方案为 **在线扰动补偿＋稳定接地后停止点火**。最终评估使用高摩擦 `friction-v1`，成功要求目标区内双腿真实接地并自然停稳；保持四动作。历次版本见 [CHANGELOG](CHANGELOG.md)。
+强化学习课程项目 7。默认采用高摩擦环境与目标对齐奖励；稳定下降引导保留为候选实验。历次版本见 [CHANGELOG](CHANGELOG.md)。
 
-## 1. 在线扰动补偿
+## 当前默认方案
 
-原版已经有在线补偿，本次回应“能否自行实现优化”的建议，在原框架上自行实现较简单的估计与补偿模块：
+- `friction-v1`：修复接触状态，地面与起落架摩擦均为 2.0；使用有限摩擦，保留旋转、翻倒和再次离地，不锁定脚部。
+- `goal-v1`：最终目标区停稳 +100，其他停稳 0，碰撞/越界 −100。成功要求自然停稳、中心在平台内、双腿实际接地；不等同于首次触地精准。
+- 风训练使用 `focused-v1`：25% 无风、50% 全范围随机风、25% 中强联合风。风力与力矩随时间变化，接地期间停风，腾空后恢复。
 
-- 用动作后的运动残差＋EMA 平滑估计扰动，替代直接调用官方 `Phi_Net` 和域分类网络。
-- 将扰动估计与位置、姿态纠偏反馈分开，便于解释和调整。
-- 增加 3 步观测积累后启用补偿，并在接近地面时逐渐减弱倾角修正。
+## 新实验：稳定后下降引导
 
-限幅、首次触地后关闭补偿等机制沿用原版。当前使用横向力补偿，PPO 继续根据真实角度和角速度控制姿态；在线不读取风力真值，离线校准可使用模拟器标签。这是自实现的替代补偿方法，并非完整重写 Neural-Fly 网络。
+`descent-v1` 根据横向偏移、漂移和旋转调整目标高度与下降速度，并部分放松空中的竖直姿态要求；PPO 自己选择动作，没有额外控制器接管。
 
-五个独立种子从随机网络开始，分别重建完整训练链及各自的补偿器，每种子 4,718,592 步。以下为 15 风况、每模型每风况 100 回合的补偿单项对照，两组均关闭收尾规则：
+三组配对训练，每个模型在高摩擦环境新增 524,288 步；四个场景共测试 2,400 回合。下表为最终目标区停稳率，每格 300 回合。
 
-| 方案 | 15 风况平均成功率 | 无风 | 强组合风 20/2 |
-|---|---:|---:|---:|
-| 无补偿 | 80.61% | 98.80% | 46.00% |
-| 在线扰动补偿 | 85.29% | 99.40% | 51.80% |
+| 场景 | 基线 PPO | 稳定下降 PPO |
+|---|---:|---:|
+| 无风 | 100.0% | 100.0% |
+| 主风场 15/1.5 | 68.7% | 71.0% |
+| 纯风 20 | 60.7% | 60.0% |
+| 强组合风 20/2 | 34.7% | 38.0% |
 
-平均提升 **4.68 个百分点**，95% 配对区间 [+2.97,+6.63]，五个种子均改善。这证明的是本轮相对无补偿的收益，不能据此宣称优于原版网络方案。新种子表现仍有 74.40%–92.40% 的差异；双通道消融结果保留在完整证据中。
+主风场提高 2.3 个百分点，配对 bootstrap 95% 区间为 −4.0 至 +8.7 个百分点，未达到预设工程门槛。按预设近地悬停判据，两组均未记录到悬停；触地速度也未全面改善。因此保留为候选，不替换默认 `goal-v1`。
 
-[完整训练与结果](artifacts/full_pipeline_v1/report.md) · [逐风况数据](artifacts/full_pipeline_v1/grid.csv) · [固定种子对照视频](artifacts/full_pipeline_v1/demos/index.html)
+[完整实验](artifacts/descent_v1/report.md) · [逐回合数据](artifacts/descent_v1/evaluation/episodes.csv) · [固定种子对照视频](artifacts/descent_v1/demos/index.html) · [改善与退步案例](artifacts/descent_v1/demos/examples/index.html)
 
-## 2. 稳定接地后停止点火（已启用）
+固定视频未按结果筛选；案例视频在测试后各选一例改善与退步，并明确标注，不能代替整体统计。
 
-双脚真实接地、中心在平台安全范围内，且速度、倾斜和旋转连续满足阈值 5 帧（0.1 秒）后，关闭发动机，让物理引擎自然判定停稳；状态失稳或接触丢失时交还 PPO 控制。
+## 强风失败诊断与近地姿态候选
 
-在另一套独立测试种子上，成功率 **81.41%→82.37%（+0.96 个百分点）**，超时率 2.92%→1.96%；救回 74 个原超时回合，新增 2 个失败。多重比较校正后的约 98.33% 区间为 [+0.11,+2.15]。
+对既有回合按真实首次触点和最终结局交叉统计，并保留逐步轨迹及两个配对案例。另完成三训练种子的近地姿态奖励对照。强组合风目标区停稳率为 46.0% → 44.0%，未达到预设采用门槛，默认仍为 goal-v1。[诊断、对照与复现](artifacts/attitude_v1/report.md)
 
-**12/12 起默认启用**，沿用已测试参数，不改变 PPO 权重、奖励或成功判据。观察到的小幅收益略低于原定 +1 个百分点门槛；本项目此次明确选择采用，原实验报告中的门槛判定和原始数据保留。两项结果来自不同测试种子，应分别与各自对照比较。
+## 近地横向偏差候选
 
-[完整复核与限制](artifacts/full_pipeline_recheck_v1/report.md) · [救回与退步视频（按结果选例）](artifacts/full_pipeline_recheck_v1/cases/index.html)
+根据强组合风回放，测试近地腾空时的额外横向偏差成本。三种子配对实验中，主风场最终停稳率为 70.3% → 74.0%，强组合风为 41.0% → 39.0%。候选未达到预设采用门槛，默认保留 goal-v1。[实验结果与复现](artifacts/lateral_v1/report.md)
 
-## 运行当前方案
+## 近地向外速度候选
 
-[当前配置](configs/current_controller.json) 默认启用两项功能，并沿用五个完整训练模型。以下命令默认运行模型 201；`--model 202` 等参数可切换独立训练种子。
+对接近平台边界、且正向外漂的低空状态增加奖励成本。强组合风下，首次触点入台率为 48.7% → 54.7%，最终目标区停稳率两组均为 39.3%。候选未达到预设采用门槛。[实验结果与复现](artifacts/outward_v1/report.md)
 
-```bash
-python -m lunarlander --output artifacts/current_demo --video
-# 同一初始条件关闭接地停火，作配对对照
-python -m lunarlander --output artifacts/current_control --video --no-settle
-```
+## 运行
 
-可用 `--wind 15 --turbulence 1 --seed 730000` 指定风况和环境种子；输出目录必须是新目录。历史实验入口保留原分组设置，不随当前默认配置变化。
-
-[当前入口的验证与视频](artifacts/current_controller_v2/index.html)
-
-## 复现
-
-Python 3.11–3.13，在项目根目录执行。新输出目录须不存在，完成阶段可按原命令续跑。
+Python 3.11–3.13，依赖见 `requirements.txt`。在项目根目录执行，输出目录必须未使用：
 
 ```bash
 python -m pip install -r requirements.txt
-python -m unittest discover -s tests -q
+python -m unittest discover -s tests -v
 
-# 完整训练、独立校准及补偿对照
-python -m lunarlander.study_full_pipeline init --output artifacts/full_repeat
-python -m lunarlander.study_full_pipeline train --output artifacts/full_repeat --workers 5
-python -m lunarlander.study_full_pipeline calibrate --output artifacts/full_repeat --workers 5
-python -m lunarlander.study_full_pipeline evaluate --output artifacts/full_repeat --workers 4
-
-# 收尾规则验证、配对测试及分析
-python -m lunarlander.study_full_recheck init --output artifacts/finish_repeat --study artifacts/full_repeat
-python -m lunarlander.study_full_recheck validation --output artifacts/finish_repeat --workers 4
-python -m lunarlander.study_full_recheck test --output artifacts/finish_repeat --workers 4
-python -m scripts.report_full_pipeline --study artifacts/full_repeat --recheck artifacts/finish_repeat
-python -m scripts.audit_full_pipeline --study artifacts/full_repeat
-python -m scripts.make_full_pipeline_demos --study artifacts/full_repeat --recheck artifacts/finish_repeat
-python -m scripts.make_full_pipeline_cases --recheck artifacts/finish_repeat
+# 复现三种子、两组配对实验
+python -m lunarlander.study_descent train --study artifacts/descent_recheck --workers 6
+python -m lunarlander.study_descent evaluate --study artifacts/descent_recheck --workers 6
+python -m scripts.make_descent_demos --study artifacts/descent_recheck
+python -m scripts.make_descent_cases --study artifacts/descent_recheck
+python -m scripts.report_descent --study artifacts/descent_recheck
 ```
 
-收尾复核保留预判、组合等对照数据以便审查；它们没有作为本次功能采用。`artifacts/` 保存模型、训练记录、逐回合数据与视频，仓库不包含课程报告和 PPT。完整训练链继承了历史预训练与引导阶段，重建该链不等于证明每一阶段独立有效。
+单独训练仍用 `python -m lunarlander.train`；显式传入 `--reward-version descent-v1` 才启用新引导，风随机化需同时指定 `--domain randomized --wind-distribution focused-v1`。
+
+## 历史版本
+
+[高摩擦物理检查与视频](artifacts/friction_v1/report.md) · [奖励优化](artifacts/reward_study_v1/analysis_v2/report.md) · [风分布优化](artifacts/wind_focus_v1/analysis/report.md)。旧环境成绩不能与本轮直接比较，历史协议与数据保留。
+
+`lunarlander/` 算法与环境；`scripts/` 复现与演示；`tests/` 自动检查；`artifacts/` 权重、实验证据与视频。课程报告与 PPT 不放在仓库中。
