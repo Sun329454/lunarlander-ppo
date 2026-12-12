@@ -1,0 +1,10 @@
+{
+  "sources": {
+    "scripts/report_control_benchmark.py": "53584e195dfd80b477d04b4bf36049dde4ebae5b56781b1cd3c4d9eba8b45c3e",
+    "scripts/plot_control_benchmark.py": "d317c8f4bd953ec1b65ff06cb75d7897fdecc633d1e3aa0dfe07dbd96656b407",
+    "scripts/report_full_pipeline.py": "6e9c871aaa245c85d46a2f82c73988200b8e4e9b77cf1972c11d7a1ad383937b",
+    "tests/test_control_benchmark.py": "c89d1eb8de070db573db84fc082c6fb9bd9be78075b36573a54c19dc4c18866b"
+  },
+  "timing": "Before any final test episodes",
+  "comparison_plan": "Four preregistered primary comparisons; remaining contrasts exploratory; all 11 arms and 15 winds reported"
+}

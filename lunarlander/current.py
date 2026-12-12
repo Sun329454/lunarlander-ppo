@@ -16,7 +16,8 @@ from .landing import landing_state
 from .landing_finish import FinishConfig
 from .paths import ROOT
 from .study_full_pipeline import read, write, sha, runtime
-from .study_full_recheck import verify, replay
+from .study_full_recheck import replay
+from .study_control_benchmark import verify, audit
 from .study_probe import WINDOW_MASK
 
 
@@ -25,13 +26,21 @@ PROFILE = ROOT / 'configs/current_controller.json'
 
 def load_profile(path=PROFILE, *, no_settle=False):
     profile = read(path)
-    protocol, study = verify(ROOT / profile['recheck'])
+    benchmark = ROOT / profile['benchmark']
+    base, controls = verify(benchmark)
+    audit(benchmark)
+    study = ROOT / base['study']
     if study.resolve() != (ROOT / profile['study']).resolve():
         raise ValueError('Controller and evidence refer to different training studies')
-    if profile['default_arm'] != 'settle' or profile['finish'] != protocol['candidates']['settle']:
+    expected = dict(lookahead=0., settle=True, **controls['finish'])
+    if profile['default_arm'] != 'force_settle' or profile['finish'] != expected:
         raise ValueError('Current controller must use the exact tested settle configuration')
-    arm = 'baseline' if no_settle else profile['default_arm']
-    config = FinishConfig(**protocol['candidates'][arm])
+    arm = 'ema_force' if no_settle else profile['default_arm']
+    spec = controls['controls'][arm]
+    if spec['method'] != 'ema_force' or spec['lookahead'] != 0.:
+        raise ValueError('Deployment must use force-only compensation without precontact prediction')
+    config = FinishConfig(lookahead=spec['lookahead'], settle=spec['settle'], **controls['finish'])
+    protocol = dict(models=base['training_seeds'], compensation=base['compensation'])
     return profile, protocol, study, arm, config
 
 
@@ -93,7 +102,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True, help='New output directory')
     parser.add_argument('--model', type=int, help='Independent training seed; defaults to 201')
-    parser.add_argument('--seed', type=int, default=730000, help='Environment seed')
+    parser.add_argument('--seed', type=int, default=840000, help='Environment seed')
     parser.add_argument('--wind', type=float, default=0.)
     parser.add_argument('--turbulence', type=float, default=0.)
     parser.add_argument('--no-settle', action='store_true', help='Explicitly disable shutdown for a paired control')
@@ -114,7 +123,7 @@ def main(argv=None):
         headless = run_episode(study, protocol, config, model, args.seed, grid)
         if result != headless:
             raise ValueError('Rendering changed the recorded episode')
-    evidence = pd.read_csv(ROOT / profile['recheck'] / 'test.csv')
+    evidence = pd.read_csv(ROOT / profile['benchmark'] / 'test.csv')
     matched = evidence[(evidence.model == model) & (evidence.arm == arm) &
                        (evidence.seed == args.seed) & (evidence.wind == grid[0]) & (evidence.turb == grid[1])]
     if len(matched) == 1:

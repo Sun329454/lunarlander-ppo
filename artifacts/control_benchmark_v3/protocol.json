@@ -1,0 +1,109 @@
+{
+  "version": "control-benchmark-v3",
+  "smoke": false,
+  "study": "artifacts/full_pipeline_v1",
+  "source_protocol_sha": "4ad955758e793f6c796de7e9f3e9af036f941ef618b0eb57ef645715dbf0f3c3",
+  "training_seeds": [
+    201,
+    202,
+    203,
+    204,
+    205
+  ],
+  "training": "Reuse the exact existing complete-pipeline PPO weights 201-205; NO PPO retraining or seed replacement.",
+  "grid": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      10,
+      0
+    ],
+    [
+      10,
+      1
+    ],
+    [
+      10,
+      2
+    ],
+    [
+      15,
+      0
+    ],
+    [
+      15,
+      1
+    ],
+    [
+      15,
+      2
+    ],
+    [
+      20,
+      0
+    ],
+    [
+      20,
+      1
+    ],
+    [
+      20,
+      2
+    ]
+  ],
+  "representation": {
+    "start": 821000,
+    "count": 12,
+    "epochs": 18,
+    "per_seed": false,
+    "fit_seed": 907,
+    "gains": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "numerical_solve": "Same ridge objective lambda=.02, solved by augmented float64 QR. Original float32 normal equations were singular on the pooled data. Corrected before validation/test; no hyperparameter or objective change."
+  },
+  "controller_validation": {
+    "start": 826000,
+    "count": 20
+  },
+  "test": {
+    "start": 840000,
+    "count": 100
+  },
+  "compensation": {
+    "gain": 1.0,
+    "alpha": 0.1,
+    "tracking_gain": 0.25,
+    "warmup": 3,
+    "fade_height": 0.15
+  },
+  "physics": "friction-v1; terrain and leg friction 2; natural termination only",
+  "success": "Natural stable termination, no crash/out of bounds, center inside physical pad, both actual ground contacts. Timeout is failure.",
+  "scope": "Only online compensation and pre/post-contact control; no historical reward/wind/hover retraining and no observation-noise tests.",
+  "calibration": "Reuse the SAME original per-seed residual calibration for every compensation method. Refit ONE shared original Neural-Fly basis on pooled trajectories of all five existing models, as in the original method; do not transfer the old 3-model basis.",
+  "test_rule": "One untouched final environment bank shared by all arms, with identical terrain/initial state/wind phase. No final-test tuning or model filtering."
+}

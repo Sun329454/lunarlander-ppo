@@ -41,3 +41,6 @@ Thumbs.db
 /artifacts/fresh_ppo_v1/
 /artifacts/touchdown_diagnostic_v1/
 /development/DEC11_REVIEW.md
+
+# Local workflow checks, not performance evidence.
+/artifacts/control_benchmark_smoke_v*/

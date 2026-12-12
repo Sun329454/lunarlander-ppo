@@ -1,0 +1,7 @@
+{
+  "episodes": 82500,
+  "sha256": "a43fdfd946688d9fa5825b2faf5732554c80a91b34547020c89882aa1719120b",
+  "lock_sha": "39d8086f45cb68704da6b6ed8abcd66f9ee2b54fff5b57e80f03a94e813e646c",
+  "complete_pairing": true,
+  "identical_initial_states": true
+}

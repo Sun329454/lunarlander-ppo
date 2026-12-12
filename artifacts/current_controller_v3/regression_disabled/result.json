@@ -1,0 +1,32 @@
+{
+  "profile_version": "control-unified-v1-20261212",
+  "profile_sha256": "4445e084c2b3e9d3fbed00f851eefebfcc9f71788f3693e8b6ede4c7a1889b95",
+  "model": 204,
+  "seed": 840017,
+  "wind": 20.0,
+  "turbulence": 2.0,
+  "arm": "ema_force",
+  "shutdown_enabled": false,
+  "finish": {
+    "lookahead": 0.0,
+    "settle": false,
+    "speed": 0.05,
+    "omega": 0.06,
+    "angle": 0.26,
+    "dwell": 5,
+    "margin": 0.02
+  },
+  "result": {
+    "success": 1,
+    "timeout": 0,
+    "steps": 245,
+    "fuel": 37.89000000000011,
+    "first_step": 181,
+    "settle_steps": 0,
+    "gate_entries": 0,
+    "gate_releases": 0,
+    "changed": 30
+  },
+  "rendered_matches_headless": true,
+  "matches_locked_test": true
+}

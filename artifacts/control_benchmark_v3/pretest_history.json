@@ -1,0 +1,7 @@
+{
+  "scope": "User explicitly chose existing five models and only control comparisons. Historical retraining was stopped and archived.",
+  "v1": "Collected 7002 trajectory segments from existing models; unused per-model neural fits were not validated or tested.",
+  "v2": "Restored original pooled shared representation training, but float32 normal-equation solve failed before validation/test.",
+  "v3": "Same fixed data, seed 907, 18 epochs, networks, ridge=.02 and objective; use stable float64 augmented QR. All five numerical/controller regression tests passed before validation/test.",
+  "data_reuse": "Only the already collected fitting trajectories were copied by hash; no original per-model neural weights were used."
+}

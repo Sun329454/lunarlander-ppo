@@ -1,0 +1,26 @@
+{
+  "seed": 204,
+  "requested_steps": 262144,
+  "initialization": {
+    "path": "artifacts/full_pipeline_v1/seed204/transitions/window_initial.zip",
+    "sha256": "c363ffa5504566165d9178fd304992ddd6ba56e658f40204eea2b43ea4ccf053",
+    "retains_optimizer": true
+  },
+  "initial_model_timesteps": 262144,
+  "stage": {
+    "name": "08_landing",
+    "steps": 262144,
+    "environment": "friction-v1",
+    "reward": "D0",
+    "domain": "randomized",
+    "distribution": "focused-v1",
+    "checkpoint": "final"
+  },
+  "observation": 15,
+  "actions": 4,
+  "n_envs": 16,
+  "n_steps": 1024,
+  "batch_size": 64,
+  "n_epochs": 4,
+  "checkpoint_rule": "fixed final update"
+}

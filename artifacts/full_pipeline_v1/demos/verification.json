@@ -1,0 +1,133 @@
+{
+  "plan": {
+    "model": 201,
+    "seed": 730000,
+    "grids": [
+      [
+        0,
+        0
+      ],
+      [
+        15,
+        1
+      ],
+      [
+        20,
+        2
+      ]
+    ],
+    "selection": "Fixed before training, regardless of outcome"
+  },
+  "videos": [
+    {
+      "grid": [
+        0,
+        0
+      ],
+      "results": {
+        "none": {
+          "success": 1,
+          "timeout": 0,
+          "steps": 277,
+          "fuel": 46.13999999999993,
+          "changed": 0,
+          "first_step": 244
+        },
+        "force_only": {
+          "success": 1,
+          "timeout": 0,
+          "steps": 277,
+          "fuel": 46.07999999999993,
+          "changed": 3,
+          "first_step": 243
+        }
+      }
+    },
+    {
+      "grid": [
+        15,
+        1
+      ],
+      "results": {
+        "none": {
+          "success": 1,
+          "timeout": 0,
+          "steps": 264,
+          "fuel": 41.879999999999995,
+          "changed": 0,
+          "first_step": 202
+        },
+        "force_only": {
+          "success": 1,
+          "timeout": 0,
+          "steps": 236,
+          "fuel": 38.460000000000036,
+          "changed": 42,
+          "first_step": 180
+        }
+      }
+    },
+    {
+      "grid": [
+        20,
+        2
+      ],
+      "results": {
+        "none": {
+          "success": 0,
+          "timeout": 0,
+          "steps": 257,
+          "fuel": 29.490000000000176,
+          "changed": 0,
+          "first_step": 113
+        },
+        "force_only": {
+          "success": 0,
+          "timeout": 0,
+          "steps": 204,
+          "fuel": 26.01000000000012,
+          "changed": 5,
+          "first_step": 109
+        }
+      }
+    },
+    {
+      "recheck": {
+        "model": 201,
+        "seed": 740000,
+        "grid": [
+          20,
+          2
+        ]
+      },
+      "candidate": "settle",
+      "adopted": "baseline",
+      "results": {
+        "baseline": {
+          "success": 0,
+          "timeout": 0,
+          "steps": 280,
+          "fuel": 39.33000000000001,
+          "first_step": 231,
+          "settle_steps": 0,
+          "gate_entries": 0,
+          "gate_releases": 0,
+          "changed": 52
+        },
+        "settle": {
+          "success": 0,
+          "timeout": 0,
+          "steps": 280,
+          "fuel": 39.33000000000001,
+          "first_step": 231,
+          "settle_steps": 0,
+          "gate_entries": 0,
+          "gate_releases": 0,
+          "changed": 52
+        }
+      }
+    }
+  ],
+  "source_sha": "b0091872e8893c2bd7dac4a6bbe6f94c25709917b663fedfad391a2581e7b0fd",
+  "all_match_locked_test_and_headless": true
+}

@@ -1,0 +1,54 @@
+{
+  "fixed": "Model 201, first unified environment seed 840000, nominal and 20/2, selected independently of outcome.",
+  "posthoc": "First recovery and first regression in lexicographic model/wind/turb/seed order; explicitly post-test examples, not aggregate evidence.",
+  "jobs": [
+    {
+      "name": "nominal",
+      "model": 201,
+      "wind": 0,
+      "turb": 0,
+      "seed": 840000,
+      "no_settle": false
+    },
+    {
+      "name": "strong",
+      "model": 201,
+      "wind": 20,
+      "turb": 2,
+      "seed": 840000,
+      "no_settle": false
+    },
+    {
+      "name": "recovery_disabled",
+      "model": 201,
+      "wind": 5,
+      "turb": 2,
+      "seed": 840021,
+      "no_settle": true
+    },
+    {
+      "name": "recovery_enabled",
+      "model": 201,
+      "wind": 5,
+      "turb": 2,
+      "seed": 840021,
+      "no_settle": false
+    },
+    {
+      "name": "regression_disabled",
+      "model": 204,
+      "wind": 20,
+      "turb": 2,
+      "seed": 840017,
+      "no_settle": true
+    },
+    {
+      "name": "regression_enabled",
+      "model": 204,
+      "wind": 20,
+      "turb": 2,
+      "seed": 840017,
+      "no_settle": false
+    }
+  ]
+}

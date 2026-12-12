@@ -1,0 +1,16 @@
+{
+  "basis_sha": "34a2c8d93ea7264d8919dcfe881a1ace23c42c20435c11037df78eb586c30307",
+  "segments": 7002,
+  "fit_seed": 907,
+  "epochs": 18,
+  "elapsed_seconds": 6.581983327865601,
+  "upstream_sha": "cc927bfcb2568b441e1d64860b6b20591e5854788e8126d42f512eb58931146a",
+  "data_hashes": {
+    "201": "b69869ac0815872bd325f2784a17c193a208b7931240112ffc1f5bd4f97c42c9",
+    "202": "78b7e9342ae4307b7c2f9d1eaab7b4751d03fc6867ad87c2b51ecc7bc1361736",
+    "203": "2efecd204c7239eec994412004f7567a6e9d08c37e5b5a462397c76504275537",
+    "204": "07d4af42c03941efa6e54a4e52df82427cff02ba4f495085621f9858a158545c",
+    "205": "ec7f3db8ef52aa19352c5986f8fba7978d50a3495c7c2bd6204fdba7dbc6638d"
+  },
+  "training_design": "One shared original representation fitted on all five PPO models, as in study_neural_fly.fit"
+}

@@ -1,0 +1,85 @@
+START seed=201 stage=01_nominal steps=1048576
+START seed=202 stage=01_nominal steps=1048576
+START seed=203 stage=01_nominal steps=1048576
+START seed=204 stage=01_nominal steps=1048576
+START seed=205 stage=01_nominal steps=1048576
+DONE seed=201 stage=01_nominal
+START seed=201 stage=02_goal steps=1048576
+DONE seed=204 stage=01_nominal
+START seed=204 stage=02_goal steps=1048576
+DONE seed=205 stage=01_nominal
+START seed=205 stage=02_goal steps=1048576
+DONE seed=203 stage=01_nominal
+DONE seed=202 stage=01_nominal
+START seed=203 stage=02_goal steps=1048576
+START seed=202 stage=02_goal steps=1048576
+DONE seed=201 stage=02_goal
+START seed=201 stage=03_focused steps=1048576
+DONE seed=203 stage=02_goal
+START seed=203 stage=03_focused steps=1048576
+DONE seed=204 stage=02_goal
+START seed=204 stage=03_focused steps=1048576
+DONE seed=202 stage=02_goal
+START seed=202 stage=03_focused steps=1048576
+DONE seed=205 stage=02_goal
+START seed=205 stage=03_focused steps=1048576
+DONE seed=201 stage=03_focused
+START seed=201 stage=04_descent steps=524288
+DONE seed=203 stage=03_focused
+START seed=203 stage=04_descent steps=524288
+DONE seed=204 stage=03_focused
+START seed=204 stage=04_descent steps=524288
+DONE seed=202 stage=03_focused
+START seed=202 stage=04_descent steps=524288
+DONE seed=201 stage=04_descent
+START seed=201 stage=05_hover steps=262144
+DONE seed=203 stage=04_descent
+START seed=203 stage=05_hover steps=262144
+DONE seed=205 stage=03_focused
+START seed=205 stage=04_descent steps=524288
+DONE seed=204 stage=04_descent
+START seed=204 stage=05_hover steps=262144
+DONE seed=201 stage=05_hover
+START seed=201 stage=06_attitude steps=262144
+DONE seed=203 stage=05_hover
+START seed=203 stage=06_attitude steps=262144
+DONE seed=202 stage=04_descent
+START seed=202 stage=05_hover steps=262144
+DONE seed=201 stage=06_attitude
+START seed=201 stage=07_window steps=262144
+DONE seed=204 stage=05_hover
+START seed=204 stage=06_attitude steps=262144
+DONE seed=203 stage=06_attitude
+START seed=203 stage=07_window steps=262144
+DONE seed=205 stage=04_descent
+DONE seed=201 stage=07_window
+START seed=201 stage=08_landing steps=262144
+START seed=205 stage=05_hover steps=262144
+DONE seed=202 stage=05_hover
+START seed=202 stage=06_attitude steps=262144
+DONE seed=204 stage=06_attitude
+START seed=204 stage=07_window steps=262144
+DONE seed=203 stage=07_window
+START seed=203 stage=08_landing steps=262144
+DONE seed=201 stage=08_landing
+TRAIN COMPLETE seed=201
+DONE seed=204 stage=07_window
+START seed=204 stage=08_landing steps=262144
+DONE seed=205 stage=05_hover
+START seed=205 stage=06_attitude steps=262144
+DONE seed=202 stage=06_attitude
+START seed=202 stage=07_window steps=262144
+DONE seed=203 stage=08_landing
+DONE seed=204 stage=08_landing
+DONE seed=202 stage=07_window
+START seed=202 stage=08_landing steps=262144
+DONE seed=205 stage=06_attitude
+START seed=205 stage=07_window steps=262144
+DONE seed=202 stage=08_landing
+TRAIN COMPLETE seed=202
+TRAIN COMPLETE seed=203
+TRAIN COMPLETE seed=204
+DONE seed=205 stage=07_window
+START seed=205 stage=08_landing steps=262144
+DONE seed=205 stage=08_landing
+TRAIN COMPLETE seed=205

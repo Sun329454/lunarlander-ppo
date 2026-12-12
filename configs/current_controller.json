@@ -1,9 +1,8 @@
 {
-  "version": "control-update-v2-20261212",
+  "version": "control-unified-v1-20261212",
   "study": "artifacts/full_pipeline_v1",
-  "recheck": "artifacts/full_pipeline_recheck_v1",
   "default_model": 201,
-  "default_arm": "settle",
+  "default_arm": "force_settle",
   "finish": {
     "lookahead": 0.0,
     "settle": true,
@@ -15,10 +14,12 @@
   },
   "deployment_decision": {
     "date": "2026-12-12",
-    "reason": "Explicit user choice to enable stable-contact engine shutdown.",
-    "original_experiment_recommendation": "baseline",
-    "observed_gain_pp": 0.96,
+    "reason": "Retain explicitly enabled force-only residual compensation plus stable-contact engine shutdown after the unified five-model benchmark.",
+    "original_experiment_recommendation": "Earlier 1 pp adoption threshold not passed; user explicitly chose to enable shutdown.",
+    "observed_gain_pp": 0.9066666666666666,
     "original_minimum_gain_pp": 1.0,
-    "original_experiment_unchanged": true
-  }
+    "original_experiment_unchanged": true,
+    "comparison": "force_settle minus ema_force on shared environment seeds 840000-840099"
+  },
+  "benchmark": "artifacts/control_benchmark_v3"
 }

@@ -1,0 +1,23 @@
+{
+  "git_commit": "95f264a3d8eea7745a55487f9165dbf1e5f51633",
+  "git_dirty": true,
+  "git_status": "M .gitignore\n?? artifacts/control_benchmark_v1/\n?? artifacts/control_benchmark_v2/\n?? artifacts/control_benchmark_v3/\n?? development/CONTROL_BENCHMARK.md\n?? lunarlander/study_control_benchmark.py\n?? scripts/plot_control_benchmark.py\n?? scripts/report_control_benchmark.py\n?? tests/test_control_benchmark.py\n?? third_party/",
+  "recorded_at_utc": "2026-12-12T05:32:46.078278+00:00",
+  "python": "3.13.2",
+  "platform": "Windows-11-10.0.26320-SP0",
+  "versions": {
+    "torch": "2.15.0",
+    "stable-baselines3": "2.9.2",
+    "gymnasium": "1.4.0",
+    "numpy": "2.2.5",
+    "Box2D": "2.3.10",
+    "pandas": "2.3.1",
+    "matplotlib": "3.10.1"
+  },
+  "source_sha256": {
+    "scripts/report_control_benchmark.py": "53584e195dfd80b477d04b4bf36049dde4ebae5b56781b1cd3c4d9eba8b45c3e",
+    "scripts/plot_control_benchmark.py": "d317c8f4bd953ec1b65ff06cb75d7897fdecc633d1e3aa0dfe07dbd96656b407",
+    "scripts/report_full_pipeline.py": "6e9c871aaa245c85d46a2f82c73988200b8e4e9b77cf1972c11d7a1ad383937b",
+    "tests/test_control_benchmark.py": "c89d1eb8de070db573db84fc082c6fb9bd9be78075b36573a54c19dc4c18866b"
+  }
+}

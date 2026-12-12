@@ -1,0 +1,21 @@
+{
+  "git_commit": "95f264a3d8eea7745a55487f9165dbf1e5f51633",
+  "git_dirty": true,
+  "git_status": "M .gitignore\n?? artifacts/control_benchmark_v1/\n?? artifacts/control_benchmark_v2/\n?? artifacts/control_benchmark_v3/\n?? development/CONTROL_BENCHMARK.md\n?? lunarlander/study_control_benchmark.py\n?? scripts/plot_control_benchmark.py\n?? scripts/report_control_benchmark.py\n?? tests/test_control_benchmark.py\n?? third_party/",
+  "recorded_at_utc": "2026-12-12T05:31:20.748805+00:00",
+  "python": "3.13.2",
+  "platform": "Windows-11-10.0.26320-SP0",
+  "versions": {
+    "torch": "2.15.0",
+    "stable-baselines3": "2.9.2",
+    "gymnasium": "1.4.0",
+    "numpy": "2.2.5",
+    "Box2D": "2.3.10",
+    "pandas": "2.3.1",
+    "matplotlib": "3.10.1"
+  },
+  "source_sha256": {
+    "lunarlander/study_control_benchmark.py": "e668100ae63ddce301c0bea3a5f376233a5f2a74c594bfd6873d392a508fc91c",
+    "third_party/neural_fly_0ed5024/mlmodel.py": "cc927bfcb2568b441e1d64860b6b20591e5854788e8126d42f512eb58931146a"
+  }
+}

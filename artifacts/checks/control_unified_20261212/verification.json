@@ -1,0 +1,238 @@
+{
+  "status": "verified before publication",
+  "restored_baseline": "24138e7810a3187a1f6fb804c45a2f1965b69c3f",
+  "rollback_commit": "8759cd682cec24b249bc16790a9a1942ddcf7e74",
+  "rollback_tree_exact": true,
+  "frozen_manifest_files": {
+    "full_pipeline_v1": 2923,
+    "control_benchmark_v3": 1101
+  },
+  "benchmark_rows": 82500,
+  "arms": 11,
+  "models": [
+    201,
+    202,
+    203,
+    204,
+    205
+  ],
+  "environment_seed_range": [
+    840000,
+    840099
+  ],
+  "teammate_artifacts_unchanged": true,
+  "analysis_source_unchanged": true,
+  "tests_passed": 115,
+  "benchmark_test_sha256": "a43fdfd946688d9fa5825b2faf5732554c80a91b34547020c89882aa1719120b",
+  "runtime_profile": {
+    "version": "control-unified-v1-20261212",
+    "study": "artifacts/full_pipeline_v1",
+    "default_model": 201,
+    "default_arm": "force_settle",
+    "finish": {
+      "lookahead": 0.0,
+      "settle": true,
+      "speed": 0.05,
+      "omega": 0.06,
+      "angle": 0.26,
+      "dwell": 5,
+      "margin": 0.02
+    },
+    "deployment_decision": {
+      "date": "2026-12-12",
+      "reason": "Retain explicitly enabled force-only residual compensation plus stable-contact engine shutdown after the unified five-model benchmark.",
+      "original_experiment_recommendation": "Earlier 1 pp adoption threshold not passed; user explicitly chose to enable shutdown.",
+      "observed_gain_pp": 0.9066666666666666,
+      "original_minimum_gain_pp": 1.0,
+      "original_experiment_unchanged": true,
+      "comparison": "force_settle minus ema_force on shared environment seeds 840000-840099"
+    },
+    "benchmark": "artifacts/control_benchmark_v3"
+  },
+  "published_results": [
+    {
+      "arm": "D0",
+      "name": "基础策略：无在线补偿",
+      "episodes": 7500,
+      "average": 80.86666666666666,
+      "nominal": 99.2,
+      "force20": 65.60000000000001,
+      "torque2": 87.2,
+      "strong": 41.199999999999996,
+      "timeout": 2.893333333333333,
+      "fuel": 51.621827999999915
+    },
+    {
+      "arm": "nf_constant",
+      "name": "同学原版：常数基补偿",
+      "episodes": 7500,
+      "average": 83.67999999999999,
+      "nominal": 99.8,
+      "force20": 71.8,
+      "torque2": 87.8,
+      "strong": 42.4,
+      "timeout": 2.5466666666666664,
+      "fuel": 51.34367999999992
+    },
+    {
+      "arm": "nf_prediction",
+      "name": "同学原版：Neural-Fly 预测更新",
+      "episodes": 7500,
+      "average": 80.88,
+      "nominal": 99.6,
+      "force20": 62.4,
+      "torque2": 87.2,
+      "strong": 39.6,
+      "timeout": 3.0133333333333336,
+      "fuel": 50.280975999999946
+    },
+    {
+      "arm": "nf_composite",
+      "name": "同学原版：Neural-Fly 复合更新",
+      "episodes": 7500,
+      "average": 81.46666666666667,
+      "nominal": 99.8,
+      "force20": 65.2,
+      "torque2": 87.8,
+      "strong": 40.6,
+      "timeout": 3.173333333333334,
+      "fuel": 50.220879999999944
+    },
+    {
+      "arm": "ema_dual",
+      "name": "自行实现：在线残差补偿（双通道）",
+      "episodes": 7500,
+      "average": 84.02666666666667,
+      "nominal": 100.0,
+      "force20": 72.39999999999999,
+      "torque2": 87.6,
+      "strong": 43.2,
+      "timeout": 2.7733333333333334,
+      "fuel": 51.01048399999992
+    },
+    {
+      "arm": "ema_force",
+      "name": "自行实现：仅横向力补偿",
+      "episodes": 7500,
+      "average": 85.32,
+      "nominal": 100.0,
+      "force20": 77.4,
+      "torque2": 87.0,
+      "strong": 45.4,
+      "timeout": 2.533333333333333,
+      "fuel": 51.06849199999992
+    },
+    {
+      "arm": "force_predict",
+      "name": "仅横向力＋触地前预判",
+      "episodes": 7500,
+      "average": 85.18666666666667,
+      "nominal": 100.0,
+      "force20": 77.8,
+      "torque2": 87.4,
+      "strong": 45.0,
+      "timeout": 2.4266666666666667,
+      "fuel": 51.23863599999992
+    },
+    {
+      "arm": "force_settle",
+      "name": "仅横向力＋稳定接地停火（当前方案）",
+      "episodes": 7500,
+      "average": 86.22666666666666,
+      "nominal": 100.0,
+      "force20": 79.2,
+      "torque2": 88.2,
+      "strong": 46.400000000000006,
+      "timeout": 1.5066666666666668,
+      "fuel": 51.04743199999992
+    },
+    {
+      "arm": "force_combined",
+      "name": "仅横向力＋预判＋停火",
+      "episodes": 7500,
+      "average": 85.98666666666666,
+      "nominal": 100.0,
+      "force20": 79.0,
+      "torque2": 88.2,
+      "strong": 46.2,
+      "timeout": 1.5733333333333333,
+      "fuel": 51.218503999999925
+    },
+    {
+      "arm": "none_settle",
+      "name": "无补偿＋稳定接地停火",
+      "episodes": 7500,
+      "average": 81.72,
+      "nominal": 99.4,
+      "force20": 66.8,
+      "torque2": 88.2,
+      "strong": 42.199999999999996,
+      "timeout": 2.0,
+      "fuel": 51.599399999999925
+    },
+    {
+      "arm": "nf_settle",
+      "name": "Neural-Fly 复合更新＋接地停火",
+      "episodes": 7500,
+      "average": 82.58666666666666,
+      "nominal": 99.8,
+      "force20": 66.60000000000001,
+      "torque2": 88.2,
+      "strong": 42.6,
+      "timeout": 2.0,
+      "fuel": 50.19603599999995
+    }
+  ],
+  "runtime_profile_sha256": "4445e084c2b3e9d3fbed00f851eefebfcc9f71788f3693e8b6ede4c7a1889b95",
+  "verified_videos": [
+    {
+      "name": "nominal",
+      "model": 201,
+      "seed": 840000,
+      "arm": "force_settle",
+      "success": 1,
+      "timeout": 0
+    },
+    {
+      "name": "recovery_disabled",
+      "model": 201,
+      "seed": 840021,
+      "arm": "ema_force",
+      "success": 0,
+      "timeout": 1
+    },
+    {
+      "name": "recovery_enabled",
+      "model": 201,
+      "seed": 840021,
+      "arm": "force_settle",
+      "success": 1,
+      "timeout": 0
+    },
+    {
+      "name": "regression_disabled",
+      "model": 204,
+      "seed": 840017,
+      "arm": "ema_force",
+      "success": 1,
+      "timeout": 0
+    },
+    {
+      "name": "regression_enabled",
+      "model": 204,
+      "seed": 840017,
+      "arm": "force_settle",
+      "success": 0,
+      "timeout": 1
+    },
+    {
+      "name": "strong",
+      "model": 201,
+      "seed": 840000,
+      "arm": "force_settle",
+      "success": 0,
+      "timeout": 0
+    }
+  ],
+  "archive_note": "Frozen final_verification.json in control_benchmark_v3 records pre-publication state; its false publication flags are historical and deliberately unmodified."
+}

@@ -1,0 +1,11 @@
+{
+  "gain": 0.5,
+  "validation_sha": "5c87c25a58164a541d8ee87c670f7afbfeef8aec9926a31ce103716ca8d219b6",
+  "means": {
+    "0.5": 0.8386666666666667,
+    "1.0": 0.8253333333333334,
+    "2.0": 0.7746666666666666
+  },
+  "rule": "Global composite validation mean across all five models and 15 winds; gains .5/1/2; smaller wins ties. This selected gain applies to all original NF arms. EMA settings are fixed.",
+  "protocol_sha": "027e40c0387eab5794190afeef34d26a57ad1e8ec30677c01342ba9e53933dcc"
+}

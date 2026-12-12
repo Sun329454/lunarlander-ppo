@@ -1,0 +1,11 @@
+{
+  "data_sha": "07d4af42c03941efa6e54a4e52df82427cff02ba4f495085621f9858a158545c",
+  "segments": 990,
+  "parents": {
+    "uniform_attitude": "394d0f531ca58ee30ab1b8c7c2805a995bc7c3ffacdde11683811465f0aaaace",
+    "window": "115f034ca614450404efd1adc197f000a05cbf650d81585920fb827d26e758cb",
+    "D0": "86efe97481c5c5b76f8b42466bfdac49d5bee619b3c8ec307cb543d240912b20"
+  },
+  "source": "artifacts/control_benchmark_v1/seed204/neural_basis/training_data.npz",
+  "note": "Reuse only trajectories collected before validation/test; discard the independently fitted per-model network."
+}

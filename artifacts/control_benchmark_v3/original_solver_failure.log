@@ -1,0 +1,14 @@
+D:\大学课程\大四上\强化学习\.venv\Lib\site-packages\torch\__init__.py:1709: UserWarning: torch.set_default_tensor_type() is deprecated as of PyTorch 2.1, please use torch.set_default_dtype() and torch.set_default_device() as alternatives. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\tensor\python_tensor.cpp:411.)
+  _C._set_default_tensor_type(t)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\大学课程\大四上\强化学习\Project7_LunarLander\lunarlander\study_control_benchmark.py", line 334, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "D:\大学课程\大四上\强化学习\Project7_LunarLander\lunarlander\study_control_benchmark.py", line 330, in main
+    fit_shared(a.output)
+    ~~~~~~~~~~^^^^^^^^^^
+  File "D:\大学课程\大四上\强化学习\Project7_LunarLander\lunarlander\study_control_benchmark.py", line 180, in fit_shared
+    coef=torch.linalg.solve(tr@support+.02*torch.eye(4),tr@target)
+torch._C._LinAlgError: torch.linalg.solve: (Batch element 38): The solver failed because the input matrix is singular.

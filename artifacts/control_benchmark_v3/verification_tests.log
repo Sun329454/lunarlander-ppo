@@ -1,0 +1,10 @@
+test_initial_conditions_do_not_depend_on_model (test_control_benchmark.BenchmarkTests.test_initial_conditions_do_not_depend_on_model) ... ok
+test_known_active_gate_recovery_is_unchanged (test_control_benchmark.BenchmarkTests.test_known_active_gate_recovery_is_unchanged) ... ok
+test_original_online_controllers_are_unchanged (test_control_benchmark.BenchmarkTests.test_original_online_controllers_are_unchanged) ... ok
+test_original_pre_post_contact_controllers_are_unchanged (test_control_benchmark.BenchmarkTests.test_original_pre_post_contact_controllers_are_unchanged) ... ok
+test_large_collinear_basis_matches_augmented_least_squares (test_control_benchmark.RidgeNumericsTests.test_large_collinear_basis_matches_augmented_least_squares) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.653s
+
+OK

@@ -1,0 +1,27 @@
+{
+  "complete": true,
+  "episodes": 82500,
+  "arms": 11,
+  "models": [
+    201,
+    202,
+    203,
+    204,
+    205
+  ],
+  "test_seeds": [
+    840000,
+    840099
+  ],
+  "all_original_model_and_calibration_hashes_matched": true,
+  "identical_initial_conditions": true,
+  "first_contact_invariance": true,
+  "analysis_sources_unchanged": true,
+  "regression_tests_passed": 5,
+  "files_hashed": 1101,
+  "manifest_sha256": "4c4f7c0030cd819d5e4d8aa861afe099ffa2bdcaf22bcf525b377c0687caeb6e",
+  "plot_visually_checked": true,
+  "historical_training_excluded": true,
+  "git_committed": false,
+  "github_pushed": false
+}

@@ -24,12 +24,12 @@ class CurrentControllerTests(unittest.TestCase):
     def test_cli_default_enables_shutdown_and_matches_locked_evidence(self):
         with tempfile.TemporaryDirectory() as directory:
             out = Path(directory) / 'episode'
-            main(['--output', str(out), '--model', '201', '--seed', '740017', '--wind', '5', '--turbulence', '2'])
+            main(['--output', str(out), '--model', '201', '--seed', '840021', '--wind', '5', '--turbulence', '2'])
             result = read(out / 'result.json')
             self.assertTrue(result['shutdown_enabled'])
             self.assertTrue(result['matches_locked_test'])
-            self.assertEqual(result['arm'], 'settle')
-            self.assertEqual(result['result']['steps'], 277)
+            self.assertEqual(result['arm'], 'force_settle')
+            self.assertEqual(result['result']['steps'], 276)
             with self.assertRaises(FileExistsError):
                 main(['--output', str(out)])
 
