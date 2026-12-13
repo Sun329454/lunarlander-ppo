@@ -1,0 +1,19 @@
+{
+  "timesteps": 131072,
+  "phase": "post_update",
+  "n_updates": 704,
+  "mean_return": 223.37786167997513,
+  "std_return": 88.03251080425966,
+  "success_rate": 0.8933333333333333,
+  "pad_success_rate": 0.7466666666666667,
+  "nominal_physical_pad": 1.0,
+  "wind_mean_physical_pad": 0.62,
+  "selection_key": [
+    1,
+    0.62,
+    1.0,
+    223.37786167997513
+  ],
+  "selection": "physical-pad",
+  "elapsed_seconds": 16.624046087265015
+}

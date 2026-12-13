@@ -1,0 +1,6 @@
+{
+  "source": "artifacts/d0_hover_ablation_v1/normal/seed204/06_attitude/best_model.zip",
+  "source_sha": "0c211445dd589a191dfef43d919071de5914e37d063605220a4c2fdb8a5b86ca",
+  "expanded_sha": "001a96a60ab86d8db0a7c95bf119741b97c66bf01e07e1ea9f625ea17f2d7e59",
+  "transformation": "Zero-pad input weights and Adam moments; retain all old parameters"
+}

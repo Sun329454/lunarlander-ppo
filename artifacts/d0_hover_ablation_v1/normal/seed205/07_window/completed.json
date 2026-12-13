@@ -1,0 +1,8 @@
+{
+  "actual_steps": 262144,
+  "n_updates": 784,
+  "initial_model_timesteps": 131072,
+  "best_sha256": "7e2f2ff4282684dbfd78208cbd0d09a8c93a6d6d804ed8fdcbb6622376c6c709",
+  "final_sha256": "7e2f2ff4282684dbfd78208cbd0d09a8c93a6d6d804ed8fdcbb6622376c6c709",
+  "elapsed_seconds": 27.708911895751953
+}

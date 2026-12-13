@@ -1,0 +1,89 @@
+{
+  "source_commit": "73448c10ba74f8be6dab69c1aafe408bfaa1eaa1",
+  "models": [
+    201,
+    202,
+    203,
+    204,
+    205
+  ],
+  "arms": {
+    "hover": "hover-v1",
+    "normal": "hover-control-v1"
+  },
+  "grid": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      10,
+      0
+    ],
+    [
+      10,
+      1
+    ],
+    [
+      10,
+      2
+    ],
+    [
+      15,
+      0
+    ],
+    [
+      15,
+      1
+    ],
+    [
+      15,
+      2
+    ],
+    [
+      20,
+      0
+    ],
+    [
+      20,
+      1
+    ],
+    [
+      20,
+      2
+    ]
+  ],
+  "test_start": 928000,
+  "test_count": 100,
+  "primary": "equal grid D0 physical pad success hover minus normal",
+  "stages": "05 only changes velocity cost. 06 uniform, 07 mixed, 08 D0 common recipes, independently trained per branch.",
+  "per_stage_steps": 262144,
+  "total_new_steps": 10485760,
+  "seed_parents": {
+    "201": "5234615fee2f4ca374ee7318483a78e458e838596d613334f68fdc0212e5f397",
+    "202": "97a83852108fe1b26d0be77af30e9111e50e6a60c004950e6cf46237bf40af18",
+    "203": "fc868489f917fff587620b792d135036c9b6aa7c4d9000931b5dc5fe5fea8f83",
+    "204": "adbe979dbd1dc5e1861eaeba71042e68441cc83a4a25f267ee5e3583c59e934d",
+    "205": "6512114a1e8e4e110fc941e61307752abccf3806bfee34f727ebea2fa229ceba"
+  }
+}

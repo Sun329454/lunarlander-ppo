@@ -1,0 +1,26 @@
+{
+  "seed": 201,
+  "requested_steps": 262144,
+  "initialization": {
+    "path": "artifacts/d0_hover_ablation_v1/hover/seed201/05_hover/best_model.zip",
+    "sha256": "0f0f47d7446e773b6bd8a45acd6ff72a189b00355c06b9bff593ca179a65bac5",
+    "retains_optimizer": true
+  },
+  "initial_model_timesteps": 131072,
+  "stage": {
+    "name": "06_attitude",
+    "steps": 262144,
+    "environment": "friction-v1",
+    "reward": "descent-v1+uniform-attitude",
+    "domain": "randomized",
+    "distribution": "focused-v1",
+    "checkpoint": "best"
+  },
+  "observation": 10,
+  "actions": 4,
+  "n_envs": 16,
+  "n_steps": 1024,
+  "batch_size": 64,
+  "n_epochs": 4,
+  "checkpoint_rule": "validation physical-pad"
+}

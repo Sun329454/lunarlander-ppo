@@ -1,0 +1,26 @@
+{
+  "seed": 204,
+  "requested_steps": 262144,
+  "initialization": {
+    "path": "artifacts/d0_hover_ablation_v1/normal/seed204/transitions/window_initial.zip",
+    "sha256": "001a96a60ab86d8db0a7c95bf119741b97c66bf01e07e1ea9f625ea17f2d7e59",
+    "retains_optimizer": true
+  },
+  "initial_model_timesteps": 131072,
+  "stage": {
+    "name": "08_landing",
+    "steps": 262144,
+    "environment": "friction-v1",
+    "reward": "D0",
+    "domain": "randomized",
+    "distribution": "focused-v1",
+    "checkpoint": "final"
+  },
+  "observation": 15,
+  "actions": 4,
+  "n_envs": 16,
+  "n_steps": 1024,
+  "batch_size": 64,
+  "n_epochs": 4,
+  "checkpoint_rule": "fixed final update"
+}

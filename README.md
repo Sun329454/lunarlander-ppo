@@ -17,6 +17,11 @@
 
 [全部 11 方案与统计口径](artifacts/control_benchmark_v3/report.md) · [结论](artifacts/control_benchmark_v3/findings.md) · [15 风况图](artifacts/control_benchmark_v3/wind_grid.png) · [逐回合数据](artifacts/control_benchmark_v3/test.csv) · [展示视频](artifacts/current_controller_v3/README.md)
 
+## 补充实验（12 月 13 日）
+
+- [强组合风首触诊断](artifacts/d0_hover_ablation_v1/touchdown_report.md)　统一测试中，291 次首触入台有 95 次最终失败，其中 94 次未触发稳定停火。五个模型的失败组在首次接触前均有更快的下降速度和更大的倾角中位数。
+- [D0 短悬停训练消融](artifacts/d0_hover_ablation_v1/report.md)　从第④阶段检查点重新训练两组，独立测试 15,000 回合。第⑤阶段加入缓降奖励后，D0 停稳率从 76.96% 到 78.87%，配对 95% 区间为 −1.83 至 +5.51 个百分点。四个模型改善，一个下降。该对照使用新模型和新测试集，单独报告。
+
 ## 两项改动
 
 - **在线扰动补偿**：在同学的补偿框架上，用动作后运动残差＋EMA 替代官方网络；扰动估计与纠偏反馈分开，积累 3 步后启用，近地逐渐减弱倾角修正，首次触地后关闭。保持仅横向力配置，PPO 仍观察真实姿态和角速度。这是替代补偿方法，并非完整重写 Neural-Fly。
