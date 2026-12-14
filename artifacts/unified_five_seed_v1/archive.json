@@ -1,0 +1,22 @@
+{
+  "archive": "complete_training_records.tar.gz",
+  "bytes": 94487625,
+  "sha256": "99c8311f826137691befc261fb6ef574b4614ae64893e5e2f118d11ca6b8ceab",
+  "parts": [
+    {
+      "file": "complete_training_records.tar.gz.part01",
+      "bytes": 33554432,
+      "sha256": "9e21a08e3eb52ed1368913790b551009ed967fb9d7eb618b11e0e2cd014a3470"
+    },
+    {
+      "file": "complete_training_records.tar.gz.part02",
+      "bytes": 33554432,
+      "sha256": "a5a2283e35dc0e72123ea43aa8b7cc166e355da142d8e46e48ce2665a845d004"
+    },
+    {
+      "file": "complete_training_records.tar.gz.part03",
+      "bytes": 27378761,
+      "sha256": "3542949c15c935bc8994705a7f6c6c857048c290c7a20a8dcc0c1bc1c6e4d9d4"
+    }
+  ]
+}

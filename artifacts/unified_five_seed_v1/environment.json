@@ -1,0 +1,13 @@
+{
+  "python": "3.11.15 (main, Mar  3 2026, 00:52:57) [Clang 21.0.0 (clang-2100.0.123.102)]",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "packages": {
+    "torch": "2.15.0",
+    "stable-baselines3": "2.9.2",
+    "gymnasium": "1.4.0",
+    "numpy": "2.2.5",
+    "Box2D": "2.3.10",
+    "pandas": "2.3.1",
+    "pygame-ce": "2.5.8"
+  }
+}

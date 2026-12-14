@@ -1,0 +1,83 @@
+{
+  "controls": {
+    "nf_constant": {
+      "method": "constant",
+      "settle": false,
+      "lookahead": 0.0
+    },
+    "nf_prediction": {
+      "method": "prediction",
+      "settle": false,
+      "lookahead": 0.0
+    },
+    "nf_composite": {
+      "method": "composite",
+      "settle": false,
+      "lookahead": 0.0
+    },
+    "ema_dual": {
+      "method": "ema_dual",
+      "settle": false,
+      "lookahead": 0.0
+    },
+    "ema_force": {
+      "method": "ema_force",
+      "settle": false,
+      "lookahead": 0.0
+    },
+    "force_predict": {
+      "method": "ema_force",
+      "settle": false,
+      "lookahead": 0.08
+    },
+    "force_settle": {
+      "method": "ema_force",
+      "settle": true,
+      "lookahead": 0.0
+    },
+    "force_combined": {
+      "method": "ema_force",
+      "settle": true,
+      "lookahead": 0.08
+    },
+    "none_settle": {
+      "method": "none",
+      "settle": true,
+      "lookahead": 0.0
+    },
+    "nf_settle": {
+      "method": "composite",
+      "settle": true,
+      "lookahead": 0.0
+    }
+  },
+  "evaluated_stages": [
+    "D0"
+  ],
+  "finish": {
+    "speed": 0.05,
+    "omega": 0.06,
+    "angle": 0.26,
+    "dwell": 5,
+    "margin": 0.02
+  },
+  "gain_selection": "Composite validation mean over five models and 15 winds; smaller gain wins ties",
+  "primary_comparisons": [
+    [
+      "nf_composite",
+      "D0"
+    ],
+    [
+      "ema_dual",
+      "nf_composite"
+    ],
+    [
+      "ema_force",
+      "ema_dual"
+    ],
+    [
+      "force_settle",
+      "ema_force"
+    ]
+  ]
+}

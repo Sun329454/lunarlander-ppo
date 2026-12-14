@@ -1,0 +1,17 @@
+{
+  "state": "completed",
+  "pid": 97750,
+  "returncode": 0,
+  "command": [
+    "/Users/cathy/Documents/大四上/RL/.unified-venv/bin/python",
+    "-u",
+    "-m",
+    "lunarlander.study_unified",
+    "all",
+    "--output",
+    "/Users/cathy/Documents/大四上/RL/unified-five-seed/formal",
+    "--workers",
+    "3"
+  ],
+  "updated_at": "2026-12-14T14:28:04.828250+00:00"
+}

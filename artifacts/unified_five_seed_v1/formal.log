@@ -1,0 +1,654 @@
+START seed=201 stage=01_nominal steps=1048576
+START seed=202 stage=01_nominal steps=1048576
+START seed=203 stage=01_nominal steps=1048576
+DONE seed=202 stage=01_nominal
+START seed=202 stage=nominal_extra steps=1048576
+DONE seed=203 stage=01_nominal
+START seed=203 stage=nominal_extra steps=1048576
+DONE seed=201 stage=01_nominal
+START seed=201 stage=nominal_extra steps=1048576
+DONE seed=202 stage=nominal_extra
+START seed=202 stage=wind_legacy steps=1048576
+DONE seed=203 stage=nominal_extra
+START seed=203 stage=wind_legacy steps=1048576
+DONE seed=201 stage=nominal_extra
+START seed=201 stage=wind_legacy steps=1048576
+DONE seed=202 stage=wind_legacy
+START seed=202 stage=stratified_wind steps=1048576
+DONE seed=203 stage=wind_legacy
+START seed=203 stage=stratified_wind steps=1048576
+DONE seed=201 stage=wind_legacy
+START seed=201 stage=stratified_wind steps=1048576
+DONE seed=202 stage=stratified_wind
+START seed=202 stage=legacy_original steps=1048576
+DONE seed=202 stage=legacy_original
+START seed=202 stage=contact_original steps=1048576
+DONE seed=201 stage=stratified_wind
+START seed=201 stage=legacy_original steps=1048576
+DONE seed=201 stage=legacy_original
+START seed=201 stage=contact_original steps=1048576
+DONE seed=203 stage=stratified_wind
+START seed=203 stage=legacy_original steps=1048576
+DONE seed=203 stage=legacy_original
+START seed=203 stage=contact_original steps=1048576
+DONE seed=202 stage=contact_original
+START seed=202 stage=original_control steps=1048576
+DONE seed=202 stage=original_control
+START seed=202 stage=02_goal steps=1048576
+DONE seed=201 stage=contact_original
+START seed=201 stage=original_control steps=1048576
+DONE seed=201 stage=original_control
+START seed=201 stage=02_goal steps=1048576
+DONE seed=203 stage=contact_original
+START seed=203 stage=original_control steps=1048576
+DONE seed=203 stage=original_control
+START seed=203 stage=02_goal steps=1048576
+DONE seed=202 stage=02_goal
+START seed=202 stage=uniform_wind_control steps=1048576
+DONE seed=201 stage=02_goal
+START seed=201 stage=uniform_wind_control steps=1048576
+DONE seed=203 stage=02_goal
+START seed=203 stage=uniform_wind_control steps=1048576
+DONE seed=202 stage=uniform_wind_control
+START seed=202 stage=03_focused steps=1048576
+DONE seed=201 stage=uniform_wind_control
+START seed=201 stage=03_focused steps=1048576
+DONE seed=203 stage=uniform_wind_control
+START seed=203 stage=03_focused steps=1048576
+DONE seed=202 stage=03_focused
+START seed=202 stage=contact_goal_control steps=524288
+DONE seed=201 stage=03_focused
+START seed=201 stage=contact_goal_control steps=524288
+DONE seed=203 stage=03_focused
+START seed=203 stage=contact_goal_control steps=524288
+DONE seed=202 stage=contact_goal_control
+START seed=202 stage=friction_goal steps=524288
+DONE seed=201 stage=contact_goal_control
+START seed=201 stage=friction_goal steps=524288
+DONE seed=203 stage=contact_goal_control
+START seed=203 stage=friction_goal steps=524288
+DONE seed=202 stage=friction_goal
+START seed=202 stage=goal_extra steps=524288
+DONE seed=202 stage=goal_extra
+START seed=202 stage=04_descent steps=524288
+DONE seed=201 stage=friction_goal
+START seed=201 stage=goal_extra steps=524288
+DONE seed=201 stage=goal_extra
+START seed=201 stage=04_descent steps=524288
+DONE seed=203 stage=friction_goal
+START seed=203 stage=goal_extra steps=524288
+DONE seed=203 stage=goal_extra
+START seed=203 stage=04_descent steps=524288
+DONE seed=202 stage=04_descent
+START seed=202 stage=attitude_early steps=524288
+DONE seed=201 stage=04_descent
+START seed=201 stage=attitude_early steps=524288
+DONE seed=203 stage=04_descent
+START seed=203 stage=attitude_early steps=524288
+DONE seed=202 stage=attitude_early
+START seed=202 stage=lateral steps=524288
+DONE seed=201 stage=attitude_early
+START seed=201 stage=lateral steps=524288
+DONE seed=203 stage=attitude_early
+START seed=203 stage=lateral steps=524288
+DONE seed=202 stage=lateral
+START seed=202 stage=outward steps=524288
+DONE seed=201 stage=lateral
+START seed=201 stage=outward steps=524288
+DONE seed=203 stage=lateral
+START seed=203 stage=outward steps=524288
+DONE seed=202 stage=outward
+START seed=202 stage=hover_control steps=262144
+DONE seed=201 stage=outward
+START seed=201 stage=hover_control steps=262144
+DONE seed=203 stage=outward
+START seed=203 stage=hover_control steps=262144
+DONE seed=202 stage=hover_control
+START seed=202 stage=05_hover steps=262144
+DONE seed=201 stage=hover_control
+START seed=201 stage=05_hover steps=262144
+DONE seed=203 stage=hover_control
+START seed=203 stage=05_hover steps=262144
+DONE seed=202 stage=05_hover
+START seed=202 stage=attitude_control steps=262144
+DONE seed=201 stage=05_hover
+START seed=201 stage=attitude_control steps=262144
+DONE seed=203 stage=05_hover
+START seed=203 stage=attitude_control steps=262144
+DONE seed=202 stage=attitude_control
+START seed=202 stage=06_attitude steps=262144
+DONE seed=201 stage=attitude_control
+START seed=201 stage=06_attitude steps=262144
+DONE seed=203 stage=attitude_control
+START seed=203 stage=06_attitude steps=262144
+DONE seed=202 stage=06_attitude
+START seed=202 stage=attitude_conditional steps=262144
+DONE seed=201 stage=06_attitude
+START seed=201 stage=attitude_conditional steps=262144
+DONE seed=203 stage=06_attitude
+START seed=203 stage=attitude_conditional steps=262144
+DONE seed=202 stage=attitude_conditional
+START seed=202 stage=short_window steps=262144
+DONE seed=202 stage=short_window
+START seed=202 stage=long_window steps=262144
+DONE seed=201 stage=attitude_conditional
+START seed=201 stage=short_window steps=262144
+DONE seed=201 stage=short_window
+START seed=201 stage=long_window steps=262144
+DONE seed=203 stage=attitude_conditional
+START seed=203 stage=short_window steps=262144
+DONE seed=203 stage=short_window
+START seed=203 stage=long_window steps=262144
+DONE seed=202 stage=long_window
+START seed=202 stage=long_angle steps=262144
+DONE seed=201 stage=long_window
+START seed=201 stage=long_angle steps=262144
+DONE seed=203 stage=long_window
+START seed=203 stage=long_angle steps=262144
+DONE seed=202 stage=long_angle
+START seed=202 stage=six_actions steps=262144
+DONE seed=201 stage=long_angle
+START seed=201 stage=six_actions steps=262144
+DONE seed=203 stage=long_angle
+START seed=203 stage=six_actions steps=262144
+DONE seed=202 stage=six_actions
+START seed=202 stage=six_angle steps=262144
+DONE seed=201 stage=six_actions
+START seed=201 stage=six_angle steps=262144
+DONE seed=203 stage=six_actions
+START seed=203 stage=six_angle steps=262144
+DONE seed=202 stage=six_angle
+START seed=202 stage=07_window steps=262144
+DONE seed=203 stage=six_angle
+START seed=203 stage=07_window steps=262144
+DONE seed=201 stage=six_angle
+START seed=201 stage=07_window steps=262144
+DONE seed=202 stage=07_window
+START seed=202 stage=08_landing steps=262144
+DONE seed=203 stage=07_window
+START seed=203 stage=08_landing steps=262144
+DONE seed=201 stage=07_window
+START seed=201 stage=08_landing steps=262144
+DONE seed=202 stage=08_landing
+START seed=202 stage=uniform_extra steps=524288
+DONE seed=203 stage=08_landing
+START seed=203 stage=uniform_extra steps=524288
+DONE seed=201 stage=08_landing
+START seed=201 stage=uniform_extra steps=524288
+DONE seed=202 stage=uniform_extra
+START seed=204 stage=01_nominal steps=1048576
+DONE seed=203 stage=uniform_extra
+START seed=205 stage=01_nominal steps=1048576
+DONE seed=201 stage=uniform_extra
+DONE seed=204 stage=01_nominal
+START seed=204 stage=nominal_extra steps=1048576
+DONE seed=205 stage=01_nominal
+START seed=205 stage=nominal_extra steps=1048576
+DONE seed=204 stage=nominal_extra
+START seed=204 stage=wind_legacy steps=1048576
+DONE seed=205 stage=nominal_extra
+START seed=205 stage=wind_legacy steps=1048576
+DONE seed=204 stage=wind_legacy
+START seed=204 stage=stratified_wind steps=1048576
+DONE seed=205 stage=wind_legacy
+START seed=205 stage=stratified_wind steps=1048576
+DONE seed=204 stage=stratified_wind
+START seed=204 stage=legacy_original steps=1048576
+DONE seed=204 stage=legacy_original
+START seed=204 stage=contact_original steps=1048576
+DONE seed=205 stage=stratified_wind
+START seed=205 stage=legacy_original steps=1048576
+DONE seed=205 stage=legacy_original
+START seed=205 stage=contact_original steps=1048576
+DONE seed=204 stage=contact_original
+START seed=204 stage=original_control steps=1048576
+DONE seed=204 stage=original_control
+START seed=204 stage=02_goal steps=1048576
+DONE seed=205 stage=contact_original
+START seed=205 stage=original_control steps=1048576
+DONE seed=205 stage=original_control
+START seed=205 stage=02_goal steps=1048576
+DONE seed=204 stage=02_goal
+START seed=204 stage=uniform_wind_control steps=1048576
+DONE seed=205 stage=02_goal
+START seed=205 stage=uniform_wind_control steps=1048576
+DONE seed=204 stage=uniform_wind_control
+START seed=204 stage=03_focused steps=1048576
+DONE seed=205 stage=uniform_wind_control
+START seed=205 stage=03_focused steps=1048576
+DONE seed=204 stage=03_focused
+START seed=204 stage=contact_goal_control steps=524288
+DONE seed=205 stage=03_focused
+START seed=205 stage=contact_goal_control steps=524288
+DONE seed=204 stage=contact_goal_control
+START seed=204 stage=friction_goal steps=524288
+DONE seed=205 stage=contact_goal_control
+START seed=205 stage=friction_goal steps=524288
+DONE seed=204 stage=friction_goal
+START seed=204 stage=goal_extra steps=524288
+DONE seed=204 stage=goal_extra
+START seed=204 stage=04_descent steps=524288
+DONE seed=205 stage=friction_goal
+START seed=205 stage=goal_extra steps=524288
+DONE seed=205 stage=goal_extra
+START seed=205 stage=04_descent steps=524288
+DONE seed=204 stage=04_descent
+START seed=204 stage=attitude_early steps=524288
+DONE seed=205 stage=04_descent
+START seed=205 stage=attitude_early steps=524288
+DONE seed=204 stage=attitude_early
+START seed=204 stage=lateral steps=524288
+DONE seed=205 stage=attitude_early
+START seed=205 stage=lateral steps=524288
+DONE seed=204 stage=lateral
+START seed=204 stage=outward steps=524288
+DONE seed=205 stage=lateral
+START seed=205 stage=outward steps=524288
+DONE seed=204 stage=outward
+START seed=204 stage=hover_control steps=262144
+DONE seed=205 stage=outward
+START seed=205 stage=hover_control steps=262144
+DONE seed=204 stage=hover_control
+START seed=204 stage=05_hover steps=262144
+DONE seed=205 stage=hover_control
+START seed=205 stage=05_hover steps=262144
+DONE seed=204 stage=05_hover
+START seed=204 stage=attitude_control steps=262144
+DONE seed=205 stage=05_hover
+START seed=205 stage=attitude_control steps=262144
+DONE seed=204 stage=attitude_control
+START seed=204 stage=06_attitude steps=262144
+DONE seed=205 stage=attitude_control
+START seed=205 stage=06_attitude steps=262144
+DONE seed=204 stage=06_attitude
+START seed=204 stage=attitude_conditional steps=262144
+DONE seed=205 stage=06_attitude
+START seed=205 stage=attitude_conditional steps=262144
+DONE seed=204 stage=attitude_conditional
+START seed=204 stage=short_window steps=262144
+DONE seed=204 stage=short_window
+START seed=204 stage=long_window steps=262144
+DONE seed=205 stage=attitude_conditional
+START seed=205 stage=short_window steps=262144
+DONE seed=205 stage=short_window
+START seed=205 stage=long_window steps=262144
+DONE seed=204 stage=long_window
+START seed=204 stage=long_angle steps=262144
+DONE seed=205 stage=long_window
+START seed=205 stage=long_angle steps=262144
+DONE seed=204 stage=long_angle
+START seed=204 stage=six_actions steps=262144
+DONE seed=205 stage=long_angle
+START seed=205 stage=six_actions steps=262144
+DONE seed=204 stage=six_actions
+START seed=204 stage=six_angle steps=262144
+DONE seed=205 stage=six_actions
+START seed=205 stage=six_angle steps=262144
+DONE seed=204 stage=six_angle
+START seed=204 stage=07_window steps=262144
+DONE seed=205 stage=six_angle
+START seed=205 stage=07_window steps=262144
+DONE seed=204 stage=07_window
+START seed=204 stage=08_landing steps=262144
+DONE seed=205 stage=07_window
+START seed=205 stage=08_landing steps=262144
+DONE seed=204 stage=08_landing
+START seed=204 stage=uniform_extra steps=524288
+DONE seed=205 stage=08_landing
+START seed=205 stage=uniform_extra steps=524288
+DONE seed=205 stage=uniform_extra
+DONE seed=204 stage=uniform_extra
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: divide by zero encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: divide by zero encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: divide by zero encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: overflow encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: overflow encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: overflow encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: invalid value encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: invalid value encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: invalid value encountered in matmul
+  x=np.tanh(x@w+b)
+EVALUATE 20/4275
+EVALUATE 40/4275
+EVALUATE 60/4275
+EVALUATE 80/4275
+EVALUATE 100/4275
+EVALUATE 120/4275
+EVALUATE 140/4275
+EVALUATE 160/4275
+EVALUATE 180/4275
+EVALUATE 200/4275
+EVALUATE 220/4275
+EVALUATE 240/4275
+EVALUATE 260/4275
+EVALUATE 280/4275
+EVALUATE 300/4275
+EVALUATE 320/4275
+EVALUATE 340/4275
+EVALUATE 360/4275
+EVALUATE 380/4275
+EVALUATE 400/4275
+EVALUATE 420/4275
+EVALUATE 440/4275
+EVALUATE 460/4275
+EVALUATE 480/4275
+EVALUATE 500/4275
+EVALUATE 520/4275
+EVALUATE 540/4275
+EVALUATE 560/4275
+EVALUATE 580/4275
+EVALUATE 600/4275
+EVALUATE 620/4275
+EVALUATE 640/4275
+EVALUATE 660/4275
+EVALUATE 680/4275
+EVALUATE 700/4275
+EVALUATE 720/4275
+EVALUATE 740/4275
+EVALUATE 760/4275
+EVALUATE 780/4275
+EVALUATE 800/4275
+EVALUATE 820/4275
+EVALUATE 840/4275
+EVALUATE 860/4275
+EVALUATE 880/4275
+EVALUATE 900/4275
+EVALUATE 920/4275
+EVALUATE 940/4275
+EVALUATE 960/4275
+EVALUATE 980/4275
+EVALUATE 1000/4275
+EVALUATE 1020/4275
+EVALUATE 1040/4275
+EVALUATE 1060/4275
+EVALUATE 1080/4275
+EVALUATE 1100/4275
+EVALUATE 1120/4275
+EVALUATE 1140/4275
+EVALUATE 1160/4275
+EVALUATE 1180/4275
+EVALUATE 1200/4275
+EVALUATE 1220/4275
+EVALUATE 1240/4275
+EVALUATE 1260/4275
+EVALUATE 1280/4275
+EVALUATE 1300/4275
+EVALUATE 1320/4275
+EVALUATE 1340/4275
+EVALUATE 1360/4275
+EVALUATE 1380/4275
+EVALUATE 1400/4275
+EVALUATE 1420/4275
+EVALUATE 1440/4275
+EVALUATE 1460/4275
+EVALUATE 1480/4275
+EVALUATE 1500/4275
+EVALUATE 1520/4275
+EVALUATE 1540/4275
+EVALUATE 1560/4275
+EVALUATE 1580/4275
+EVALUATE 1600/4275
+EVALUATE 1620/4275
+EVALUATE 1640/4275
+EVALUATE 1660/4275
+EVALUATE 1680/4275
+EVALUATE 1700/4275
+EVALUATE 1720/4275
+EVALUATE 1740/4275
+EVALUATE 1760/4275
+EVALUATE 1780/4275
+EVALUATE 1800/4275
+EVALUATE 1820/4275
+EVALUATE 1840/4275
+EVALUATE 1860/4275
+EVALUATE 1880/4275
+EVALUATE 1900/4275
+EVALUATE 1920/4275
+EVALUATE 1940/4275
+EVALUATE 1960/4275
+EVALUATE 1980/4275
+EVALUATE 2000/4275
+EVALUATE 2020/4275
+EVALUATE 2040/4275
+EVALUATE 2060/4275
+EVALUATE 2080/4275
+EVALUATE 2100/4275
+EVALUATE 2120/4275
+EVALUATE 2140/4275
+EVALUATE 2160/4275
+EVALUATE 2180/4275
+EVALUATE 2200/4275
+EVALUATE 2220/4275
+EVALUATE 2240/4275
+EVALUATE 2260/4275
+EVALUATE 2280/4275
+EVALUATE 2300/4275
+EVALUATE 2320/4275
+EVALUATE 2340/4275
+EVALUATE 2360/4275
+EVALUATE 2380/4275
+EVALUATE 2400/4275
+EVALUATE 2420/4275
+EVALUATE 2440/4275
+EVALUATE 2460/4275
+EVALUATE 2480/4275
+EVALUATE 2500/4275
+EVALUATE 2520/4275
+EVALUATE 2540/4275
+EVALUATE 2560/4275
+EVALUATE 2580/4275
+EVALUATE 2600/4275
+EVALUATE 2620/4275
+EVALUATE 2640/4275
+EVALUATE 2660/4275
+EVALUATE 2680/4275
+EVALUATE 2700/4275
+EVALUATE 2720/4275
+EVALUATE 2740/4275
+EVALUATE 2760/4275
+EVALUATE 2780/4275
+EVALUATE 2800/4275
+EVALUATE 2820/4275
+EVALUATE 2840/4275
+EVALUATE 2860/4275
+EVALUATE 2880/4275
+EVALUATE 2900/4275
+EVALUATE 2920/4275
+EVALUATE 2940/4275
+EVALUATE 2960/4275
+EVALUATE 2980/4275
+EVALUATE 3000/4275
+EVALUATE 3020/4275
+EVALUATE 3040/4275
+EVALUATE 3060/4275
+EVALUATE 3080/4275
+EVALUATE 3100/4275
+EVALUATE 3120/4275
+EVALUATE 3140/4275
+EVALUATE 3160/4275
+EVALUATE 3180/4275
+EVALUATE 3200/4275
+EVALUATE 3220/4275
+EVALUATE 3240/4275
+EVALUATE 3260/4275
+EVALUATE 3280/4275
+EVALUATE 3300/4275
+EVALUATE 3320/4275
+EVALUATE 3340/4275
+EVALUATE 3360/4275
+EVALUATE 3380/4275
+EVALUATE 3400/4275
+EVALUATE 3420/4275
+EVALUATE 3440/4275
+EVALUATE 3460/4275
+EVALUATE 3480/4275
+EVALUATE 3500/4275
+EVALUATE 3520/4275
+EVALUATE 3540/4275
+EVALUATE 3560/4275
+EVALUATE 3580/4275
+EVALUATE 3600/4275
+EVALUATE 3620/4275
+EVALUATE 3640/4275
+EVALUATE 3660/4275
+EVALUATE 3680/4275
+EVALUATE 3700/4275
+EVALUATE 3720/4275
+EVALUATE 3740/4275
+EVALUATE 3760/4275
+EVALUATE 3780/4275
+EVALUATE 3800/4275
+EVALUATE 3820/4275
+EVALUATE 3840/4275
+EVALUATE 3860/4275
+EVALUATE 3880/4275
+EVALUATE 3900/4275
+EVALUATE 3920/4275
+EVALUATE 3940/4275
+EVALUATE 3960/4275
+EVALUATE 3980/4275
+EVALUATE 4000/4275
+EVALUATE 4020/4275
+EVALUATE 4040/4275
+EVALUATE 4060/4275
+EVALUATE 4080/4275
+EVALUATE 4100/4275
+EVALUATE 4120/4275
+EVALUATE 4140/4275
+EVALUATE 4160/4275
+EVALUATE 4180/4275
+EVALUATE 4200/4275
+EVALUATE 4220/4275
+EVALUATE 4240/4275
+EVALUATE 4260/4275
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: divide by zero encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: divide by zero encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: divide by zero encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: overflow encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: overflow encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: overflow encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: invalid value encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: invalid value encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: invalid value encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: divide by zero encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: divide by zero encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: divide by zero encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: overflow encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: overflow encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: overflow encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: invalid value encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: invalid value encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: invalid value encountered in matmul
+  x=np.tanh(x@w+b)
+DATA COMPLETE seed=201 segments=1760
+DATA COMPLETE seed=203 segments=1256
+DATA COMPLETE seed=202 segments=1739
+DATA COMPLETE seed=204 segments=1509
+DATA COMPLETE seed=205 segments=1588
+/Users/cathy/Documents/大四上/RL/.unified-venv/lib/python3.11/site-packages/torch/__init__.py:1709: UserWarning: torch.set_default_tensor_type() is deprecated as of PyTorch 2.1, please use torch.set_default_dtype() and torch.set_default_device() as alternatives. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/tensor/python_tensor.cpp:411.)
+  _C._set_default_tensor_type(t)
+SHARED BASIS COMPLETE segments=7852
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: divide by zero encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: divide by zero encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: overflow encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: overflow encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: invalid value encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: invalid value encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: divide by zero encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: overflow encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: invalid value encountered in matmul
+  x=np.tanh(x@w+b)
+VALIDATION 25/225 groups
+VALIDATION 50/225 groups
+VALIDATION 75/225 groups
+VALIDATION 100/225 groups
+VALIDATION 125/225 groups
+VALIDATION 150/225 groups
+VALIDATION 175/225 groups
+VALIDATION 200/225 groups
+VALIDATION 225/225 groups
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: divide by zero encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: divide by zero encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: divide by zero encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: overflow encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: overflow encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: invalid value encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: invalid value encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: overflow encountered in matmul
+  x=np.tanh(x@w+b)
+/Users/cathy/Documents/大四上/RL/unified-five-seed/source/lunarlander/unified_policy.py:13: RuntimeWarning: invalid value encountered in matmul
+  x=np.tanh(x@w+b)
+TEST 25/825 groups
+TEST 50/825 groups
+TEST 75/825 groups
+TEST 100/825 groups
+TEST 125/825 groups
+TEST 150/825 groups
+TEST 175/825 groups
+TEST 200/825 groups
+TEST 225/825 groups
+TEST 250/825 groups
+TEST 275/825 groups
+TEST 300/825 groups
+TEST 325/825 groups
+TEST 350/825 groups
+TEST 375/825 groups
+TEST 400/825 groups
+TEST 425/825 groups
+TEST 450/825 groups
+TEST 475/825 groups
+TEST 500/825 groups
+TEST 525/825 groups
+TEST 550/825 groups
+TEST 575/825 groups
+TEST 600/825 groups
+TEST 625/825 groups
+TEST 650/825 groups
+TEST 675/825 groups
+TEST 700/825 groups
+TEST 725/825 groups
+TEST 750/825 groups
+TEST 775/825 groups
+TEST 800/825 groups
+TEST 825/825 groups
+COMPLETE all

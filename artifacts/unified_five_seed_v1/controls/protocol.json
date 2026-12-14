@@ -1,0 +1,100 @@
+{
+  "version": "unified-controls-v1",
+  "study": "/Users/cathy/Documents/大四上/RL/unified-five-seed/formal",
+  "training_seeds": [
+    201,
+    202,
+    203,
+    204,
+    205
+  ],
+  "source_protocol_sha": "0d6c97dfb87adf8355f27fcbb16fec961cd2071640044153ea69e17abaf25d26",
+  "grid": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      10,
+      0
+    ],
+    [
+      10,
+      1
+    ],
+    [
+      10,
+      2
+    ],
+    [
+      15,
+      0
+    ],
+    [
+      15,
+      1
+    ],
+    [
+      15,
+      2
+    ],
+    [
+      20,
+      0
+    ],
+    [
+      20,
+      1
+    ],
+    [
+      20,
+      2
+    ]
+  ],
+  "compensation": {
+    "gain": 1.0,
+    "alpha": 0.1,
+    "tracking_gain": 0.25,
+    "warmup": 3,
+    "fade_height": 0.15
+  },
+  "representation": {
+    "start": 1540000,
+    "count": 12,
+    "epochs": 18,
+    "fit_seed": 907,
+    "gains": [
+      0.5,
+      1.0,
+      2.0
+    ]
+  },
+  "controller_validation": {
+    "start": 1550000,
+    "count": 20
+  },
+  "test": {
+    "start": 1560000,
+    "count": 100
+  }
+}

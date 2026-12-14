@@ -1,0 +1,1022 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "model": 201,
+      "version": "01_nominal",
+      "checked_decisions": 712,
+      "action_mismatches": 0,
+      "runtime_warnings": 2136
+    },
+    {
+      "model": 201,
+      "version": "nominal_extra",
+      "checked_decisions": 494,
+      "action_mismatches": 0,
+      "runtime_warnings": 1482
+    },
+    {
+      "model": 201,
+      "version": "wind_legacy",
+      "checked_decisions": 604,
+      "action_mismatches": 0,
+      "runtime_warnings": 1812
+    },
+    {
+      "model": 201,
+      "version": "stratified_wind",
+      "checked_decisions": 616,
+      "action_mismatches": 0,
+      "runtime_warnings": 1848
+    },
+    {
+      "model": 201,
+      "version": "legacy_original",
+      "checked_decisions": 604,
+      "action_mismatches": 0,
+      "runtime_warnings": 1812
+    },
+    {
+      "model": 201,
+      "version": "contact_original",
+      "checked_decisions": 603,
+      "action_mismatches": 0,
+      "runtime_warnings": 1809
+    },
+    {
+      "model": 201,
+      "version": "original_control",
+      "checked_decisions": 603,
+      "action_mismatches": 0,
+      "runtime_warnings": 1809
+    },
+    {
+      "model": 201,
+      "version": "02_goal",
+      "checked_decisions": 606,
+      "action_mismatches": 0,
+      "runtime_warnings": 1818
+    },
+    {
+      "model": 201,
+      "version": "uniform_wind_control",
+      "checked_decisions": 627,
+      "action_mismatches": 0,
+      "runtime_warnings": 1881
+    },
+    {
+      "model": 201,
+      "version": "03_focused",
+      "checked_decisions": 689,
+      "action_mismatches": 0,
+      "runtime_warnings": 2067
+    },
+    {
+      "model": 201,
+      "version": "contact_goal_control",
+      "checked_decisions": 685,
+      "action_mismatches": 0,
+      "runtime_warnings": 2055
+    },
+    {
+      "model": 201,
+      "version": "friction_goal",
+      "checked_decisions": 616,
+      "action_mismatches": 0,
+      "runtime_warnings": 1848
+    },
+    {
+      "model": 201,
+      "version": "goal_extra",
+      "checked_decisions": 616,
+      "action_mismatches": 0,
+      "runtime_warnings": 1848
+    },
+    {
+      "model": 201,
+      "version": "04_descent",
+      "checked_decisions": 598,
+      "action_mismatches": 0,
+      "runtime_warnings": 1794
+    },
+    {
+      "model": 201,
+      "version": "attitude_early",
+      "checked_decisions": 596,
+      "action_mismatches": 0,
+      "runtime_warnings": 1788
+    },
+    {
+      "model": 201,
+      "version": "lateral",
+      "checked_decisions": 591,
+      "action_mismatches": 0,
+      "runtime_warnings": 1773
+    },
+    {
+      "model": 201,
+      "version": "outward",
+      "checked_decisions": 621,
+      "action_mismatches": 0,
+      "runtime_warnings": 1863
+    },
+    {
+      "model": 201,
+      "version": "hover_control",
+      "checked_decisions": 572,
+      "action_mismatches": 0,
+      "runtime_warnings": 1716
+    },
+    {
+      "model": 201,
+      "version": "05_hover",
+      "checked_decisions": 570,
+      "action_mismatches": 0,
+      "runtime_warnings": 1710
+    },
+    {
+      "model": 201,
+      "version": "attitude_control",
+      "checked_decisions": 602,
+      "action_mismatches": 0,
+      "runtime_warnings": 1806
+    },
+    {
+      "model": 201,
+      "version": "06_attitude",
+      "checked_decisions": 615,
+      "action_mismatches": 0,
+      "runtime_warnings": 1845
+    },
+    {
+      "model": 201,
+      "version": "attitude_conditional",
+      "checked_decisions": 604,
+      "action_mismatches": 0,
+      "runtime_warnings": 1812
+    },
+    {
+      "model": 201,
+      "version": "short_window",
+      "checked_decisions": 602,
+      "action_mismatches": 0,
+      "runtime_warnings": 1806
+    },
+    {
+      "model": 201,
+      "version": "long_window",
+      "checked_decisions": 593,
+      "action_mismatches": 0,
+      "runtime_warnings": 1779
+    },
+    {
+      "model": 201,
+      "version": "long_angle",
+      "checked_decisions": 567,
+      "action_mismatches": 0,
+      "runtime_warnings": 1701
+    },
+    {
+      "model": 201,
+      "version": "six_actions",
+      "checked_decisions": 524,
+      "action_mismatches": 0,
+      "runtime_warnings": 1572
+    },
+    {
+      "model": 201,
+      "version": "six_angle",
+      "checked_decisions": 547,
+      "action_mismatches": 0,
+      "runtime_warnings": 1641
+    },
+    {
+      "model": 201,
+      "version": "08_landing",
+      "checked_decisions": 564,
+      "action_mismatches": 0,
+      "runtime_warnings": 2496
+    },
+    {
+      "model": 201,
+      "version": "uniform_extra",
+      "checked_decisions": 563,
+      "action_mismatches": 0,
+      "runtime_warnings": 1689
+    },
+    {
+      "model": 202,
+      "version": "01_nominal",
+      "checked_decisions": 666,
+      "action_mismatches": 0,
+      "runtime_warnings": 1998
+    },
+    {
+      "model": 202,
+      "version": "nominal_extra",
+      "checked_decisions": 441,
+      "action_mismatches": 0,
+      "runtime_warnings": 1323
+    },
+    {
+      "model": 202,
+      "version": "wind_legacy",
+      "checked_decisions": 689,
+      "action_mismatches": 0,
+      "runtime_warnings": 2067
+    },
+    {
+      "model": 202,
+      "version": "stratified_wind",
+      "checked_decisions": 639,
+      "action_mismatches": 0,
+      "runtime_warnings": 1917
+    },
+    {
+      "model": 202,
+      "version": "legacy_original",
+      "checked_decisions": 689,
+      "action_mismatches": 0,
+      "runtime_warnings": 2067
+    },
+    {
+      "model": 202,
+      "version": "contact_original",
+      "checked_decisions": 688,
+      "action_mismatches": 0,
+      "runtime_warnings": 2064
+    },
+    {
+      "model": 202,
+      "version": "original_control",
+      "checked_decisions": 688,
+      "action_mismatches": 0,
+      "runtime_warnings": 2064
+    },
+    {
+      "model": 202,
+      "version": "02_goal",
+      "checked_decisions": 648,
+      "action_mismatches": 0,
+      "runtime_warnings": 1944
+    },
+    {
+      "model": 202,
+      "version": "uniform_wind_control",
+      "checked_decisions": 602,
+      "action_mismatches": 0,
+      "runtime_warnings": 1806
+    },
+    {
+      "model": 202,
+      "version": "03_focused",
+      "checked_decisions": 652,
+      "action_mismatches": 0,
+      "runtime_warnings": 1956
+    },
+    {
+      "model": 202,
+      "version": "contact_goal_control",
+      "checked_decisions": 655,
+      "action_mismatches": 0,
+      "runtime_warnings": 1965
+    },
+    {
+      "model": 202,
+      "version": "friction_goal",
+      "checked_decisions": 661,
+      "action_mismatches": 0,
+      "runtime_warnings": 1983
+    },
+    {
+      "model": 202,
+      "version": "goal_extra",
+      "checked_decisions": 661,
+      "action_mismatches": 0,
+      "runtime_warnings": 1983
+    },
+    {
+      "model": 202,
+      "version": "04_descent",
+      "checked_decisions": 602,
+      "action_mismatches": 0,
+      "runtime_warnings": 1806
+    },
+    {
+      "model": 202,
+      "version": "attitude_early",
+      "checked_decisions": 573,
+      "action_mismatches": 0,
+      "runtime_warnings": 1719
+    },
+    {
+      "model": 202,
+      "version": "lateral",
+      "checked_decisions": 654,
+      "action_mismatches": 0,
+      "runtime_warnings": 1962
+    },
+    {
+      "model": 202,
+      "version": "outward",
+      "checked_decisions": 608,
+      "action_mismatches": 0,
+      "runtime_warnings": 1824
+    },
+    {
+      "model": 202,
+      "version": "hover_control",
+      "checked_decisions": 618,
+      "action_mismatches": 0,
+      "runtime_warnings": 1854
+    },
+    {
+      "model": 202,
+      "version": "05_hover",
+      "checked_decisions": 601,
+      "action_mismatches": 0,
+      "runtime_warnings": 1803
+    },
+    {
+      "model": 202,
+      "version": "attitude_control",
+      "checked_decisions": 644,
+      "action_mismatches": 0,
+      "runtime_warnings": 1932
+    },
+    {
+      "model": 202,
+      "version": "06_attitude",
+      "checked_decisions": 632,
+      "action_mismatches": 0,
+      "runtime_warnings": 1896
+    },
+    {
+      "model": 202,
+      "version": "attitude_conditional",
+      "checked_decisions": 593,
+      "action_mismatches": 0,
+      "runtime_warnings": 1779
+    },
+    {
+      "model": 202,
+      "version": "short_window",
+      "checked_decisions": 644,
+      "action_mismatches": 0,
+      "runtime_warnings": 1932
+    },
+    {
+      "model": 202,
+      "version": "long_window",
+      "checked_decisions": 665,
+      "action_mismatches": 0,
+      "runtime_warnings": 1995
+    },
+    {
+      "model": 202,
+      "version": "long_angle",
+      "checked_decisions": 641,
+      "action_mismatches": 0,
+      "runtime_warnings": 1923
+    },
+    {
+      "model": 202,
+      "version": "six_actions",
+      "checked_decisions": 644,
+      "action_mismatches": 0,
+      "runtime_warnings": 1932
+    },
+    {
+      "model": 202,
+      "version": "six_angle",
+      "checked_decisions": 613,
+      "action_mismatches": 0,
+      "runtime_warnings": 1839
+    },
+    {
+      "model": 202,
+      "version": "08_landing",
+      "checked_decisions": 684,
+      "action_mismatches": 0,
+      "runtime_warnings": 3054
+    },
+    {
+      "model": 202,
+      "version": "uniform_extra",
+      "checked_decisions": 621,
+      "action_mismatches": 0,
+      "runtime_warnings": 1863
+    },
+    {
+      "model": 203,
+      "version": "01_nominal",
+      "checked_decisions": 537,
+      "action_mismatches": 0,
+      "runtime_warnings": 1611
+    },
+    {
+      "model": 203,
+      "version": "nominal_extra",
+      "checked_decisions": 397,
+      "action_mismatches": 0,
+      "runtime_warnings": 1191
+    },
+    {
+      "model": 203,
+      "version": "wind_legacy",
+      "checked_decisions": 704,
+      "action_mismatches": 0,
+      "runtime_warnings": 2112
+    },
+    {
+      "model": 203,
+      "version": "stratified_wind",
+      "checked_decisions": 568,
+      "action_mismatches": 0,
+      "runtime_warnings": 1704
+    },
+    {
+      "model": 203,
+      "version": "legacy_original",
+      "checked_decisions": 704,
+      "action_mismatches": 0,
+      "runtime_warnings": 2112
+    },
+    {
+      "model": 203,
+      "version": "contact_original",
+      "checked_decisions": 663,
+      "action_mismatches": 0,
+      "runtime_warnings": 1989
+    },
+    {
+      "model": 203,
+      "version": "original_control",
+      "checked_decisions": 663,
+      "action_mismatches": 0,
+      "runtime_warnings": 1989
+    },
+    {
+      "model": 203,
+      "version": "02_goal",
+      "checked_decisions": 639,
+      "action_mismatches": 0,
+      "runtime_warnings": 1917
+    },
+    {
+      "model": 203,
+      "version": "uniform_wind_control",
+      "checked_decisions": 638,
+      "action_mismatches": 0,
+      "runtime_warnings": 1914
+    },
+    {
+      "model": 203,
+      "version": "03_focused",
+      "checked_decisions": 1295,
+      "action_mismatches": 0,
+      "runtime_warnings": 3885
+    },
+    {
+      "model": 203,
+      "version": "contact_goal_control",
+      "checked_decisions": 687,
+      "action_mismatches": 0,
+      "runtime_warnings": 2061
+    },
+    {
+      "model": 203,
+      "version": "friction_goal",
+      "checked_decisions": 617,
+      "action_mismatches": 0,
+      "runtime_warnings": 1851
+    },
+    {
+      "model": 203,
+      "version": "goal_extra",
+      "checked_decisions": 617,
+      "action_mismatches": 0,
+      "runtime_warnings": 1851
+    },
+    {
+      "model": 203,
+      "version": "04_descent",
+      "checked_decisions": 612,
+      "action_mismatches": 0,
+      "runtime_warnings": 1836
+    },
+    {
+      "model": 203,
+      "version": "attitude_early",
+      "checked_decisions": 636,
+      "action_mismatches": 0,
+      "runtime_warnings": 1908
+    },
+    {
+      "model": 203,
+      "version": "lateral",
+      "checked_decisions": 603,
+      "action_mismatches": 0,
+      "runtime_warnings": 1809
+    },
+    {
+      "model": 203,
+      "version": "outward",
+      "checked_decisions": 668,
+      "action_mismatches": 0,
+      "runtime_warnings": 2004
+    },
+    {
+      "model": 203,
+      "version": "hover_control",
+      "checked_decisions": 610,
+      "action_mismatches": 0,
+      "runtime_warnings": 1830
+    },
+    {
+      "model": 203,
+      "version": "05_hover",
+      "checked_decisions": 610,
+      "action_mismatches": 0,
+      "runtime_warnings": 1830
+    },
+    {
+      "model": 203,
+      "version": "attitude_control",
+      "checked_decisions": 500,
+      "action_mismatches": 0,
+      "runtime_warnings": 1500
+    },
+    {
+      "model": 203,
+      "version": "06_attitude",
+      "checked_decisions": 637,
+      "action_mismatches": 0,
+      "runtime_warnings": 1911
+    },
+    {
+      "model": 203,
+      "version": "attitude_conditional",
+      "checked_decisions": 612,
+      "action_mismatches": 0,
+      "runtime_warnings": 1836
+    },
+    {
+      "model": 203,
+      "version": "short_window",
+      "checked_decisions": 500,
+      "action_mismatches": 0,
+      "runtime_warnings": 1500
+    },
+    {
+      "model": 203,
+      "version": "long_window",
+      "checked_decisions": 637,
+      "action_mismatches": 0,
+      "runtime_warnings": 1911
+    },
+    {
+      "model": 203,
+      "version": "long_angle",
+      "checked_decisions": 647,
+      "action_mismatches": 0,
+      "runtime_warnings": 1941
+    },
+    {
+      "model": 203,
+      "version": "six_actions",
+      "checked_decisions": 572,
+      "action_mismatches": 0,
+      "runtime_warnings": 1716
+    },
+    {
+      "model": 203,
+      "version": "six_angle",
+      "checked_decisions": 585,
+      "action_mismatches": 0,
+      "runtime_warnings": 1755
+    },
+    {
+      "model": 203,
+      "version": "08_landing",
+      "checked_decisions": 1286,
+      "action_mismatches": 0,
+      "runtime_warnings": 4935
+    },
+    {
+      "model": 203,
+      "version": "uniform_extra",
+      "checked_decisions": 620,
+      "action_mismatches": 0,
+      "runtime_warnings": 1860
+    },
+    {
+      "model": 204,
+      "version": "01_nominal",
+      "checked_decisions": 578,
+      "action_mismatches": 0,
+      "runtime_warnings": 1734
+    },
+    {
+      "model": 204,
+      "version": "nominal_extra",
+      "checked_decisions": 373,
+      "action_mismatches": 0,
+      "runtime_warnings": 1119
+    },
+    {
+      "model": 204,
+      "version": "wind_legacy",
+      "checked_decisions": 649,
+      "action_mismatches": 0,
+      "runtime_warnings": 1947
+    },
+    {
+      "model": 204,
+      "version": "stratified_wind",
+      "checked_decisions": 694,
+      "action_mismatches": 0,
+      "runtime_warnings": 2082
+    },
+    {
+      "model": 204,
+      "version": "legacy_original",
+      "checked_decisions": 649,
+      "action_mismatches": 0,
+      "runtime_warnings": 1947
+    },
+    {
+      "model": 204,
+      "version": "contact_original",
+      "checked_decisions": 895,
+      "action_mismatches": 0,
+      "runtime_warnings": 2685
+    },
+    {
+      "model": 204,
+      "version": "original_control",
+      "checked_decisions": 895,
+      "action_mismatches": 0,
+      "runtime_warnings": 2685
+    },
+    {
+      "model": 204,
+      "version": "02_goal",
+      "checked_decisions": 545,
+      "action_mismatches": 0,
+      "runtime_warnings": 1635
+    },
+    {
+      "model": 204,
+      "version": "uniform_wind_control",
+      "checked_decisions": 623,
+      "action_mismatches": 0,
+      "runtime_warnings": 1869
+    },
+    {
+      "model": 204,
+      "version": "03_focused",
+      "checked_decisions": 681,
+      "action_mismatches": 0,
+      "runtime_warnings": 2043
+    },
+    {
+      "model": 204,
+      "version": "contact_goal_control",
+      "checked_decisions": 627,
+      "action_mismatches": 0,
+      "runtime_warnings": 1881
+    },
+    {
+      "model": 204,
+      "version": "friction_goal",
+      "checked_decisions": 594,
+      "action_mismatches": 0,
+      "runtime_warnings": 1782
+    },
+    {
+      "model": 204,
+      "version": "goal_extra",
+      "checked_decisions": 594,
+      "action_mismatches": 0,
+      "runtime_warnings": 1782
+    },
+    {
+      "model": 204,
+      "version": "04_descent",
+      "checked_decisions": 1357,
+      "action_mismatches": 0,
+      "runtime_warnings": 4071
+    },
+    {
+      "model": 204,
+      "version": "attitude_early",
+      "checked_decisions": 530,
+      "action_mismatches": 0,
+      "runtime_warnings": 1590
+    },
+    {
+      "model": 204,
+      "version": "lateral",
+      "checked_decisions": 584,
+      "action_mismatches": 0,
+      "runtime_warnings": 1752
+    },
+    {
+      "model": 204,
+      "version": "outward",
+      "checked_decisions": 604,
+      "action_mismatches": 0,
+      "runtime_warnings": 1812
+    },
+    {
+      "model": 204,
+      "version": "hover_control",
+      "checked_decisions": 656,
+      "action_mismatches": 0,
+      "runtime_warnings": 1968
+    },
+    {
+      "model": 204,
+      "version": "05_hover",
+      "checked_decisions": 570,
+      "action_mismatches": 0,
+      "runtime_warnings": 1710
+    },
+    {
+      "model": 204,
+      "version": "attitude_control",
+      "checked_decisions": 630,
+      "action_mismatches": 0,
+      "runtime_warnings": 1890
+    },
+    {
+      "model": 204,
+      "version": "06_attitude",
+      "checked_decisions": 733,
+      "action_mismatches": 0,
+      "runtime_warnings": 2199
+    },
+    {
+      "model": 204,
+      "version": "attitude_conditional",
+      "checked_decisions": 625,
+      "action_mismatches": 0,
+      "runtime_warnings": 1875
+    },
+    {
+      "model": 204,
+      "version": "short_window",
+      "checked_decisions": 630,
+      "action_mismatches": 0,
+      "runtime_warnings": 1890
+    },
+    {
+      "model": 204,
+      "version": "long_window",
+      "checked_decisions": 667,
+      "action_mismatches": 0,
+      "runtime_warnings": 2001
+    },
+    {
+      "model": 204,
+      "version": "long_angle",
+      "checked_decisions": 628,
+      "action_mismatches": 0,
+      "runtime_warnings": 1884
+    },
+    {
+      "model": 204,
+      "version": "six_actions",
+      "checked_decisions": 563,
+      "action_mismatches": 0,
+      "runtime_warnings": 1689
+    },
+    {
+      "model": 204,
+      "version": "six_angle",
+      "checked_decisions": 697,
+      "action_mismatches": 0,
+      "runtime_warnings": 2091
+    },
+    {
+      "model": 204,
+      "version": "08_landing",
+      "checked_decisions": 740,
+      "action_mismatches": 0,
+      "runtime_warnings": 3531
+    },
+    {
+      "model": 204,
+      "version": "uniform_extra",
+      "checked_decisions": 705,
+      "action_mismatches": 0,
+      "runtime_warnings": 2115
+    },
+    {
+      "model": 205,
+      "version": "01_nominal",
+      "checked_decisions": 815,
+      "action_mismatches": 0,
+      "runtime_warnings": 2445
+    },
+    {
+      "model": 205,
+      "version": "nominal_extra",
+      "checked_decisions": 586,
+      "action_mismatches": 0,
+      "runtime_warnings": 1758
+    },
+    {
+      "model": 205,
+      "version": "wind_legacy",
+      "checked_decisions": 740,
+      "action_mismatches": 0,
+      "runtime_warnings": 2220
+    },
+    {
+      "model": 205,
+      "version": "stratified_wind",
+      "checked_decisions": 929,
+      "action_mismatches": 0,
+      "runtime_warnings": 2787
+    },
+    {
+      "model": 205,
+      "version": "legacy_original",
+      "checked_decisions": 740,
+      "action_mismatches": 0,
+      "runtime_warnings": 2220
+    },
+    {
+      "model": 205,
+      "version": "contact_original",
+      "checked_decisions": 774,
+      "action_mismatches": 0,
+      "runtime_warnings": 2322
+    },
+    {
+      "model": 205,
+      "version": "original_control",
+      "checked_decisions": 774,
+      "action_mismatches": 0,
+      "runtime_warnings": 2322
+    },
+    {
+      "model": 205,
+      "version": "02_goal",
+      "checked_decisions": 1459,
+      "action_mismatches": 0,
+      "runtime_warnings": 4377
+    },
+    {
+      "model": 205,
+      "version": "uniform_wind_control",
+      "checked_decisions": 1412,
+      "action_mismatches": 0,
+      "runtime_warnings": 4236
+    },
+    {
+      "model": 205,
+      "version": "03_focused",
+      "checked_decisions": 1413,
+      "action_mismatches": 0,
+      "runtime_warnings": 4239
+    },
+    {
+      "model": 205,
+      "version": "contact_goal_control",
+      "checked_decisions": 907,
+      "action_mismatches": 0,
+      "runtime_warnings": 2721
+    },
+    {
+      "model": 205,
+      "version": "friction_goal",
+      "checked_decisions": 743,
+      "action_mismatches": 0,
+      "runtime_warnings": 2229
+    },
+    {
+      "model": 205,
+      "version": "goal_extra",
+      "checked_decisions": 743,
+      "action_mismatches": 0,
+      "runtime_warnings": 2229
+    },
+    {
+      "model": 205,
+      "version": "04_descent",
+      "checked_decisions": 1406,
+      "action_mismatches": 0,
+      "runtime_warnings": 4218
+    },
+    {
+      "model": 205,
+      "version": "attitude_early",
+      "checked_decisions": 1403,
+      "action_mismatches": 0,
+      "runtime_warnings": 4209
+    },
+    {
+      "model": 205,
+      "version": "lateral",
+      "checked_decisions": 1399,
+      "action_mismatches": 0,
+      "runtime_warnings": 4197
+    },
+    {
+      "model": 205,
+      "version": "outward",
+      "checked_decisions": 1368,
+      "action_mismatches": 0,
+      "runtime_warnings": 4104
+    },
+    {
+      "model": 205,
+      "version": "hover_control",
+      "checked_decisions": 694,
+      "action_mismatches": 0,
+      "runtime_warnings": 2082
+    },
+    {
+      "model": 205,
+      "version": "05_hover",
+      "checked_decisions": 802,
+      "action_mismatches": 0,
+      "runtime_warnings": 2406
+    },
+    {
+      "model": 205,
+      "version": "attitude_control",
+      "checked_decisions": 802,
+      "action_mismatches": 0,
+      "runtime_warnings": 2406
+    },
+    {
+      "model": 205,
+      "version": "06_attitude",
+      "checked_decisions": 814,
+      "action_mismatches": 0,
+      "runtime_warnings": 2442
+    },
+    {
+      "model": 205,
+      "version": "attitude_conditional",
+      "checked_decisions": 1407,
+      "action_mismatches": 0,
+      "runtime_warnings": 4221
+    },
+    {
+      "model": 205,
+      "version": "short_window",
+      "checked_decisions": 802,
+      "action_mismatches": 0,
+      "runtime_warnings": 2406
+    },
+    {
+      "model": 205,
+      "version": "long_window",
+      "checked_decisions": 699,
+      "action_mismatches": 0,
+      "runtime_warnings": 2097
+    },
+    {
+      "model": 205,
+      "version": "long_angle",
+      "checked_decisions": 692,
+      "action_mismatches": 0,
+      "runtime_warnings": 2076
+    },
+    {
+      "model": 205,
+      "version": "six_actions",
+      "checked_decisions": 1409,
+      "action_mismatches": 0,
+      "runtime_warnings": 4227
+    },
+    {
+      "model": 205,
+      "version": "six_angle",
+      "checked_decisions": 1376,
+      "action_mismatches": 0,
+      "runtime_warnings": 4128
+    },
+    {
+      "model": 205,
+      "version": "08_landing",
+      "checked_decisions": 810,
+      "action_mismatches": 0,
+      "runtime_warnings": 3846
+    },
+    {
+      "model": 205,
+      "version": "uniform_extra",
+      "checked_decisions": 748,
+      "action_mismatches": 0,
+      "runtime_warnings": 2244
+    }
+  ],
+  "total_decisions": 102866,
+  "note": "Runtime warnings retained in audit counts. Nonfinite inputs, hidden states or logits stop inference."
+}

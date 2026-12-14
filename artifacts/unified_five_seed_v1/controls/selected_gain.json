@@ -1,0 +1,11 @@
+{
+  "gain": 0.5,
+  "validation_sha": "45ddf2eddca905561836415205bc931353e474042a9d16fefcf69375081a0107",
+  "means": {
+    "0.5": 0.7566666666666667,
+    "1.0": 0.7273333333333334,
+    "2.0": 0.65
+  },
+  "rule": "Composite validation mean over five models and 15 winds; smaller gain wins ties",
+  "protocol_sha": "310e39b896231cdf28630834d22d5ce51a693f70ad65dd7020e4f31f564e71b8"
+}

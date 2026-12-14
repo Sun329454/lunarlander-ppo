@@ -1,0 +1,526 @@
+{
+  "version": "unified-five-seed-v1",
+  "smoke": false,
+  "training_seeds": [
+    201,
+    202,
+    203,
+    204,
+    205
+  ],
+  "stages": [
+    {
+      "name": "01_nominal",
+      "parent": null,
+      "steps": 1048576,
+      "environment": "legacy-v3",
+      "reward": "original",
+      "domain": "nominal",
+      "distribution": "uniform",
+      "kind": "standard",
+      "arm": null
+    },
+    {
+      "name": "nominal_extra",
+      "parent": "01_nominal",
+      "steps": 1048576,
+      "environment": "legacy-v3",
+      "reward": "original",
+      "domain": "nominal",
+      "distribution": "uniform",
+      "kind": "standard",
+      "arm": null
+    },
+    {
+      "name": "wind_legacy",
+      "parent": "01_nominal",
+      "steps": 1048576,
+      "environment": "legacy-v3",
+      "reward": "original",
+      "domain": "randomized",
+      "distribution": "uniform",
+      "kind": "standard",
+      "arm": null
+    },
+    {
+      "name": "stratified_wind",
+      "parent": "01_nominal",
+      "steps": 1048576,
+      "environment": "legacy-v3",
+      "reward": "original",
+      "domain": "randomized",
+      "distribution": "uniform",
+      "kind": "stratified",
+      "arm": null
+    },
+    {
+      "name": "legacy_original",
+      "parent": "01_nominal",
+      "steps": 1048576,
+      "environment": "legacy-v3",
+      "reward": "original",
+      "domain": "randomized",
+      "distribution": "uniform",
+      "kind": "standard",
+      "arm": null,
+      "alias": "wind_legacy"
+    },
+    {
+      "name": "contact_original",
+      "parent": "01_nominal",
+      "steps": 1048576,
+      "environment": "contact-v1",
+      "reward": "original",
+      "domain": "randomized",
+      "distribution": "uniform",
+      "kind": "standard",
+      "arm": null
+    },
+    {
+      "name": "original_control",
+      "parent": "01_nominal",
+      "steps": 1048576,
+      "environment": "contact-v1",
+      "reward": "original",
+      "domain": "randomized",
+      "distribution": "uniform",
+      "kind": "standard",
+      "arm": null,
+      "alias": "contact_original"
+    },
+    {
+      "name": "02_goal",
+      "parent": "01_nominal",
+      "steps": 1048576,
+      "environment": "contact-v1",
+      "reward": "goal-v1",
+      "domain": "randomized",
+      "distribution": "uniform",
+      "kind": "standard",
+      "arm": null
+    },
+    {
+      "name": "uniform_wind_control",
+      "parent": "02_goal",
+      "steps": 1048576,
+      "environment": "contact-v1",
+      "reward": "goal-v1",
+      "domain": "randomized",
+      "distribution": "uniform",
+      "kind": "standard",
+      "arm": null
+    },
+    {
+      "name": "03_focused",
+      "parent": "02_goal",
+      "steps": 1048576,
+      "environment": "contact-v1",
+      "reward": "goal-v1",
+      "domain": "randomized",
+      "distribution": "focused-v1",
+      "kind": "standard",
+      "arm": null
+    },
+    {
+      "name": "contact_goal_control",
+      "parent": "03_focused",
+      "steps": 524288,
+      "environment": "contact-v1",
+      "reward": "goal-v1",
+      "domain": "randomized",
+      "distribution": "focused-v1",
+      "kind": "standard",
+      "arm": null
+    },
+    {
+      "name": "friction_goal",
+      "parent": "03_focused",
+      "steps": 524288,
+      "environment": "friction-v1",
+      "reward": "goal-v1",
+      "domain": "randomized",
+      "distribution": "focused-v1",
+      "kind": "standard",
+      "arm": null
+    },
+    {
+      "name": "goal_extra",
+      "parent": "03_focused",
+      "steps": 524288,
+      "environment": "friction-v1",
+      "reward": "goal-v1",
+      "domain": "randomized",
+      "distribution": "focused-v1",
+      "kind": "standard",
+      "arm": null,
+      "alias": "friction_goal"
+    },
+    {
+      "name": "04_descent",
+      "parent": "03_focused",
+      "steps": 524288,
+      "environment": "friction-v1",
+      "reward": "descent-v1",
+      "domain": "randomized",
+      "distribution": "focused-v1",
+      "kind": "standard",
+      "arm": null
+    },
+    {
+      "name": "attitude_early",
+      "parent": "03_focused",
+      "steps": 524288,
+      "environment": "friction-v1",
+      "reward": "attitude-v1",
+      "domain": "randomized",
+      "distribution": "focused-v1",
+      "kind": "standard",
+      "arm": null
+    },
+    {
+      "name": "lateral",
+      "parent": "03_focused",
+      "steps": 524288,
+      "environment": "friction-v1",
+      "reward": "lateral-v1",
+      "domain": "randomized",
+      "distribution": "focused-v1",
+      "kind": "standard",
+      "arm": null
+    },
+    {
+      "name": "outward",
+      "parent": "03_focused",
+      "steps": 524288,
+      "environment": "friction-v1",
+      "reward": "outward-v1",
+      "domain": "randomized",
+      "distribution": "focused-v1",
+      "kind": "standard",
+      "arm": null
+    },
+    {
+      "name": "hover_control",
+      "parent": "04_descent",
+      "steps": 262144,
+      "environment": "friction-v1",
+      "reward": "hover-control-v1",
+      "domain": "randomized",
+      "distribution": "focused-v1",
+      "kind": "hover",
+      "arm": null
+    },
+    {
+      "name": "05_hover",
+      "parent": "04_descent",
+      "steps": 262144,
+      "environment": "friction-v1",
+      "reward": "hover-v1",
+      "domain": "randomized",
+      "distribution": "focused-v1",
+      "kind": "hover",
+      "arm": null
+    },
+    {
+      "name": "attitude_control",
+      "parent": "05_hover",
+      "steps": 262144,
+      "environment": "friction-v1",
+      "reward": "goal-v1",
+      "domain": "randomized",
+      "distribution": "focused-v1",
+      "kind": "attitude",
+      "arm": "short"
+    },
+    {
+      "name": "06_attitude",
+      "parent": "05_hover",
+      "steps": 262144,
+      "environment": "friction-v1",
+      "reward": "goal-v1",
+      "domain": "randomized",
+      "distribution": "focused-v1",
+      "kind": "attitude",
+      "arm": "uniform"
+    },
+    {
+      "name": "attitude_conditional",
+      "parent": "05_hover",
+      "steps": 262144,
+      "environment": "friction-v1",
+      "reward": "goal-v1",
+      "domain": "randomized",
+      "distribution": "focused-v1",
+      "kind": "attitude",
+      "arm": "conditional"
+    },
+    {
+      "name": "short_window",
+      "parent": "05_hover",
+      "steps": 262144,
+      "environment": "friction-v1",
+      "reward": "goal-v1",
+      "domain": "randomized",
+      "distribution": "focused-v1",
+      "kind": "attitude",
+      "arm": "short",
+      "alias": "attitude_control"
+    },
+    {
+      "name": "long_window",
+      "parent": "05_hover",
+      "steps": 262144,
+      "environment": "friction-v1",
+      "reward": "goal-v1",
+      "domain": "randomized",
+      "distribution": "focused-v1",
+      "kind": "attitude",
+      "arm": "long"
+    },
+    {
+      "name": "long_angle",
+      "parent": "05_hover",
+      "steps": 262144,
+      "environment": "friction-v1",
+      "reward": "goal-v1",
+      "domain": "randomized",
+      "distribution": "focused-v1",
+      "kind": "attitude",
+      "arm": "angle"
+    },
+    {
+      "name": "six_actions",
+      "parent": "05_hover",
+      "steps": 262144,
+      "environment": "friction-v1",
+      "reward": "goal-v1",
+      "domain": "randomized",
+      "distribution": "focused-v1",
+      "kind": "attitude",
+      "arm": "six"
+    },
+    {
+      "name": "six_angle",
+      "parent": "05_hover",
+      "steps": 262144,
+      "environment": "friction-v1",
+      "reward": "goal-v1",
+      "domain": "randomized",
+      "distribution": "focused-v1",
+      "kind": "attitude",
+      "arm": "both"
+    },
+    {
+      "name": "07_window",
+      "parent": "06_attitude",
+      "steps": 262144,
+      "environment": "friction-v1",
+      "reward": "goal-v1",
+      "domain": "randomized",
+      "distribution": "focused-v1",
+      "kind": "window",
+      "arm": null
+    },
+    {
+      "name": "08_landing",
+      "parent": "06_attitude",
+      "steps": 262144,
+      "environment": "friction-v1",
+      "reward": "goal-v1",
+      "domain": "randomized",
+      "distribution": "focused-v1",
+      "kind": "landing",
+      "arm": null
+    },
+    {
+      "name": "uniform_extra",
+      "parent": "06_attitude",
+      "steps": 524288,
+      "environment": "friction-v1",
+      "reward": "goal-v1",
+      "domain": "randomized",
+      "distribution": "focused-v1",
+      "kind": "attitude",
+      "arm": "uniform"
+    }
+  ],
+  "pairs": [
+    [
+      "wind_legacy",
+      "nominal_extra"
+    ],
+    [
+      "stratified_wind",
+      "wind_legacy"
+    ],
+    [
+      "contact_original",
+      "legacy_original"
+    ],
+    [
+      "02_goal",
+      "original_control"
+    ],
+    [
+      "03_focused",
+      "uniform_wind_control"
+    ],
+    [
+      "friction_goal",
+      "contact_goal_control"
+    ],
+    [
+      "04_descent",
+      "goal_extra"
+    ],
+    [
+      "05_hover",
+      "hover_control"
+    ],
+    [
+      "06_attitude",
+      "attitude_control"
+    ],
+    [
+      "attitude_conditional",
+      "attitude_control"
+    ],
+    [
+      "attitude_early",
+      "goal_extra"
+    ],
+    [
+      "lateral",
+      "goal_extra"
+    ],
+    [
+      "outward",
+      "goal_extra"
+    ],
+    [
+      "08_landing",
+      "uniform_extra"
+    ],
+    [
+      "long_window",
+      "short_window"
+    ],
+    [
+      "long_angle",
+      "long_window"
+    ],
+    [
+      "six_actions",
+      "long_window"
+    ],
+    [
+      "six_angle",
+      "long_angle"
+    ]
+  ],
+  "checkpoint": "final for every training node; no final-test selection",
+  "origin": "Random networks in 01_nominal; every descendant uses this run, same seed only",
+  "physics_comparison": "Training physics differs only in the declared contact/friction pairs. All policies are evaluated on both contact-v1 and friction-v1; main algorithm comparisons use friction-v1.",
+  "banks": {
+    "validation": {
+      "start": 1510000,
+      "count": 10
+    },
+    "calibration": {
+      "start": 1520000,
+      "count": 40
+    },
+    "calibration_validation": {
+      "start": 1530000,
+      "count": 20
+    },
+    "representation": {
+      "start": 1540000,
+      "count": 12
+    },
+    "controller_validation": {
+      "start": 1550000,
+      "count": 20
+    },
+    "test": {
+      "start": 1560000,
+      "count": 100
+    }
+  },
+  "grid": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      10,
+      0
+    ],
+    [
+      10,
+      1
+    ],
+    [
+      10,
+      2
+    ],
+    [
+      15,
+      0
+    ],
+    [
+      15,
+      1
+    ],
+    [
+      15,
+      2
+    ],
+    [
+      20,
+      0
+    ],
+    [
+      20,
+      1
+    ],
+    [
+      20,
+      2
+    ]
+  ],
+  "bootstrap": {
+    "draws": 20000,
+    "seed": 20261214,
+    "unit": "crossed training model and environment seed, retain wind grid",
+    "correction": "Bonferroni over predeclared training pairs; separate family of 4 control comparisons"
+  },
+  "compensation": {
+    "gain": 1.0,
+    "alpha": 0.1,
+    "tracking_gain": 0.25,
+    "warmup": 3,
+    "fade_height": 0.15
+  },
+  "failure_policy": "Keep all five seeds and all test failures. Stop and report errors. Resume completed nodes only after source, parent and artifact hash verification."
+}
